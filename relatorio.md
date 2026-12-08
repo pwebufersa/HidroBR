@@ -30,6 +30,36 @@ As setas indicam o fluxo de dados, da entrada ao laudo. A interface conhece o mo
 3. O dicionário de resultados alimenta o painel, o canvas e o laudo.
 4. O histórico guarda o estado, o que sustenta desfazer e refazer.
 
+## Conceitos-chave
+
+**Conduto livre.** Escoamento em que a água tem superfície livre, em contato com o ar, e não trabalha sob pressão. Canais, calhas, sarjetas e galerias parcialmente cheias entram nessa classe.
+
+**Seção transversal.** Corte do canal perpendicular ao fluxo. O programa reconhece oito formas: retangular, trapezoidal, triangular, circular, sarjeta, parabólica, ferradura e ovoide. Cada forma tem equações próprias de área e perímetro.
+
+**Tirante.** Altura da lâmina de água medida do fundo do canal. É a variável mais consultada, porque define a área disponível para o escoamento.
+
+**Área molhada, perímetro molhado e raio hidráulico.** A área molhada é a parte da seção ocupada pela água. O perímetro molhado é o trecho de parede em contato com ela. O raio hidráulico é a razão entre os dois e mede a eficiência da forma: quanto maior, menos atrito por unidade de volume.
+
+**Declividade.** Queda de fundo por metro de canal. Aparece como fração, porcentagem ou metro por metro, e é convertida para fração antes do cálculo.
+
+**Rugosidade.** Resistência oferecida pelas paredes ao escoamento. O programa traz quinze materiais cadastrados, do PVC ao canal de terra com vegetação, e preenche o coeficiente a partir da escolha do material.
+
+**Quatro formulações de resistência.** Manning usa o coeficiente de rugosidade e é o método clássico de canais. Bazin usa o coeficiente de paredes. Chézy usa o coeficiente de resistência. Kazemipour é aplicado a seções fechadas, com correção de tensão na parede. A escolha do método muda o coeficiente exigido, não a lógica do cálculo.
+
+**Capacidade e borda livre.** A capacidade é a vazão máxima que a seção conduz nas condições dadas. A borda livre é a folga entre o nível da água e o topo da parede, e funciona como margem de segurança contra oscilações e entupimentos.
+
+**Regime de escoamento.** O número de Froude compara a velocidade da água com a velocidade das ondas na superfície. Abaixo de 0,95, o regime é subcrítico e estável. Entre 0,95 e 1,05, é crítico e instável. Acima de 1,05, é supercrítico e rápido, com risco de ressalto.
+
+**Energia específica e curva chave.** A energia específica soma o tirante à parcela cinética da velocidade. A curva chave relaciona vazão e tirante para uma mesma seção, e é usada para ler o comportamento do canal em outras vazões.
+
+**Remanso.** Também chamado de escoamento gradualmente variado. Descreve como o nível da água muda ao longo do comprimento do canal, por influência de uma barragem, de um estreitamento ou de uma condição de jusante. O perfil é obtido pelo método do passo padrão, em cem seções.
+
+**Tensão trativa.** Força que o escoamento exerce sobre o fundo do canal. Serve para prever erosão e para escolher revestimento.
+
+**Referências normativas.** A ABNT NBR 9649 orienta redes de esgoto, com velocidade mínima de autolimpeza e limite de ocupação. A ABNT NBR 10844 orienta águas pluviais. O Manual de Hidráulica de Azevedo Netto completa os limites de velocidade e de material. O laudo automático compara cada resultado com esses valores.
+
+**Aritmética decimal.** Os solvers trabalham com 50 dígitos de precisão, em vez do ponto flutuante comum. A escolha evita erros de arredondamento em iteradores como o de Newton, que ajusta o tirante até a vazão calculada coincidir com a informada.
+
 ## Compilar
 
 O código roda direto com `python main.py`, desde que numpy, matplotlib e fpdf2 estejam instalados. Para gerar o executável, o comando é `python compilar.py`, sem argumentos.
