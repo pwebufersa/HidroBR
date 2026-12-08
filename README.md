@@ -27,5 +27,10 @@ O arquivo `HidrON_v2.9.6.exe` da versão 2.9.6 é encontrado na seção de anexo
 - Compilação local por `python compilar.py`, com saída em `dist\HidrON_v2.9.6.exe`
 - O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado
 - Requisitos em `requirements.txt`, sobre Python 3.12
+- `python testes/conferencia.py` confere os 171 casos dos quatro métodos, `python testes/precisao.py` compara com uma referência em Decimal de 50 dígitos e `python testes/interface.py` repete a resolução pela janela
 
-[Relatório completo](docs/relatorio.md) · [Mudanças da 2.9.6](mudancas.md) · [Registro no INPI](docs/registro-inpi-hidro-br.pdf)
+## Documentos
+
+- [Relatório completo](docs/relatorio.md): descreve os módulos, os conceitos de hidráulica e a compilação.
+- [Mudanças da 2.9.6](mudancas.md): reúne as correções, as otimizações e os testes desta versão.
+- [Registro no INPI](docs/registro-inpi-hidro-br.pdf): apresenta o certificado do programa, sob o título Hidro-BR.

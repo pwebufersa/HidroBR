@@ -43,6 +43,7 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 - A compilação exige Python 3.12. Em Python 3.15 o executável abre e encerra com violação de acesso.
 - O GitHub Actions executa a mesma compilação a cada alteração enviada, guarda o executável entre os artefatos da execução e o anexa à versão publicada quando um marcador `v*` é enviado.
 - As quatro ações do fluxo estão nas versões que rodam em Node 24: `checkout@v7`, `setup-python@v7`, `upload-artifact@v7` e `action-gh-release@v3`. O aviso de descontinuação do Node 20 deixou de aparecer.
+- Antes da compilação, o fluxo executa `testes/conferencia.py` e `testes/precisao.py`. Uma falha de cálculo interrompe a execução antes do PyInstaller.
 
 ## Desempenho
 
@@ -50,17 +51,18 @@ A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em
 
 ## Inventário
 
-Estado atual do repositório, com 34 arquivos versionados e 539,5 KB no total.
+Estado atual do repositório, com 39 arquivos versionados e 565,9 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
-| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `.gitignore` | 5 | 4,3 KB | Entrada, compilação, dependências e apresentação. |
+| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 9,8 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
 | `calculo/` | 8 | 23,2 KB | Geometria, rotinas numéricas, quatro métodos de resistência e remanso. |
-| `interface/` | 5 | 107,2 KB | Janela, desenho da seção, painel e janela de remanso. |
+| `interface/` | 5 | 107,1 KB | Janela, desenho da seção, painel e janela de remanso. |
 | `normas/` | 4 | 8,9 KB | Carregamento das tabelas, limites normativos e geração de alertas. |
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
-| `docs/` | 3 | 375,2 KB | Relatório, diagrama e certificado do INPI. |
+| `testes/` | 4 | 22,1 KB | Conferência dos quatro métodos, das precisões e da interface. |
+| `docs/` | 3 | 374,2 KB | Relatório, diagrama e certificado do INPI. |
 | `.github/workflows/` | 1 | 0,9 KB | Compilação automática. |
 
 Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `dist/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.

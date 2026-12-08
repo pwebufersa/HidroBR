@@ -23,6 +23,11 @@ jobs:
       - name: Instalar dependências
         run: pip install -r requirements.txt
 
+      - name: Conferir cálculo
+        run: |
+          python testes/conferencia.py
+          python testes/precisao.py
+
       - name: Compilar executável
         run: >
           pyinstaller --noconfirm --onefile --windowed --name HidrON_v2.9.6

@@ -14,13 +14,15 @@ O motor de cálculo foi reescrito em ponto flutuante. O `Decimal` de 50 dígitos
 
 ## Testes
 
-As mudanças de cálculo foram conferidas por dois testes executados fora do repositório.
+As mudanças de cálculo são conferidas por três scripts versionados em `testes/`.
 
-O primeiro cobriu 171 soluções, com os quatro métodos, as oito seções e cada incógnita, incluindo vazão, tirante, base, diâmetro, largura do topo, coeficiente, declividade e velocidade. Cada solução foi comparada com o valor de referência, e a divergência relativa ficou abaixo de 0,0001. Todas convergiram, com tempo total entre 12 ms e 24 ms nas cinco execuções e média inferior a 0,15 ms por solução.
+O `conferencia.py` cobre 171 soluções, com os quatro métodos, as oito seções e cada incógnita, incluindo vazão, tirante, base, diâmetro, largura do topo, coeficiente, declividade e velocidade. Cada solução é comparada com o valor de referência, e a divergência relativa precisa ficar abaixo de 0,000001.
 
-O segundo abriu a interface e repetiu a resolução pela janela, com os mesmos métodos e incógnitas. Nenhuma divergência foi encontrada, e o alerta de dados insuficientes apareceu apenas nos casos montados de propósito com mais de uma incógnita.
+O `precisao.py` reúne 513 verificações. O tirante de Manning é comparado com uma bisseção em `Decimal` de 50 dígitos, os quatro métodos são confrontados entre si quando os coeficientes os tornam equivalentes, a geometria das oito seções é conferida contra fórmulas fechadas, e área, perímetro, raio hidráulico, velocidade e Froude são verificados em cada resultado. O script também confere a vazão refeita a partir do tirante encontrado, os limites de vazão pequena e grande e a monotonia dos canais abertos.
 
-O `pyflakes` não aponta avisos no código. Os dois scripts de conferência são temporários e não acompanham o repositório.
+O `interface.py` abre a janela, repete 11 cenários e compara 165 valores com a chamada direta ao motor, sem divergência. A altura real, a capacidade e o regime também são verificados.
+
+O `pyflakes` não aponta avisos no código. A compilação no GitHub Actions executa o `conferencia.py` e o `precisao.py` antes do PyInstaller, e uma falha interrompe a compilação.
 
 ## Compilação e publicação
 
@@ -28,4 +30,4 @@ O `compilar.py` passou a gerar o nome versionado `HidrON_v2.9.6.exe` e a guardar
 
 ## Documentação
 
-O relatório foi enxugado, com a explicação das pastas `calculo` e `normas` mais detalhada, o diagrama de módulos atualizado com o `numerico.py` e o inventário refeito, com 34 arquivos e 539,5 KB. O README agora abre com a seção "O que esse programa faz" e traz o link direto para o executável. A seção de divulgação saiu do relatório e ficou apenas no README.
+O relatório foi enxugado, com a explicação das pastas `calculo` e `normas` mais detalhada, o diagrama de módulos atualizado com o `numerico.py` e o inventário refeito, com 39 arquivos e 565,9 KB. O README agora abre com a seção "O que esse programa faz", traz o link direto para o executável e reúne os documentos em tópicos. A seção de divulgação saiu do relatório e ficou apenas no README.
