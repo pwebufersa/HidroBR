@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
 import math
+from datetime import datetime
 
 from calculo.manning import SolucionadorManning
 from calculo.bazin import SolucionadorBazin
@@ -1212,7 +1213,9 @@ class HidronInterface:
         ttk.Button(win, text="✅ Gerar Documento PDF", command=confirmar).pack(pady=10)
 
     def gerar_pdf(self, obs):
-        arquivo = filedialog.asksaveasfilename(parent=self.root, defaultextension=".pdf", filetypes=[("PDF", "*.pdf")], title="Salvar Relatório")
+        data = datetime.now().strftime("%d-%m-%Y")
+        nome_padrao = f"HidrON_relatorio_{data}.pdf"
+        arquivo = filedialog.asksaveasfilename(parent=self.root, defaultextension=".pdf", initialfile=nome_padrao, filetypes=[("PDF", "*.pdf")], title="Salvar Relatório")
         if not arquivo: return
 
         forma = self.combo_secao.get()
