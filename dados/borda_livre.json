@@ -1,0 +1,37 @@
+[
+  {
+    "faixa_vazao": "Q < 0.5 m³/s",
+    "vazao_max_m3s": 0.5,
+    "fb_min_metros": 0.30,
+    "recomendacao": "Canais pequenos de drenagem secundária ou predial.",
+    "fonte": "USBR / Azevedo Netto"
+  },
+  {
+    "faixa_vazao": "0.5 <= Q < 1.5 m³/s",
+    "vazao_max_m3s": 1.5,
+    "fb_min_metros": 0.40,
+    "recomendacao": "Canais coletores urbanos de pequeno porte.",
+    "fonte": "DAEE-SP"
+  },
+  {
+    "faixa_vazao": "1.5 <= Q < 5.0 m³/s",
+    "vazao_max_m3s": 5.0,
+    "fb_min_metros": 0.50,
+    "recomendacao": "Canais de microdrenagem principal.",
+    "fonte": "Manual de Drenagem DNIT"
+  },
+  {
+    "faixa_vazao": "5.0 <= Q < 20.0 m³/s",
+    "vazao_max_m3s": 20.0,
+    "fb_min_metros": 0.60,
+    "recomendacao": "Macrodrenagem e canais tronco urbanos.",
+    "fonte": "DAEE-SP"
+  },
+  {
+    "faixa_vazao": "Q >= 20.0 m³/s",
+    "vazao_max_m3s": 999.0,
+    "fb_min_metros": 0.75,
+    "recomendacao": "Grandes canais de irrigação e macrodrenagem regional.",
+    "fonte": "USBR"
+  }
+]

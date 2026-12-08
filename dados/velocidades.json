@@ -1,0 +1,51 @@
+[
+  {
+    "material_leito": "Areia Fina / Silte Não Plástico",
+    "v_min_autolimpeza": 0.45,
+    "v_max_admissivel": 0.60,
+    "observacao": "Altamente erodível. Requer inclinação suave e controle de vazão.",
+    "fonte": "Fortier & Scobey / Azevedo Netto"
+  },
+  {
+    "material_leito": "Siltes Argilosos / Solo Franco",
+    "v_min_autolimpeza": 0.50,
+    "v_max_admissivel": 0.90,
+    "observacao": "Resistência moderada à erosão por arraste.",
+    "fonte": "Porto (2006)"
+  },
+  {
+    "material_leito": "Argila Compacta / Rija",
+    "v_min_autolimpeza": 0.60,
+    "v_max_admissivel": 1.50,
+    "observacao": "Alta coesão estrutural. Suporta velocidades intermediárias.",
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "material_leito": "Cascalho Grosso / Pedregulho",
+    "v_min_autolimpeza": 0.70,
+    "v_max_admissivel": 2.00,
+    "observacao": "A espessura dos grãos previne a migração do leito.",
+    "fonte": "Chow (1959)"
+  },
+  {
+    "material_leito": "Revestimento em Gabião",
+    "v_min_autolimpeza": 0.60,
+    "v_max_admissivel": 4.50,
+    "observacao": "A flexibilidade da gaiola dissipa a energia do fluxo.",
+    "fonte": "Manual Técnico Maccaferri"
+  },
+  {
+    "material_leito": "Revestimento em Concreto",
+    "v_min_autolimpeza": 0.60,
+    "v_max_admissivel": 6.00,
+    "observacao": "Velocidades acima de 6 m/s exigem análise de cavitação.",
+    "fonte": "DAEE / USBR"
+  },
+  {
+    "material_leito": "Rocha Sã e Sólida",
+    "v_min_autolimpeza": 0.80,
+    "v_max_admissivel": 8.00,
+    "observacao": "Praticamente inerodível sob escoamento livre contínuo.",
+    "fonte": "Azevedo Netto (1998)"
+  }
+]

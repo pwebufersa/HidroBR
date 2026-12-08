@@ -1,0 +1,58 @@
+[
+  {
+    "uso_solo": "Asfalto / Pavimento Impermeável",
+    "c_min": 0.85,
+    "c_med": 0.90,
+    "c_max": 0.95,
+    "cn_grupo_b": 98,
+    "fonte": "Azevedo Netto / Wilken"
+  },
+  {
+    "uso_solo": "Telhados e Coberturas Prediais",
+    "c_min": 0.80,
+    "c_med": 0.90,
+    "c_max": 0.95,
+    "cn_grupo_b": 98,
+    "fonte": "ABNT NBR 10844"
+  },
+  {
+    "uso_solo": "Área Comercial Central / Comercial Intenso",
+    "c_min": 0.70,
+    "c_med": 0.82,
+    "c_max": 0.95,
+    "cn_grupo_b": 92,
+    "fonte": "Porto (2006)"
+  },
+  {
+    "uso_solo": "Residencial Denso (Casas Geminadas / Aptos)",
+    "c_min": 0.60,
+    "c_med": 0.70,
+    "c_max": 0.80,
+    "cn_grupo_b": 85,
+    "fonte": "DAEE-SP"
+  },
+  {
+    "uso_solo": "Residencial Unifamiliar (Casas Isoladas com Quintal)",
+    "c_min": 0.35,
+    "c_med": 0.48,
+    "c_max": 0.60,
+    "cn_grupo_b": 70,
+    "fonte": "Wilken (1978)"
+  },
+  {
+    "uso_solo": "Parques, Jardins e Gramadas (Solo Argiloso)",
+    "c_min": 0.15,
+    "c_med": 0.22,
+    "c_max": 0.30,
+    "cn_grupo_b": 61,
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "uso_solo": "Florestas e Matas Nativas (Boa Cobertura)",
+    "c_min": 0.05,
+    "c_med": 0.12,
+    "c_max": 0.20,
+    "cn_grupo_b": 55,
+    "fonte": "SCS / NRCS"
+  }
+]

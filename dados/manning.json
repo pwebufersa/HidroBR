@@ -1,0 +1,122 @@
+[
+  {
+    "categoria": "Condutos Fechados / Tubulações",
+    "material": "PVC / PEAD Liso",
+    "n_min": 0.009,
+    "n_med": 0.010,
+    "n_max": 0.011,
+    "fonte": "ABNT NBR 9649 / Azevedo Netto"
+  },
+  {
+    "categoria": "Condutos Fechados / Tubulações",
+    "material": "PEAD Corrugado (Drenagem Profunda)",
+    "n_min": 0.012,
+    "n_med": 0.015,
+    "n_max": 0.018,
+    "fonte": "Manual de Drenagem DNIT"
+  },
+  {
+    "categoria": "Condutos Fechados / Tubulações",
+    "material": "Aço Liso / Ferro Fundido Novo",
+    "n_min": 0.011,
+    "n_med": 0.012,
+    "n_max": 0.014,
+    "fonte": "Porto (2006)"
+  },
+  {
+    "categoria": "Condutos Fechados / Tubulações",
+    "material": "Manilha de Barro Vitrificado",
+    "n_min": 0.011,
+    "n_med": 0.013,
+    "n_max": 0.015,
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "categoria": "Canais Revestidos (Rígidos)",
+    "material": "Concreto Moldado in Loco (Fôrmas Metálicas / Liso)",
+    "n_min": 0.011,
+    "n_med": 0.013,
+    "n_max": 0.014,
+    "fonte": "Chow (1959) / DAEE"
+  },
+  {
+    "categoria": "Canais Revestidos (Rígidos)",
+    "material": "Concreto Projetado / Fôrmas de Madeira Usadas",
+    "n_min": 0.014,
+    "n_med": 0.016,
+    "n_max": 0.018,
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "categoria": "Canais Revestidos (Rígidos)",
+    "material": "Alvenaria de Argamassa / Pedras Arrumadas",
+    "n_min": 0.017,
+    "n_med": 0.020,
+    "n_max": 0.024,
+    "fonte": "Porto (2006)"
+  },
+  {
+    "categoria": "Canais Revestidos (Flexíveis)",
+    "material": "Gabião tipo Caixa / Colchão Reno",
+    "n_min": 0.024,
+    "n_med": 0.028,
+    "n_max": 0.032,
+    "fonte": "Maccaferri / Manual DNIT"
+  },
+  {
+    "categoria": "Canais Revestidos (Flexíveis)",
+    "material": "Manta Geomembrana (Sintética / PEAD)",
+    "n_min": 0.012,
+    "n_med": 0.014,
+    "n_max": 0.016,
+    "fonte": "DAEE-SP"
+  },
+  {
+    "categoria": "Canais Escavados em Terra",
+    "material": "Terra Limpa, Retilínea e Sem Vegetação",
+    "n_min": 0.017,
+    "n_med": 0.020,
+    "n_max": 0.023,
+    "fonte": "Chow (1959)"
+  },
+  {
+    "categoria": "Canais Escavados em Terra",
+    "material": "Terra com Vegetação Rasteira / Capim nas Margens",
+    "n_min": 0.022,
+    "n_med": 0.027,
+    "n_max": 0.033,
+    "fonte": "Porto (2006)"
+  },
+  {
+    "categoria": "Canais Escavados em Terra",
+    "material": "Solo Rochoso Escavado com Detonação",
+    "n_min": 0.028,
+    "n_med": 0.035,
+    "n_max": 0.040,
+    "fonte": "USBR"
+  },
+  {
+    "categoria": "Cursos d'Água Naturais / Rios",
+    "material": "Rio Limpo, Leito em Areia/Cascalho, Sem Curvas Acentuadas",
+    "n_min": 0.025,
+    "n_med": 0.030,
+    "n_max": 0.035,
+    "fonte": "Chow (1959) / Wilken"
+  },
+  {
+    "categoria": "Cursos d'Água Naturais / Rios",
+    "material": "Rio Tortuoso, Matacões no Fundo, Vegetação Densa",
+    "n_min": 0.040,
+    "n_med": 0.055,
+    "n_max": 0.070,
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "categoria": "Cursos d'Água Naturais / Rios",
+    "material": "Planície de Inundação (Várzea com Arbustos e Árvores)",
+    "n_min": 0.060,
+    "n_med": 0.080,
+    "n_max": 0.120,
+    "fonte": "Chow (1959)"
+  }
+]

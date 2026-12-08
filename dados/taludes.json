@@ -1,0 +1,44 @@
+[
+  {
+    "tipo_solo": "Rocha Sã e Sólida",
+    "inclinacao_hv": "Vertical até 0.25 : 1",
+    "z_recomendado": 0.0,
+    "angulo_graus": 90.0,
+    "fonte": "USBR / Chow"
+  },
+  {
+    "tipo_solo": "Argila Rija / Rocha Decomposta",
+    "inclinacao_hv": "0.5 : 1 até 0.75 : 1",
+    "z_recomendado": 0.5,
+    "angulo_graus": 63.4,
+    "fonte": "Azevedo Netto (1998)"
+  },
+  {
+    "tipo_solo": "Argila Firme / Solo Francamente Argiloso",
+    "inclinacao_hv": "1 : 1",
+    "z_recomendado": 1.0,
+    "angulo_graus": 45.0,
+    "fonte": "Porto (2006)"
+  },
+  {
+    "tipo_solo": "Solo Arenoso Argiloso / Terreno Firme",
+    "inclinacao_hv": "1.5 : 1",
+    "z_recomendado": 1.5,
+    "angulo_graus": 33.7,
+    "fonte": "DAEE-SP"
+  },
+  {
+    "tipo_solo": "Areia Fofa / Arenito Pouco Consolidado",
+    "inclinacao_hv": "2 : 1 até 3 : 1",
+    "z_recomendado": 2.0,
+    "angulo_graus": 26.6,
+    "fonte": "Chow (1959)"
+  },
+  {
+    "tipo_solo": "Canais Revestidos de Concreto",
+    "inclinacao_hv": "1 : 1 até 1.5 : 1",
+    "z_recomendado": 1.0,
+    "angulo_graus": 45.0,
+    "fonte": "Manual de Drenagem DNIT"
+  }
+]
