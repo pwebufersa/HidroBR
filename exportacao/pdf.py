@@ -7,7 +7,7 @@ class PDFPersonalizado(FPDF):
     def header(self):
         self.set_font('Arial', 'B', 16)
         self.set_text_color(28, 117, 188)
-        self.cell(0, 8, 'HidrON - Sistema Especialista em Condutos Livres', 0, 1, 'C')
+        self.cell(0, 8, 'HidroBR - Sistema Especialista em Condutos Livres', 0, 1, 'C')
         self.set_font('Arial', 'I', 10)
         self.set_text_color(100, 100, 100)
         self.cell(0, 5, 'Relatório de Dimensionamento e Verificação Hidráulica', 0, 1, 'C')
@@ -172,7 +172,7 @@ class GeradorRelatorio:
             pdf.cell(0, 7, f" {num_topico}. OBSERVAÇÕES DO PROJETISTA", ln=True, fill=True)
             pdf.set_font("Arial", 'I', 9)
             aviso = ("Nota de Responsabilidade: As informações descritas neste tópico são de autoria "
-                     "exclusiva do usuário. O sistema HidrON restringe sua garantia computacional "
+                     "exclusiva do usuário. O sistema HidroBR restringe sua garantia computacional "
                      "estritamente aos cálculos matemáticos dos tópicos anteriores.")
             pdf.set_text_color(150, 0, 0)
             pdf.multi_cell(0, 5, aviso)

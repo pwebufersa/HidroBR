@@ -48,10 +48,10 @@ class PostItTooltip:
             self.tooltip_window = None
 
 
-class HidronInterface:
+class HidroBRInterface:
     def __init__(self, root):
         self.root = root
-        self.root.title(f"HidrON {VERSAO} - Sistema Especialista em Condutos Livres")
+        self.root.title(f"HidroBR {VERSAO} - Sistema Especialista em Condutos Livres")
         largura = min(1280, self.root.winfo_screenwidth() - 60)
         altura = min(850, self.root.winfo_screenheight() - 90)
         x = max(0, (self.root.winfo_screenwidth() - largura) // 2)
@@ -313,9 +313,9 @@ class HidronInterface:
         menu_ajuda = tk.Menu(menubar, tearoff=0)
         menu_ajuda.add_command(label="Resumo do Projeto", command=self.abrir_ajuda)
         menu_ajuda.add_command(label="Página do Projeto no GitHub",
-                               command=lambda: webbrowser.open("https://github.com/pwebufersa/hidron"))
+                               command=lambda: webbrowser.open("https://github.com/pwebufersa/hidrobr"))
         menu_ajuda.add_separator()
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", f"HidrON v{VERSAO}\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
+        menu_ajuda.add_command(label="Sobre o HidroBR", command=lambda: messagebox.showinfo("Sobre", f"HidroBR v{VERSAO}\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidrobr"))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -331,11 +331,11 @@ class HidronInterface:
 
         win = tk.Toplevel(self.root)
         self._janela_ajuda = win
-        win.title("Ajuda - HidrON")
+        win.title("Ajuda - HidroBR")
         win.geometry("620x520")
         win.configure(bg="#2d3440")
 
-        tk.Label(win, text="HidrON", bg="#2d3440", fg="white",
+        tk.Label(win, text="HidroBR", bg="#2d3440", fg="white",
                  font=("Arial", 18, "bold")).pack(pady=(16, 2))
         tk.Label(win, text="Cálculo, verificação e laudo de condutos livres",
                  bg="#2d3440", fg="#57cc99",
@@ -361,9 +361,9 @@ class HidronInterface:
                  font=("Arial", 10, "bold")).pack(anchor="w", padx=18, pady=(14, 4))
 
         for rotulo, url in (
-            ("Página do projeto no GitHub", "https://github.com/pwebufersa/hidron"),
-            ("README com perguntas frequentes", "https://github.com/pwebufersa/hidron/blob/main/README.md"),
-            ("Baixar o executável", "https://github.com/pwebufersa/hidron/releases/latest"),
+            ("Página do projeto no GitHub", "https://github.com/pwebufersa/hidrobr"),
+            ("README com perguntas frequentes", "https://github.com/pwebufersa/hidrobr/blob/main/README.md"),
+            ("Baixar o executável", "https://github.com/pwebufersa/hidrobr/releases/latest"),
         ):
             link = tk.Label(win, text=rotulo, bg="#2d3440", fg="#57cc99",
                             font=("Arial", 10, "underline"), cursor="hand2")
@@ -519,7 +519,7 @@ class HidronInterface:
         rodape = tk.Frame(self.root, bg="#1a1f26", height=25)
         rodape.pack(side=tk.BOTTOM, fill=tk.X)
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
-        tk.Label(rodape, text=f"HidrON v{VERSAO} (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
+        tk.Label(rodape, text=f"HidroBR v{VERSAO} (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
         # O painel de entradas é montado antes do primeiro desenho. Sem esta
         # chamada, os campos só apareciam quando o usuário trocava a seção.
@@ -1277,7 +1277,7 @@ class HidronInterface:
         from exportacao.pdf import GeradorRelatorio
 
         data = datetime.now().strftime("%d-%m-%Y_%H-%M-%S")
-        nome_padrao = f"HidrON_relatorio_{data}.pdf"
+        nome_padrao = f"HidroBR_relatorio_{data}.pdf"
         arquivo = filedialog.asksaveasfilename(parent=self.root, defaultextension=".pdf", initialfile=nome_padrao, filetypes=[("PDF", "*.pdf")], title="Salvar Relatório")
         if not arquivo: return
 
@@ -1351,5 +1351,5 @@ class HidronInterface:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    app = HidronInterface(root)
+    app = HidroBRInterface(root)
     root.mainloop()

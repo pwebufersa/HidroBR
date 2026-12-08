@@ -1,4 +1,4 @@
-﻿# HidrON
+﻿# HidroBR
 
 **Cálculo, verificação e laudo de condutos livres.**
 
@@ -6,7 +6,7 @@
 
 Programa para Windows, escrito em Python, sem servidor e sem banco de dados. A seção do canal é escolhida, as grandezas conhecidas são informadas, e a incógnita é resolvida. O resultado vira desenho, laudo e PDF. O cálculo não depende da interface e pode ser testado sem abrir a janela.
 
-![Diagrama de módulos do HidrON](arquitetura.svg)
+![Diagrama de módulos do HidroBR](arquitetura.svg)
 
 A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo de cálculo importa tkinter ou matplotlib. A `main` mantém a versão ativa, hoje a 2.9.9, e a 2.9.5 permanece na branch `v2.9.5`.
 
@@ -52,7 +52,7 @@ O Pillow e o fontTools chegam com o fpdf2, para as imagens e as fontes do PDF. N
 
 ## Compilar
 
-- `python compilar.py` gera `executavel\HidrON_v2.9.9.exe`, arquivo único de cerca de 39 MB com a pasta `dados` embutida.
+- `python compilar.py` gera `executavel\HidroBR_v2.9.9.exe`, arquivo único de cerca de 39 MB com a pasta `dados` embutida.
 - O ambiente e a análise do PyInstaller ficam em `.build`, fora do controle de versão, e funcionam como cache: só os módulos alterados são reanalisados. A pasta não deve ser apagada. Quando o executável já é mais novo que todas as fontes e os JSON, `compilar.py` encerra sem recompilar.
 - A compilação usa Python 3.12, `--optimize 2` e exclui os módulos não carregados: `mpl_toolkits`, `matplotlib.tests`, `numpy.tests`, `numpy.f2py`, `numpy.distutils`, `PIL.ImageQt`, `PIL.ImageGrab`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. O `unittest` fica de fora da lista, porque `fpdf/sign.py` importa `unittest.mock`. O resumo de `requirements.txt` é gravado em `.build/requisitos.sha256`, e a sondagem de importação só ocorre quando ele muda.
 - O GitHub Actions repete a compilação a cada envio, executa `testes/conferencia.py` e `testes/precisao.py`, guarda o executável entre os artefatos e o anexa à release quando uma tag `v*` é enviada.

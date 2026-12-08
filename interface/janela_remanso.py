@@ -7,7 +7,7 @@ from calculo.remanso import SolucionadorRemanso
 class JanelaRemanso:
     def __init__(self, master, parametros_secao):
         """
-        master: A janela principal do HidrON (interface.py)
+        master: A janela principal do HidroBR (interface.py)
         parametros_secao: Dicionário contendo os dados já preenchidos na tela principal (Q, b, n, I, etc.)
         """
         self.master = master
@@ -19,7 +19,7 @@ class JanelaRemanso:
         self.janela.geometry("400x350")
         self.janela.resizable(False, False)
 
-        # Cores padrão (Ajuste para as cores exatas do HidrON se necessário)
+        # Cores padrão (Ajuste para as cores exatas do HidroBR se necessário)
         self.cor_fundo = "#2C3E50" # Azul escuro/Cinza
         self.cor_painel = "#34495E"
         self.cor_texto = "#ECF0F1"
@@ -107,7 +107,7 @@ class JanelaRemanso:
         plt.plot(x, z_fundo, color='brown', linewidth=2)
         plt.plot(x, nivel_agua, color='blue', linewidth=2)
 
-        plt.title("HidrON - Análise de Escoamento Gradualmente Variado", fontweight='bold')
+        plt.title("HidroBR - Análise de Escoamento Gradualmente Variado", fontweight='bold')
         plt.xlabel("Distância Longitudinal (m)")
         plt.ylabel("Cota (m)")
         plt.legend()

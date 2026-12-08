@@ -34,13 +34,15 @@ A versão 2.9.8 também não altera o cálculo.
 - As janelas de Manning e de tabelas de referência são criadas na primeira abertura e reaproveitadas.
 - A compilação passou a usar `--optimize 1` e exclusões de módulos não carregados. O `unittest` foi retirado da lista, porque `fpdf/sign.py` importa `unittest.mock`.
 - O menu Ajuda ganhou o Resumo do Projeto, com atalhos para o GitHub.
-- O diálogo de salvamento propõe `HidrON_relatorio_DD-MM-AAAA_HH-MM-SS.pdf`, e o rodapé do PDF registra a hora com segundos.
+- O diálogo de salvamento propõe `HidroBR_relatorio_DD-MM-AAAA_HH-MM-SS.pdf`, e o rodapé do PDF registra a hora com segundos.
 
 ## Versão 2.9.9
 
 A versão 2.9.9 não altera o cálculo. O título da janela passou a exibir a versão, que já aparecia no menu Sobre e no rodapé, e as três referências vêm da mesma constante em `interface/janela.py`. O laudo já apagava `temp_e.png` e `temp_c.png` ao final da geração, e a imagem do remanso permanecia na pasta de trabalho. A exclusão passou a cobrir `temp_remanso.png`, e a referência guardada na janela é limpa junto, para que um segundo laudo não tente ler o arquivo removido. A malha do desenho recebeu um tom mais próximo do fundo, o que devolve a discrição da 2.9.5 sem voltar aos 1.575 retângulos.
 
 A compilação passou a tratar `.build` como cache permanente, a pular a recompilação quando o executável já está atualizado, a usar `--optimize 2` e a excluir módulos de teste e de interface gráfica não usados. A malha do desenho recebeu um tom mais próximo do fundo, o que devolve a discrição da 2.9.5 sem voltar aos 1.575 retângulos.
+
+O programa passou a se chamar HidroBR, e o repositório foi renomeado para `hidrobr`. A nova identificação aparece no título da janela, no menu Ajuda, no rodapé, no nome do executável, nos laudos exportados e na documentação. O título registrado no INPI permanece Hidro-BR, como consta do certificado.
 
 ## Método de cálculo
 
@@ -50,4 +52,4 @@ A `resolver_raiz`, em `calculo/numerico.py`, amplia o intervalo até a mudança 
 
 ## Conferência
 
-Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` estão aprovados nas três versões. Nenhuma fórmula foi alterada desde a 2.9.6. A versão 2.9.9 é publicada com o arquivo `HidrON_v2.9.9.exe`.
+Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` estão aprovados nas três versões. Nenhuma fórmula foi alterada desde a 2.9.6. A versão 2.9.9 é publicada com o arquivo `HidroBR_v2.9.9.exe`.

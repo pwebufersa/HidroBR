@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # =====================================================================
-# HidrON - compilar.py
-# Gera executavel\HidrON_v<versao>.exe reaproveitando o ambiente e a
+# HidroBR - compilar.py
+# Gera executavel\HidroBR_v<versao>.exe reaproveitando o ambiente e a
 # análise do PyInstaller guardados em .build, na raiz do projeto.
 # A pasta .build é o cache da compilação e não deve ser apagada: com ela,
 # apenas os módulos alterados são reanalisados, e uma segunda execução
@@ -24,10 +24,10 @@ SAIDA = os.path.join(RAIZ, "executavel")
 MARCA = os.path.join(CACHE, "requisitos.sha256")
 
 VERSAO = "2.9.9"
-NOME = "HidrON_v" + VERSAO
+NOME = "HidroBR_v" + VERSAO
 EXE = os.path.join(SAIDA, NOME + ".exe")
 
-# Módulos que jamais são carregados pelo HidrON. A exclusão encurta a análise
+# Módulos que jamais são carregados pelo HidroBR. A exclusão encurta a análise
 # do PyInstaller e reduz o tamanho do executável sem alterar o comportamento.
 # unittest fica de fora da lista porque fpdf/sign.py importa unittest.mock.
 EXCLUIR = [

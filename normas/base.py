@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # =====================================================================
-# HidrON - normas/base.py
+# HidroBR - normas/base.py
 # Referências do Manual de Hidráulica (Azevedo Netto) e ABNT
 # =====================================================================
 

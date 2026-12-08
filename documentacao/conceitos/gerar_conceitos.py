@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gera o PDF da apostila de conceitos do HidrON.
+"""Gera o PDF da apostila de conceitos do HidroBR.
 
 Execução: gerar.cmd, ou "python gerar_conceitos.py" nesta pasta.
 Saída: ..\\conceitos.pdf.
@@ -624,8 +624,8 @@ class Documento:
             "<< /Type /Catalog /Pages %d 0 R >>" % id_paginas).encode("latin-1")
         id_info = self._obj(
             "<< /Title (Agua em canais abertos: conceitos de hidraulica de "
-            "condutos livres) /Author (HidrON - UFERSA) "
-            "/Subject (Apostila de apoio) /Creator (HidrON) >>".encode("latin-1"))
+            "condutos livres) /Author (HidroBR - UFERSA) "
+            "/Subject (Apostila de apoio) /Creator (HidroBR) >>".encode("latin-1"))
         total = len(self.objetos)
 
         saida = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
@@ -824,14 +824,14 @@ CONTEUDO = [
 
     ("p", "A apostila segue a ordem usual de ensino: geometria, declividade, "
           "atrito, regime e remanso. Um mesmo canal é usado nos exemplos. O "
-          "programa HidrON reúne essas etapas e exporta o resultado em laudo, "
+          "programa HidroBR reúne essas etapas e exporta o resultado em laudo, "
           "como o exemplo disponível em documentacao/laudo-exemplo.pdf."),
 
     ("caixa", "frase", "Em uma frase",
      ["A geometria diz quanta água cabe, a declividade diz quanta energia "
       "existe, e a rugosidade diz quanta energia é perdida."]),
 
-    ("diagrama", "fluxo", "Percurso de um cálculo no HidrON. A incógnita "
+    ("diagrama", "fluxo", "Percurso de um cálculo no HidroBR. A incógnita "
                  "escolhida define o caminho.", "fluxo"),
 
     # ------------------------------------------------------------------
@@ -951,7 +951,7 @@ CONTEUDO = [
     ("p", "Quatro formulações são usadas, todas com vazão, área, raio "
           "hidráulico, declividade e um coeficiente de rugosidade."),
 
-    ("tabela", "Formulações de resistência usadas pelo HidrON.",
+    ("tabela", "Formulações de resistência usadas pelo HidroBR.",
      ["Método", "Coeficiente", "Equação da vazão"],
      [["Manning", "n", "Q = \\frac{1}{n}\\,A\\,R_h^{2/3}\\sqrt{I}"],
       ["Bazin", "gama", "Q = A\\,C\\,\\sqrt{R_h I}"],
@@ -1080,7 +1080,7 @@ CONTEUDO = [
     # ------------------------------------------------------------------
     ("secao", "Cálculo numérico, derivada e integral"),
 
-    ("p", "As contas do HidrON combinam três ideias do cálculo. Elas aparecem "
+    ("p", "As contas do HidroBR combinam três ideias do cálculo. Elas aparecem "
           "em pontos distintos do programa e explicam por que alguns "
           "resultados exigem iteração."),
 
@@ -1132,7 +1132,7 @@ CONTEUDO = [
     ("secao", "Resumo"),
 
     ("p", "O cálculo de um conduto livre combina geometria, declividade, "
-          "resistência e regime. O HidrON reúne essas etapas em uma janela, "
+          "resistência e regime. O HidroBR reúne essas etapas em uma janela, "
           "confere o resultado contra normas, desenha o perfil e exporta o "
           "laudo."),
 
@@ -1224,7 +1224,7 @@ class Revista:
                 familia="H", espacamento=0.6)
         d.linha(ESQ, 54.0, DIR, 54.0, LINHA, 0.8)
         d.linha(ESQ, 792.0, DIR, 792.0, LINHA, 0.8)
-        d.texto(ESQ, 804.0, [("HIDRON · UFERSA", False, None)], 7.0, CINZA,
+        d.texto(ESQ, 804.0, [("HIDROBR · UFERSA", False, None)], 7.0, CINZA,
                 familia="H", espacamento=0.5)
         numero = str(d.numero)
         medida_numero = largura_texto(numero, "H", True, 9.0)
@@ -1551,10 +1551,10 @@ def capa(documento):
             [("Conceitos de hidráulica de condutos livres", False, None)], 14.5,
             CINZA, familia="H")
     d.retangulo(ESQ, 282, LARGURA_TEXTO, 0.9, fundo=AZUL)
-    medida = largura_texto("Apostila de apoio ao programa HidrON", "T", False,
+    medida = largura_texto("Apostila de apoio ao programa HidroBR", "T", False,
                            12.5)
     d.texto((LARGURA - medida) / 2, 308,
-            [("Apostila de apoio ao programa HidrON", False, None)], 12.5,
+            [("Apostila de apoio ao programa HidroBR", False, None)], 12.5,
             TEXTO, familia="T")
 
     registro = d.registrar_imagem("capa", os.path.join(AQUI, "img", "capa.jpg"))
