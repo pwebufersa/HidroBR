@@ -2,7 +2,7 @@
 
 ## Organização
 
-As pastas `motor_calculo` e `inteligencia` passaram a se chamar `calculo` e `normas`. Os arquivos ganharam nomes curtos e diretos: `janela.py`, `desenho.py`, `painel.py`, `geometria.py`, `pdf.py`, `graficos.py`, `base.py`, `tabelas.py` e `laudo.py`. Todos os imports foram atualizados, e a estrutura passou a ser a mesma descrita no [relatório](docs/relatorio.md).
+As pastas `motor_calculo` e `inteligencia` passaram a se chamar `calculo` e `normas`. Os arquivos ganharam nomes curtos e diretos: `janela.py`, `desenho.py`, `painel.py`, `geometria.py`, `pdf.py`, `graficos.py`, `base.py`, `tabelas.py` e `laudo.py`. Todos os imports foram atualizados, e a estrutura passou a ser a mesma descrita no [relatório](relatorio.md).
 
 ## Correções
 
@@ -77,7 +77,7 @@ O defeito do tirante continua reproduzível na versão antiga. Em seção circul
 | 0,50 m | 1,00 m | 0,50 m | 100% | 1,6 × 10⁻⁸ % |
 | 0,60 m | 1,00 m | 0,60 m | 49% | 2,4 × 10⁻⁹ % |
 
-A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](docs/comparacao-versoes.html).
+A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](comparacao-versoes.html).
 
 ## Testes
 

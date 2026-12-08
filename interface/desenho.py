@@ -85,10 +85,16 @@ class DesenhistaCanvas:
         x_agua_dir = cx
 
         # --- MALHA DE PONTOS (Background milimetrado) ---
+        # Uma linha pontilhada por coluna e por linha substitui a malha de
+        # retângulos. O desenho fica igual e a contagem de itens do canvas cai
+        # de milhares para algumas dezenas, o que acelera cada redesenho.
         passo_grid = 20
         for x in range(0, width, passo_grid):
-            for y in range(0, height, passo_grid):
-                canvas.create_rectangle(x, y, x+1, y+1, fill=cls.COR_GRID, outline="")
+            canvas.create_line(x, 0, x, height, fill=cls.COR_GRID,
+                               dash=(1, passo_grid - 1), width=1)
+        for y in range(0, height, passo_grid):
+            canvas.create_line(0, y, width, y, fill=cls.COR_GRID,
+                               dash=(1, passo_grid - 1), width=1)
 
         # --- EIXO DE SIMETRIA (Traço-ponto) ---
         if forma != "Sarjeta":

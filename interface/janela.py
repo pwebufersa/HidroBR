@@ -246,6 +246,14 @@ class HidronInterface:
             self.root.after_cancel(self._tarefa_desenho)
         self._tarefa_desenho = self.root.after(60, self._atualizar_desenho_realtime)
 
+    def _ao_redimensionar(self, evento):
+        """Agrupa os eventos de redimensionamento e ignora tamanho repetido."""
+        tamanho = (evento.width, evento.height)
+        if tamanho == getattr(self, "_ultimo_tamanho_canvas", None):
+            return
+        self._ultimo_tamanho_canvas = tamanho
+        self._agendar_desenho()
+
     def _atualizar_desenho_realtime(self, event=None):
         self._tarefa_desenho = None
         forma = self.combo_secao.get()
@@ -405,7 +413,7 @@ class HidronInterface:
 
         self.canvas = tk.Canvas(painel_centro, bg="#1e242e", highlightthickness=1, highlightbackground="#2d3440")
         self.canvas.pack(expand=True, fill=tk.BOTH, pady=(0, 10))
-        self.canvas.bind("<Configure>", self._atualizar_desenho_realtime)
+        self.canvas.bind("<Configure>", self._ao_redimensionar)
 
         frame_laudo_container = tk.Frame(painel_centro, bg="#2d3440", height=110)
         frame_laudo_container.pack(fill=tk.X, pady=(5, 0))

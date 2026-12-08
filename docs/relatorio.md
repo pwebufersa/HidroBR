@@ -56,23 +56,24 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 ## Desempenho
 
-A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 282 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 25 ms, com média de 0,1 ms por solução. Na comparação com a 2.9.5, o tempo por solução caiu de 0,66 ms para 0,12 ms, ganho de 5,7 vezes. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
+A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 282 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 25 ms, com média de 0,1 ms por solução. Na comparação com a 2.9.5, o tempo por solução caiu de 0,66 ms para 0,12 ms, ganho de 5,7 vezes. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão. A malha do desenho passou de 1.575 retângulos para 80 linhas pontilhadas. Um redesenho completo de 900 x 700 pontos leva 6,8 ms, e os eventos de redimensionamento também são agrupados por 60 ms.
 
 ## Inventário
 
-Estado atual do repositório, com 40 arquivos versionados e 1.367,9 KB no total.
+Estado atual do repositório, com 52 arquivos versionados e 3.568,5 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
-| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 16,6 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
+| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `.gitignore` | 5 | 5,8 KB | Entrada, compilação, dependências e apresentação. |
 | `calculo/` | 8 | 24,7 KB | Geometria, rotinas numéricas, quatro métodos de resistência e remanso. |
-| `interface/` | 5 | 107,1 KB | Janela, desenho da seção, painel e janela de remanso. |
+| `interface/` | 5 | 107,8 KB | Janela, desenho da seção, painel e janela de remanso. |
 | `normas/` | 4 | 8,9 KB | Carregamento das tabelas, limites normativos e geração de alertas. |
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
 | `testes/` | 3 | 18,8 KB | Conferência dos quatro métodos, dos alertas e das precisões, sem abrir a interface. |
-| `docs/` | 5 | 1.171,1 KB | Relatório, diagrama, certificado do INPI, comparação entre versões e tutorial em PDF. |
-| `.github/workflows/` | 1 | 1,0 KB | Compilação automática. |
+| `docs/` | 7 | 1.807,4 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
+| `docs/conceitos/` | 10 | 1.573,5 KB | Gerador do PDF de conceitos, comando de geração e imagens. |
+| `.github/workflows/` | 2 | 2,0 KB | Compilação automática e geração do PDF de conceitos. |
 
 Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `dist/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.
 
