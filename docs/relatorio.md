@@ -42,6 +42,7 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 - O ambiente e a pasta de trabalho do PyInstaller ficam em `.build`, na raiz do projeto, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos. As seguintes reaproveitam a análise anterior e ficam bem mais rápidas.
 - A compilação exige Python 3.12. Em Python 3.15 o executável abre e encerra com violação de acesso.
 - O GitHub Actions executa a mesma compilação a cada alteração enviada, guarda o executável entre os artefatos da execução e o anexa à versão publicada quando um marcador `v*` é enviado.
+- As quatro ações do fluxo estão nas versões que rodam em Node 24: `checkout@v7`, `setup-python@v7`, `upload-artifact@v7` e `action-gh-release@v3`. O aviso de descontinuação do Node 20 deixou de aparecer.
 
 ## Desempenho
 
