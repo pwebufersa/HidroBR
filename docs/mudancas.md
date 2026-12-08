@@ -105,6 +105,12 @@ A malha de papel milimetrado era composta por 1.575 retângulos de um pixel, em 
 
 O evento `<Configure>` chamava o desenho diretamente, uma vez por evento. Agora o evento é agrupado pelo mesmo atraso de 60 ms usado na digitação, e tamanhos repetidos são ignorados. A janela pode ser arrastada sem dezenas de repinturas por segundo.
 
+### Painel de entradas
+
+Os campos do painel esquerdo eram criados sem empacotamento e apareciam apenas depois do primeiro redesenho. Como o painel era reempacotado a cada desenho, a largura oscilava, um novo evento `<Configure>` era disparado e o ciclo se repetia, deixando a janela sem os campos.
+
+A montagem passou a empacotar o painel ao final da construção da interface, e o reempacotamento só ocorre quando o conjunto de campos visíveis muda. A janela também passou a ser dimensionada pelo tamanho da tela, com margem e centralização. A correção foi aplicada depois da publicação do binário 2.9.7 e está presente na branch `main`.
+
 ### Conferência
 
 Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` continuam aprovados. Nenhuma rotina de cálculo foi alterada. A versão 2.9.7 é publicada com o arquivo `HidrON_v2.9.7.exe`.
