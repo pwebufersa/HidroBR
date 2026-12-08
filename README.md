@@ -18,7 +18,7 @@ A ferramenta tem potencial para apoiar tanto o ensino de Hidrologia quanto o tra
 
 [Executável pronto para uso](https://github.com/pwebufersa/hidron/releases/latest)
 
-O arquivo `HidrON_v2.9.6.exe` da versão 2.9.6 é encontrado na seção de anexos da versão mais recente, sob o rótulo `Assets`. O download exige uma conta do GitHub com acesso a este repositório, porque ele é privado. Nada precisa ser instalado no computador, e o Python não é necessário.
+O arquivo `HidrON_v2.9.6.exe` da versão 2.9.6 é encontrado na seção de anexos da versão mais recente, sob o rótulo `Assets`. Nada precisa ser instalado no computador, e o Python não é necessário.
 
 ## Para quem vai mexer no código
 
