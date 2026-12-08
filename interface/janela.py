@@ -313,9 +313,9 @@ class HidroBRInterface:
         menu_ajuda = tk.Menu(menubar, tearoff=0)
         menu_ajuda.add_command(label="Resumo do Projeto", command=self.abrir_ajuda)
         menu_ajuda.add_command(label="Página do Projeto no GitHub",
-                               command=lambda: webbrowser.open("https://github.com/pwebufersa/hidrobr"))
+                               command=lambda: webbrowser.open("https://github.com/pwebufersa/HidroBR"))
         menu_ajuda.add_separator()
-        menu_ajuda.add_command(label="Sobre o HidroBR", command=lambda: messagebox.showinfo("Sobre", f"HidroBR v{VERSAO}\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidrobr"))
+        menu_ajuda.add_command(label="Sobre o HidroBR", command=lambda: messagebox.showinfo("Sobre", f"HidroBR v{VERSAO}\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/HidroBR"))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -361,9 +361,9 @@ class HidroBRInterface:
                  font=("Arial", 10, "bold")).pack(anchor="w", padx=18, pady=(14, 4))
 
         for rotulo, url in (
-            ("Página do projeto no GitHub", "https://github.com/pwebufersa/hidrobr"),
-            ("README com perguntas frequentes", "https://github.com/pwebufersa/hidrobr/blob/main/README.md"),
-            ("Baixar o executável", "https://github.com/pwebufersa/hidrobr/releases/latest"),
+            ("Página do projeto no GitHub", "https://github.com/pwebufersa/HidroBR"),
+            ("README com perguntas frequentes", "https://github.com/pwebufersa/HidroBR/blob/main/README.md"),
+            ("Baixar o executável", "https://github.com/pwebufersa/HidroBR/releases/latest"),
         ):
             link = tk.Label(win, text=rotulo, bg="#2d3440", fg="#57cc99",
                             font=("Arial", 10, "underline"), cursor="hand2")

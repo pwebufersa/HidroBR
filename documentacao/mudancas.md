@@ -42,7 +42,7 @@ A versão 2.9.9 não altera o cálculo. O título da janela passou a exibir a ve
 
 A compilação passou a tratar `.build` como cache permanente, a pular a recompilação quando o executável já está atualizado, a usar `--optimize 2` e a excluir módulos de teste e de interface gráfica não usados. A malha do desenho recebeu um tom mais próximo do fundo, o que devolve a discrição da 2.9.5 sem voltar aos 1.575 retângulos.
 
-O programa passou a se chamar HidroBR, e o repositório foi renomeado para `hidrobr`. A nova identificação aparece no título da janela, no menu Ajuda, no rodapé, no nome do executável, nos laudos exportados e na documentação. O título registrado no INPI permanece Hidro-BR, como consta do certificado.
+O programa passou a se chamar HidroBR, e o repositório foi renomeado para `HidroBR`. A nova identificação aparece no título da janela, no menu Ajuda, no rodapé, no nome do executável, nos laudos exportados e na documentação. O título registrado no INPI permanece Hidro-BR, como consta do certificado.
 
 ## Método de cálculo
 
