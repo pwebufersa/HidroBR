@@ -8,6 +8,6 @@
 - `interface/`, `calculo/`, `normas/`, `exportacao/` e `dados/`
 - Compilação local por `python compilar.py`, com saída em `dist\HidrON.exe`
 - O GitHub Actions gera o executável a cada push e o anexa a releases com tag `v*`
-- Requisitos: Python 3.12, numpy, matplotlib e fpdf2
+- Requisitos em `requirements.txt`, sobre Python 3.12
 
-[Relatório completo](relatorio.md)
+[Relatório completo](docs/relatorio.md)

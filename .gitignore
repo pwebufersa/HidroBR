@@ -4,3 +4,4 @@ dist/
 build/
 *.spec
 temp_*.png
+.agents/

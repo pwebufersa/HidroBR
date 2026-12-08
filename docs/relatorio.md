@@ -90,7 +90,7 @@ Dos 22 arquivos de código e dados, todos estão no repositório. O restante da 
 | `.history/` | 1.586 | 50,8 MB | Descartado |
 | `venv/` | 8.485 | 204,7 MB | Descartado |
 | `.git/` | 1 | 352 B | Descartado |
-| `.agents/` | 1 | 352 B | Recuperado |
+| `.agents/` | 1 | 352 B | Movido para o temporário |
 | `__pycache__/` | 4 na raiz, mais uma por pacote | 68,8 KB | Descartado |
 | `desktop.ini` | 18, espalhados pelas pastas | 352 B cada | Descartado |
 | `dados/` | 6 | 8,6 KB | 5 JSON mantidos |
@@ -131,7 +131,67 @@ Nenhuma pasta de código foi perdida. O que desapareceu do repositório é mater
 
 ### A pasta `.agents`
 
-A pasta `.agents` foi recuperada do Drive e está no repositório. Ela nunca teve instruções, código ou configuração do programa. Continha apenas um `desktop.ini` de 352 bytes, criado pelo Google Drive em 08/12/2026, com duas seções: `[.ShellClassInfo]`, que define o ícone da pasta apontando para `GoogleDriveFS.exe`, e `[ViewState]`, que guarda o modo de exibição. Em outras palavras, a pasta apenas informava ao Windows como desenhar o ícone e a visualização daquele diretório. O arquivo foi mantido por registro de procedência, e nenhum módulo o lê.
+A pasta foi analisada e retirada do repositório, porque não faz parte do programa. Uma cópia foi guardada em `%TEMP%\opencode\procedencia\agents`, fora do controle de versão. O conteúdo completo era este:
+
+| Item | Tipo | Tamanho | Papel |
+|---|---|---|---|
+| `agents\` | pasta | um único arquivo | criada pelo Google Drive durante a sincronização |
+| `agents\desktop.ini` | arquivo oculto de sistema | 352 bytes | configuração de ícone e de exibição da pasta |
+
+Transcrição integral do `desktop.ini`:
+
+```ini
+[.ShellClassInfo]
+ConfirmFileOp=0
+IconResource=C:\Program Files\Google\Drive File Stream\134.0.1.0\GoogleDriveFS.exe,27
+[ViewState]
+Mode=
+Vid=
+FolderType=Generic
+Logo=
+```
+
+Cada chave tem uma função de interface, nenhuma de software:
+
+- `[.ShellClassInfo]` abre o bloco que o Windows Explorer lê para desenhar a pasta.
+- `ConfirmFileOp=0` dispensa a confirmação ao mover ou excluir a pasta.
+- `IconResource` aponta para o 28º ícone embutido no `GoogleDriveFS.exe`, o que explica o desenho do Drive sobre a pasta.
+- `[ViewState]` guarda o modo de exibição. Todos os campos estão vazios ou no valor genérico.
+
+A pasta existe desde 17/08/2026, e o `desktop.ini` foi criado em 08/12/2026 às 11:02, no mesmo dia da cópia, sinal de que o arquivo nasceu da sincronização, não do projeto. Nenhuma instrução, nenhum código e nenhuma configuração do HidrON passaram por ali. A pasta não é lida por módulo algum, não entra no executável e é recriada pelo Drive quando necessário.
+
+## Organização do repositório
+
+O que participa da compilação fica na raiz e nos quatro pacotes. O que serve de apoio fica separado em `docs` e `.github`.
+
+```text
+HidrON/
+├── main.py
+├── compilar.py
+├── requirements.txt
+├── README.md
+├── .github/workflows/compilar.yml
+├── calculo/
+├── interface/
+├── normas/
+├── exportacao/
+├── dados/
+└── docs/
+    ├── relatorio.md
+    └── arquitetura.svg
+```
+
+| Caminho | Conteúdo | Entra no executável |
+|---|---|---|
+| `main.py` | ponto de entrada da aplicação | Sim |
+| `calculo/`, `interface/`, `normas/`, `exportacao/` | código do programa | Sim |
+| `dados/` | tabelas JSON de consulta | Sim, embutido |
+| `compilar.py` | build local com cache | Não |
+| `requirements.txt` | dependências do build e da execução | Não |
+| `.github/workflows/compilar.yml` | build automático no GitHub Actions | Não |
+| `docs/` | relatório e diagrama | Não |
+| `README.md` | apresentação do repositório | Não |
+
 
 ## Divulgação
 
