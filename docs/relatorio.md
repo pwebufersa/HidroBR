@@ -60,7 +60,7 @@ A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em
 
 ## Inventário
 
-Estado atual do repositório, com 52 arquivos versionados e 3.561,8 KB no total.
+Estado atual do repositório, com 52 arquivos versionados e 3.561,9 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
