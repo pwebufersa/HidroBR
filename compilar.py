@@ -5,6 +5,10 @@
 # guardados em .build, na raiz do projeto. Da segunda compilação em
 # diante apenas os módulos alterados são reanalisados, o que reduz o
 # tempo total. A pasta .build fica fora do controle de versão.
+#
+# As dependências vêm de requirements.txt. A instalação tenta primeiro
+# o cache local do uv, com --offline, e recorre à rede apenas quando o
+# cache não tem o pacote resolvido.
 # =====================================================================
 
 import os
@@ -17,11 +21,10 @@ CACHE = os.path.join(RAIZ, ".build")
 AMBIENTE = os.path.join(CACHE, "venv312")
 TRABALHO = os.path.join(CACHE, "pyinstaller")
 PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")
+REQUISITOS = os.path.join(RAIZ, "requirements.txt")
 
 VERSAO = "2.9.7"
 NOME = "HidrON_v" + VERSAO
-
-DEPENDENCIAS = ["numpy", "matplotlib", "fpdf2", "pyinstaller"]
 
 
 def rodar(comando, descricao):
@@ -29,6 +32,16 @@ def rodar(comando, descricao):
     if subprocess.run(comando, cwd=RAIZ).returncode != 0:
         sys.exit("Falha em: " + descricao)
     print(f"{descricao}: {time.perf_counter() - inicio:.1f} s")
+
+
+def instalar(comando):
+    inicio = time.perf_counter()
+    offline = subprocess.run(comando + ["--offline"], cwd=RAIZ, capture_output=True)
+    if offline.returncode == 0:
+        print(f"Dependências em cache: {time.perf_counter() - inicio:.1f} s")
+        return
+    print("Cache incompleto, instalando pela rede...")
+    rodar(comando, "Dependências")
 
 
 def preparar_ambiente():
@@ -44,8 +57,8 @@ def preparar_ambiente():
     )
     if teste.returncode != 0:
         print("Instalando dependências no ambiente em cache...")
-        rodar([sys.executable, "-m", "uv", "pip", "install", "--python", PYTHON, *DEPENDENCIAS],
-              "Dependências")
+        instalar([sys.executable, "-m", "uv", "pip", "install",
+                  "--python", PYTHON, "-r", REQUISITOS])
 
 
 def compilar():
