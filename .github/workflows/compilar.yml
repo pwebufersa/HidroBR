@@ -30,9 +30,12 @@ jobs:
 
       - name: Compilar executável
         run: >
-          pyinstaller --noconfirm --onefile --windowed --optimize 1
+          pyinstaller --noconfirm --onefile --windowed --optimize 2
           --name HidrON_v2.9.9 --add-data "dados;dados" --distpath executavel
           --exclude-module mpl_toolkits
+          --exclude-module matplotlib.tests --exclude-module numpy.tests
+          --exclude-module numpy.f2py --exclude-module numpy.distutils
+          --exclude-module PIL.ImageQt --exclude-module PIL.ImageGrab
           --exclude-module PyQt5 --exclude-module PyQt6
           --exclude-module PySide2 --exclude-module PySide6
           --exclude-module gi --exclude-module cairo

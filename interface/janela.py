@@ -15,6 +15,10 @@ from interface.desenho import DesenhistaCanvas
 from interface.painel import PainelDireito
 from normas.tabelas import GerenciadorTabelas
 
+# Versão exibida no título da janela, no menu Sobre e no rodapé.
+VERSAO = "2.9.9"
+
+
 class PostItTooltip:
     """Cria uma janela flutuante estilo Post-it para exibir detalhes da Função."""
     def __init__(self, widget, text):
@@ -47,7 +51,7 @@ class PostItTooltip:
 class HidronInterface:
     def __init__(self, root):
         self.root = root
-        self.root.title("HidrON - Sistema Especialista em Condutos Livres")
+        self.root.title(f"HidrON {VERSAO} - Sistema Especialista em Condutos Livres")
         largura = min(1280, self.root.winfo_screenwidth() - 60)
         altura = min(850, self.root.winfo_screenheight() - 90)
         x = max(0, (self.root.winfo_screenwidth() - largura) // 2)
@@ -311,7 +315,7 @@ class HidronInterface:
         menu_ajuda.add_command(label="Página do Projeto no GitHub",
                                command=lambda: webbrowser.open("https://github.com/pwebufersa/hidron"))
         menu_ajuda.add_separator()
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.9\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
+        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", f"HidrON v{VERSAO}\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -515,7 +519,7 @@ class HidronInterface:
         rodape = tk.Frame(self.root, bg="#1a1f26", height=25)
         rodape.pack(side=tk.BOTTOM, fill=tk.X)
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
-        tk.Label(rodape, text="HidrON v2.9.9 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
+        tk.Label(rodape, text=f"HidrON v{VERSAO} (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
         # O painel de entradas é montado antes do primeiro desenho. Sem esta
         # chamada, os campos só apareciam quando o usuário trocava a seção.
@@ -938,6 +942,7 @@ class HidronInterface:
         try:
             # Importação tardia: o matplotlib só é carregado quando esta janela é aberta
             from interface.janela_remanso import JanelaRemanso
+
             forma_atual = self.combo_secao.get()
 
             def obter_valor(chave):

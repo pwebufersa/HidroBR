@@ -52,9 +52,9 @@ O Pillow e o fontTools chegam com o fpdf2, para as imagens e as fontes do PDF. N
 
 ## Compilar
 
-- `python compilar.py` gera `executavel\HidrON_v2.9.9.exe`, arquivo único de cerca de 42,7 MB com a pasta `dados` embutida.
-- O ambiente e a pasta de trabalho ficam em `.build`, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos.
-- A compilação usa Python 3.12, `--optimize 1` e exclui os módulos não carregados: `mpl_toolkits`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. O `unittest` fica de fora da lista, porque `fpdf/sign.py` importa `unittest.mock`.
+- `python compilar.py` gera `executavel\HidrON_v2.9.9.exe`, arquivo único de cerca de 39 MB com a pasta `dados` embutida.
+- O ambiente e a análise do PyInstaller ficam em `.build`, fora do controle de versão, e funcionam como cache: só os módulos alterados são reanalisados. A pasta não deve ser apagada. Quando o executável já é mais novo que todas as fontes e os JSON, `compilar.py` encerra sem recompilar.
+- A compilação usa Python 3.12, `--optimize 2` e exclui os módulos não carregados: `mpl_toolkits`, `matplotlib.tests`, `numpy.tests`, `numpy.f2py`, `numpy.distutils`, `PIL.ImageQt`, `PIL.ImageGrab`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. O `unittest` fica de fora da lista, porque `fpdf/sign.py` importa `unittest.mock`. O resumo de `requirements.txt` é gravado em `.build/requisitos.sha256`, e a sondagem de importação só ocorre quando ele muda.
 - O GitHub Actions repete a compilação a cada envio, executa `testes/conferencia.py` e `testes/precisao.py`, guarda o executável entre os artefatos e o anexa à release quando uma tag `v*` é enviada.
 - `python testes/conferencia.py` confere os 282 casos dos quatro métodos, mais três alertas de velocidade, e `python testes/precisao.py` compara com uma bisseção em Decimal de 50 dígitos, sem abrir a interface.
 

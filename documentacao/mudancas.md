@@ -38,7 +38,9 @@ A versão 2.9.8 também não altera o cálculo.
 
 ## Versão 2.9.9
 
-A versão 2.9.9 não altera o cálculo. O laudo já apagava `temp_e.png` e `temp_c.png` ao final da geração, e a imagem do remanso permanecia na pasta de trabalho. A exclusão passou a cobrir `temp_remanso.png`, e a referência guardada na janela é limpa junto, para que um segundo laudo não tente ler o arquivo removido.
+A versão 2.9.9 não altera o cálculo. O título da janela passou a exibir a versão, que já aparecia no menu Sobre e no rodapé, e as três referências vêm da mesma constante em `interface/janela.py`. O laudo já apagava `temp_e.png` e `temp_c.png` ao final da geração, e a imagem do remanso permanecia na pasta de trabalho. A exclusão passou a cobrir `temp_remanso.png`, e a referência guardada na janela é limpa junto, para que um segundo laudo não tente ler o arquivo removido. A malha do desenho recebeu um tom mais próximo do fundo, o que devolve a discrição da 2.9.5 sem voltar aos 1.575 retângulos.
+
+A compilação passou a tratar `.build` como cache permanente, a pular a recompilação quando o executável já está atualizado, a usar `--optimize 2` e a excluir módulos de teste e de interface gráfica não usados. A malha do desenho recebeu um tom mais próximo do fundo, o que devolve a discrição da 2.9.5 sem voltar aos 1.575 retângulos.
 
 ## Método de cálculo
 

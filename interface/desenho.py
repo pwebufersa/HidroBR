@@ -10,7 +10,7 @@ class DesenhistaCanvas:
     COR_BORDA_AGUA = "#005b96"
     COR_TEXTO = "#ff6b6b"
     COR_COTA = "#8892b0"
-    COR_GRID = "#3a4454"  # Pontos do papel milimetrado (sutil)
+    COR_GRID = "#2e3644"  # Pontos do papel milimetrado (suave, como na 2.9.5)
     COR_EIXO = "#3a4659"  # Eixo de simetria central
 
     @classmethod
