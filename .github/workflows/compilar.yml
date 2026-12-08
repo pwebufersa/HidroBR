@@ -1,0 +1,42 @@
+name: compilar
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install numpy matplotlib fpdf2 pyinstaller
+
+      - name: Compilar executável
+        run: >
+          pyinstaller --noconfirm --onefile --windowed --name HidrON
+          --add-data "dados;dados" main.py
+
+      - name: Guardar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: HidrON-windows
+          path: dist/HidrON.exe
+          if-no-files-found: error
+
+      - name: Anexar à release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/HidrON.exe
