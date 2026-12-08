@@ -7,7 +7,7 @@ on:
       - "**/*.py"
       - "dados/**"
       - "requirements.txt"
-      - "docs/conceitos/**"
+      - "documentacao/conceitos/**"
   workflow_dispatch:
 
 permissions:
@@ -28,16 +28,16 @@ jobs:
           python-version: "3.12"
 
       - name: Gerar o PDF
-        run: python docs/conceitos/gerar_conceitos.py
+        run: python documentacao/conceitos/gerar_conceitos.py
 
       - name: Publicar a alteração
         run: |
-          if git diff --quiet -- docs/conceitos.pdf; then
+          if git diff --quiet -- documentacao/conceitos.pdf; then
             echo "PDF sem alteração."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/conceitos.pdf
+          git add documentacao/conceitos.pdf
           git commit -m "PDF de conceitos regenerado"
           git push

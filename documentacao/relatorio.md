@@ -71,15 +71,15 @@ Estado atual do repositório, com 52 arquivos versionados e 3.979,5 KB no total.
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
 | `testes/` | 3 | 18,8 KB | Conferência dos quatro métodos, dos alertas e das precisões, sem abrir a interface. |
-| `docs/` | 7 | 2.010,6 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
-| `docs/conceitos/` | 10 | 1.780,0 KB | Gerador do PDF de conceitos, comando de geração e imagens. |
+| `documentacao/` | 7 | 2.010,6 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
+| `documentacao/conceitos/` | 10 | 1.780,0 KB | Gerador do PDF de conceitos, comando de geração e imagens. |
 | `.github/workflows/` | 2 | 2,0 KB | Compilação automática e geração do PDF de conceitos. |
 
 Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `executavel/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.
 
 ### Registro no INPI
 
-O programa está registrado no Instituto Nacional da Propriedade Industrial sob o título Hidro-BR, e o certificado acompanha o repositório em `docs/registro-inpi-hidro-br.pdf`.
+O programa está registrado no Instituto Nacional da Propriedade Industrial sob o título Hidro-BR, e o certificado acompanha o repositório em `documentacao/registro-inpi-hidro-br.pdf`.
 
 | Campo | Valor |
 |---|---|

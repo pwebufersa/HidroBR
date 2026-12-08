@@ -10,7 +10,7 @@ Um programa para Windows, distribuído em um único arquivo, sem instalação. C
 
 **Como foi o processo de registro?**
 
-O pedido foi conduzido pelo NIT da UFERSA, em nome da Universidade. A participação da UFERSA foi decisiva, porque o registro no INPI envolve exigências burocráticas que não seriam atendidas sem o apoio institucional. O resultado é o registro BR512026011031-9, sob o título Hidro-BR, com criação em 20/06/2026, publicação em 05/08/2026 e expedição em 24/11/2026. O processo levou cinco meses. O certificado está em [docs/registro-inpi-hidro-br.pdf](docs/registro-inpi-hidro-br.pdf).
+O pedido foi conduzido pelo NIT da UFERSA, em nome da Universidade. A participação da UFERSA foi decisiva, porque o registro no INPI envolve exigências burocráticas que não seriam atendidas sem o apoio institucional. O resultado é o registro BR512026011031-9, sob o título Hidro-BR, com criação em 20/06/2026, publicação em 05/08/2026 e expedição em 24/11/2026. O processo levou cinco meses. O certificado está em [documentacao/registro-inpi-hidro-br.pdf](documentacao/registro-inpi-hidro-br.pdf).
 
 **Quem participou do projeto?**
 
@@ -26,10 +26,10 @@ No ensino de Hidrologia e de Hidráulica, em prefeituras nos projetos de drenage
 
 ## Documentos
 
-- [Relatório completo](docs/relatorio.md): descreve os módulos, os conceitos de hidráulica e a compilação.
-- [Comparação entre versões](docs/comparacao-versoes.md): confronta as 204 soluções da 2.9.5, as da 2.9.6 e as alterações da 2.9.7, e mostra onde estava o erro do tirante.
-- [Conceitos de hidráulica](docs/conceitos.pdf): apostila ilustrada de condutos livres, em PDF, gerada pelo script em `docs/conceitos/`.
-- [Laudo de exemplo](docs/laudo-exemplo.pdf): laudo produzido pelo programa para um canal trapezoidal de concreto.
-- [Mudanças das versões](docs/mudancas.md): reúne as correções, as otimizações e os testes da 2.9.6 e da 2.9.7.
+- [Relatório completo](documentacao/relatorio.md): descreve os módulos, os conceitos de hidráulica e a compilação.
+- [Comparação entre versões](documentacao/comparacao-versoes.md): confronta as 204 soluções da 2.9.5, as da 2.9.6 e as alterações da 2.9.7, e mostra onde estava o erro do tirante.
+- [Conceitos de hidráulica](documentacao/conceitos.pdf): apostila ilustrada de condutos livres, em PDF, gerada pelo script em `documentacao/conceitos/`.
+- [Laudo de exemplo](documentacao/laudo-exemplo.pdf): laudo produzido pelo programa para um canal trapezoidal de concreto.
+- [Mudanças das versões](documentacao/mudancas.md): reúne as correções, as otimizações e os testes da 2.9.6 e da 2.9.7.
 - [Versão 2.9.5](https://github.com/pwebufersa/hidron/tree/v2.9.5): a branch histórica guarda o código anterior, para comparação.
-- [Registro no INPI](docs/registro-inpi-hidro-br.pdf): apresenta o certificado do programa, sob o título Hidro-BR.
+- [Registro no INPI](documentacao/registro-inpi-hidro-br.pdf): apresenta o certificado do programa, sob o título Hidro-BR.

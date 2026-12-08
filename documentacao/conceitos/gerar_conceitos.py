@@ -825,7 +825,7 @@ CONTEUDO = [
     ("p", "A apostila segue a ordem usual de ensino: geometria, declividade, "
           "atrito, regime e remanso. Um mesmo canal é usado nos exemplos. O "
           "programa HidrON reúne essas etapas e exporta o resultado em laudo, "
-          "como o exemplo disponível em docs/laudo-exemplo.pdf."),
+          "como o exemplo disponível em documentacao/laudo-exemplo.pdf."),
 
     ("caixa", "frase", "Em uma frase",
      ["A geometria diz quanta água cabe, a declividade diz quanta energia "
