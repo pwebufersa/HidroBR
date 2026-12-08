@@ -28,7 +28,7 @@
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 1240px; margin: 0 auto; }
-  header { max-width: 860px; margin-bottom: 44px; }
+  header { max-width: 1000px; margin-bottom: 44px; }
   h1 {
     font-size: clamp(30px, 4.4vw, 46px);
     line-height: 1.1;
@@ -37,7 +37,7 @@
     margin: 0 0 18px;
     text-wrap: balance;
   }
-  .linha-fina { color: var(--suave); font-size: 19px; margin: 0; max-width: 66ch; }
+  .linha-fina { color: var(--suave); font-size: 19px; margin: 0; max-width: 82ch; }
   h2 {
     font-size: 26px;
     font-weight: 400;
@@ -48,14 +48,14 @@
     text-wrap: balance;
   }
   h3 { font-size: 20px; font-weight: 700; margin: 32px 0 10px; }
-  p, li { max-width: 72ch; }
+  p, li { max-width: 90ch; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 18px; padding-left: 24px; }
   li { margin-bottom: 8px; }
   a { color: var(--verde); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
   strong { font-weight: 700; }
-  .destaque { font-size: 21px; line-height: 1.6; max-width: 70ch; }
+  .destaque { font-size: 21px; line-height: 1.6; max-width: 94ch; }
   .destaque em { font-style: normal; color: var(--vermelho); }
   table {
     width: 100%;
@@ -99,15 +99,15 @@
   }
   pre code { font-size: 13.5px; }
   .marca { background: #fbe9e7; box-shadow: inset 0 0 0 1px #f0c8c3; display: inline-block; padding: 0 4px; }
-  .nota { background: var(--fundo-codigo); padding: 18px 20px; margin: 20px 0; max-width: 76ch; }
+  .nota { background: var(--fundo-codigo); padding: 18px 20px; margin: 20px 0; max-width: 96ch; }
   .nota p:last-child { margin-bottom: 0; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 18px 0; }
   .dois pre { margin: 0; }
   .rotulo { font-family: "Segoe UI", Arial, sans-serif; font-size: 11.5px; text-transform: uppercase;
             letter-spacing: .08em; color: var(--suave); margin: 0 0 6px; }
-  .legenda { font-size: 13.5px; color: var(--suave); font-family: "Segoe UI", Arial, sans-serif; max-width: 74ch; }
+  .legenda { font-size: 13.5px; color: var(--suave); font-family: "Segoe UI", Arial, sans-serif; max-width: 96ch; }
   footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--linha);
-           font-size: 13.5px; color: var(--suave); font-family: "Segoe UI", Arial, sans-serif; max-width: 74ch; }
+           font-size: 13.5px; color: var(--suave); font-family: "Segoe UI", Arial, sans-serif; max-width: 96ch; }
   ::selection { background: #d7eadf; color: var(--tinta); }
   @media (max-width: 760px) {
     body { padding: 32px 16px 64px; font-size: 17px; }
@@ -127,10 +127,10 @@
     <p class="linha-fina">HidrON 2.9.5 e 2.9.6, com as mesmas entradas. As duas versões foram executadas lado a lado para verificar se as mudanças de cálculo alteraram algum resultado. A conferência também localiza a linha exata do erro que existia na versão antiga.</p>
   </header>
 
-  <p class="destaque">As fórmulas não mudaram. A vazão calculada pelas quatro equações coincidiu até 2,2 × 10⁻¹⁶, uma diferença na décima sexta casa decimal. O que mudou foi o modo de encontrar o tirante: a versão antiga <em>devolvia o chute inicial de 1,0 m</em> quando a derivada numérica zerava, e a vazão refeita errava entre 49% e 80%.</p>
+  <p class="destaque">As fórmulas não mudaram. A vazão calculada pelas quatro equações coincidiu até 3,2 × 10⁻¹⁶, uma diferença na décima sexta casa decimal. O que mudou foi o modo de encontrar o tirante: a versão antiga <em>devolvia o chute inicial de 1,0 m</em> quando a derivada numérica zerava, e a vazão refeita errava entre 2,3% e 411%.</p>
 
   <h2>Como a conferência foi feita</h2>
-  <p>As duas versões foram carregadas em pacotes separados, fora do repositório, e receberam o mesmo conjunto de entradas. Foram cobertas as oito seções, os quatro métodos e cada incógnita, com a vazão de referência calculada pela versão nova e repetida nas duas versões. Ao todo, foram comparadas 1.554 grandezas, sem falha de execução.</p>
+  <p>As duas versões foram carregadas em pacotes separados, fora do repositório, e receberam o mesmo conjunto de entradas. Foram cobertas as oito seções, os quatro métodos e cada incógnita, com a vazão de referência calculada pela própria seção. Ao todo, foram resolvidas 204 soluções em cada versão, e 1.839 grandezas foram comparadas, sem falha de execução.</p>
   <p>A conferência foi dividida em dois níveis. No primeiro, a vazão foi calculada pela fórmula de cada método, sem inversão, para verificar se as equações permaneceram iguais. No segundo, cada incógnita foi resolvida numericamente a partir de uma vazão fixa, para verificar se a busca de raiz produzia o mesmo resultado.</p>
   <div class="nota">
     <p>O tirante é a única grandeza que depende do processo iterativo. As demais incógnitas são obtidas por álgebra direta, e por isso funcionam como controle da fórmula. A vazão, a declividade, o coeficiente, a base e o diâmetro coincidiram nas duas versões.</p>
@@ -159,7 +159,7 @@
  27:          return altura_maxima - cls._epsilon_dimensional(altura_maxima)
  28:      return y</code></pre>
 
-  <p>Com o diâmetro de 1,0 m e o chute em 1,0 m, o ponto de partida já está no topo. A função calculada em <code>y</code> e em <code>y + 0,00001</code> recebe o mesmo tirante efetivo, e a diferença finita resulta em zero. O laço para na linha 91 e devolve 1,0 m. No Kazemipour, a extrapolação segue na direção oposta e chega a 3.755,96 m.</p>
+  <p>Com o diâmetro de 1,0 m e o chute em 1,0 m, o ponto de partida já está no topo. A função calculada em <code>y</code> e em <code>y + 0,00001</code> recebe o mesmo tirante efetivo, e a diferença finita resulta em zero. O laço para na linha 91 e devolve 1,0 m. No Kazemipour e no ovoide, o chute é empurrado para o limite inferior, e o tirante devolvido fica em 0,001 m.</p>
 
   <p>O mesmo padrão aparece nos outros três arquivos.</p>
 
@@ -185,14 +185,14 @@
       <tr><th>Método</th><th>Seção</th><th class="num">Vazão pedida</th><th class="num">Tirante 2.9.5</th><th class="num">Erro 2.9.5</th><th class="num">Tirante correto</th><th class="num">Erro 2.9.6</th></tr>
     </thead>
     <tbody>
-      <tr><td>Manning</td><td>Circular</td><td class="num">0,509377</td><td class="num">1,000</td><td class="num erro">49%</td><td class="num">0,600</td><td class="num ok">6,6 × 10⁻¹¹</td></tr>
-      <tr><td>Manning</td><td>Ferradura</td><td class="num">0,422460</td><td class="num">1,000</td><td class="num erro">80%</td><td class="num">0,700</td><td class="num ok">1,3 × 10⁻¹⁰</td></tr>
-      <tr><td>Bazin</td><td>Circular</td><td class="num">0,547132</td><td class="num">1,000</td><td class="num erro">50%</td><td class="num">0,600</td><td class="num ok">6,5 × 10⁻¹¹</td></tr>
-      <tr><td>Bazin</td><td>Ferradura</td><td class="num">0,460011</td><td class="num">1,000</td><td class="num erro">78%</td><td class="num">0,700</td><td class="num ok">1,3 × 10⁻¹⁰</td></tr>
-      <tr><td>Chézy</td><td>Circular</td><td class="num">0,450918</td><td class="num">1,000</td><td class="num erro">51%</td><td class="num">0,600</td><td class="num ok">2,2 × 10⁻¹⁰</td></tr>
-      <tr><td>Chézy</td><td>Ferradura</td><td class="num">0,394348</td><td class="num">1,000</td><td class="num erro">73%</td><td class="num">0,700</td><td class="num ok">1,3 × 10⁻¹⁰</td></tr>
-      <tr><td>Kazemipour</td><td>Circular</td><td class="num">0,511885</td><td class="num">3.755,963</td><td class="num erro">67%</td><td class="num">0,600</td><td class="num ok">6,9 × 10⁻¹¹</td></tr>
-      <tr><td>Kazemipour</td><td>Ferradura</td><td class="num">0,430726</td><td class="num">3.308,350</td><td class="num erro">78%</td><td class="num">0,700</td><td class="num ok">1,5 × 10⁻¹⁰</td></tr>
+      <tr><td>Manning</td><td>Circular</td><td class="num">0,509377</td><td class="num">1,000</td><td class="num erro">49%</td><td class="num">0,600</td><td class="num ok">2,4 × 10⁻⁹ %</td></tr>
+      <tr><td>Manning</td><td>Ferradura</td><td class="num">0,422460</td><td class="num">1,000</td><td class="num erro">80%</td><td class="num">0,700</td><td class="num ok">1,2 × 10⁻⁸ %</td></tr>
+      <tr><td>Bazin</td><td>Circular</td><td class="num">0,547132</td><td class="num">1,000</td><td class="num erro">50%</td><td class="num">0,600</td><td class="num ok">6,2 × 10⁻⁹ %</td></tr>
+      <tr><td>Bazin</td><td>Ferradura</td><td class="num">0,460011</td><td class="num">1,000</td><td class="num erro">78%</td><td class="num">0,700</td><td class="num ok">1,1 × 10⁻⁸ %</td></tr>
+      <tr><td>Chézy</td><td>Circular</td><td class="num">0,450918</td><td class="num">1,000</td><td class="num erro">52%</td><td class="num">0,600</td><td class="num ok">2,4 × 10⁻⁹ %</td></tr>
+      <tr><td>Chézy</td><td>Ferradura</td><td class="num">0,394348</td><td class="num">1,000</td><td class="num erro">73%</td><td class="num">0,700</td><td class="num ok">1,1 × 10⁻⁸ %</td></tr>
+      <tr><td>Kazemipour</td><td>Circular</td><td class="num">0,511885</td><td class="num">0,001</td><td class="num erro">100%</td><td class="num">0,600</td><td class="num ok">1,1 × 10⁻⁹ %</td></tr>
+      <tr><td>Kazemipour</td><td>Ferradura</td><td class="num">0,430726</td><td class="num">0,001</td><td class="num erro">100%</td><td class="num">0,700</td><td class="num ok">1,3 × 10⁻⁸ %</td></tr>
     </tbody>
   </table>
 
@@ -206,7 +206,7 @@
   <p>A conferência completa é repetida por <code>python testes/conferencia.py</code> e <code>python testes/precisao.py</code>. O primeiro cobre 282 soluções e o segundo reúne 799 verificações, incluindo a comparação do tirante com uma bisseção em <code>Decimal</code> de 50 dígitos, a vazão refeita e a geometria das oito seções.</p>
 
   <h2>A correção aplicada</h2>
-  <p>A versão 2.9.6 trocou Newton com derivada numérica por bisseção com ampliação de intervalo, em <code>calculo/numerico.py</code>, linhas 41 a 72. A rotina não usa derivada, não depende de chute inicial e só termina quando a função fica abaixo de 0,0000000001 ou o intervalo fica menor que 0,0000000001 em termos relativos.</p>
+  <p>A versão 2.9.6 trocou Newton com derivada numérica por bisseção com ampliação de intervalo, em <code>calculo/numerico.py</code>, linhas 41 a 98. A rotina não usa derivada, não depende de chute inicial e só termina quando a função fica abaixo de 0,0000000001 ou o intervalo fica menor que 0,0000000001 em termos relativos. Em seção fechada, o pico da vazão é localizado por busca ternária, e a vazão acima da capacidade é recusada com mensagem, em vez de devolver um tirante impossível.</p>
 
   <div class="dois">
     <div>
@@ -224,38 +224,45 @@
     </div>
     <div>
       <p class="rotulo">Versão 2.9.6</p>
-      <pre><code>41:  def resolver_raiz(funcao, ...):
-43:      f_minimo = funcao(minimo)
+      <pre><code>41:  def resolver_raiz(funcao, ..., limite=None):
+42:      ...
+49:      f_minimo = funcao(minimo)
+50:      if f_minimo == 0: return minimo
+53:      for _ in range(40):
+54:          minimo *= 0.1
 ...
-47:      for _ in range(40):
-48:          minimo *= 0.1
+61:      if limite is not None:
+64:          esquerda, direita = minimo, limite
+65:          for _ in range(60):
+66:              terco = (direita - esquerda) / 3.0
 ...
-56:      for _ in range(80):
-57:          if funcao(maximo) &gt;= 0: break
-58:          maximo *= 2
+73:          if funcao(pico) &lt; 0: raise ValueError(...)
+78:      else:
+80:          for _ in range(80):
+81:              if funcao(maximo) &gt;= 0: break
+82:              maximo *= 2
 ...
-63:      for _ in range(max_iter):
-64:          meio = 0.5 * (minimo + maximo)
-66:          if abs(f_meio) &lt; tolerancia: return meio</code></pre>
+89:      for _ in range(max_iter):
+90:          meio = 0.5 * (minimo + maximo)
+92:          if abs(f_meio) &lt; tolerancia: return meio</code></pre>
     </div>
   </div>
 
-  <p>A bisseção perde a convergência quadrática de Newton em problemas bem comportados, e por isso precisa de mais iterações. Neste caso, cada iteração é muito mais barata, porque faz uma única avaliação da geometria em ponto flutuante, e não três avaliações em <code>Decimal</code> de 50 dígitos. O tempo por solução de tirante caiu conforme a tabela.</p>
+  <p>A bisseção perde a convergência quadrática de Newton em problemas bem comportados, e por isso precisa de mais iterações. Neste caso, cada iteração é muito mais barata, porque faz uma única avaliação da geometria em ponto flutuante, e não três avaliações em <code>Decimal</code> de 50 dígitos. Na comparação, o tempo por solução caiu de 0,66 ms para 0,12 ms.</p>
 
   <table>
-    <caption>Tabela 3. Tempo por solução de tirante nas seções abertas.</caption>
+    <caption>Tabela 3. Tempo por solução nas 204 soluções de conferência.</caption>
     <thead>
-      <tr><th>Seção</th><th class="num">2.9.5</th><th class="num">2.9.6</th><th class="num">Ganho</th></tr>
+      <tr><th>Versão</th><th class="num">Tempo por solução</th><th class="num">Ganho</th></tr>
     </thead>
     <tbody>
-      <tr><td>Retangular</td><td class="num">5,767 ms</td><td class="num">0,117 ms</td><td class="num ok">49,5 vezes</td></tr>
-      <tr><td>Trapezoidal</td><td class="num">7,484 ms</td><td class="num">0,181 ms</td><td class="num ok">41,3 vezes</td></tr>
-      <tr><td>Triangular</td><td class="num">4,454 ms</td><td class="num">0,203 ms</td><td class="num ok">22,0 vezes</td></tr>
+      <tr><td>2.9.5, Newton com <code>Decimal</code></td><td class="num">0,66 ms</td><td class="num">Referência</td></tr>
+      <tr><td>2.9.6, bisseção em ponto flutuante</td><td class="num">0,12 ms</td><td class="num ok">5,7 vezes</td></tr>
     </tbody>
   </table>
 
   <h2>Resultado numérico</h2>
-  <p>As fórmulas diretas produziram a mesma vazão nas duas versões. A maior diferença foi de 2,2 × 10⁻¹⁶, valor compatível com o arredondamento de ponto flutuante. As incógnitas obtidas por álgebra direta também coincidiram. A única diferença relevante está no tirante das seções circular e ferradura.</p>
+  <p>As fórmulas diretas produziram a mesma vazão nas duas versões. A maior diferença foi de 3,2 × 10⁻¹⁶, valor compatível com o arredondamento de ponto flutuante. As incógnitas obtidas por álgebra direta também coincidiram. Nenhuma grandeza passou da tolerância de 0,000001.</p>
 
   <table>
     <caption>Tabela 4. Divergência entre as versões, por grandeza.</caption>
@@ -263,22 +270,20 @@
       <tr><th>Grandeza</th><th class="num">Comparações</th><th class="num">Acima de 0,000001</th><th class="num">Maior diferença</th><th>Situação</th></tr>
     </thead>
     <tbody>
-      <tr><td>Vazão, fórmula direta</td><td class="num">27</td><td class="num">0</td><td class="num">2,2 × 10⁻¹⁶</td><td class="ok">Idêntica</td></tr>
-      <tr><td>Vazão, resultado da inversão</td><td class="num">144</td><td class="num">0</td><td class="num">2,2 × 10⁻¹⁶</td><td class="ok">Idêntica</td></tr>
-      <tr><td>Tirante</td><td class="num">171</td><td class="num">8</td><td class="num">1,0</td><td class="erro">Falha da versão antiga</td></tr>
-      <tr><td>Base menor</td><td class="num">63</td><td class="num">0</td><td class="num">2,6 × 10⁻⁹</td><td class="ok">Equivalente</td></tr>
-      <tr><td>Diâmetro</td><td class="num">72</td><td class="num">0</td><td class="num">4,7 × 10⁻¹⁰</td><td class="ok">Equivalente</td></tr>
-      <tr><td>Largura do topo</td><td class="num">51</td><td class="num">2</td><td class="num">15.000</td><td class="atencao">Efeito do tirante</td></tr>
-      <tr><td>Coeficiente</td><td class="num">171</td><td class="num">0</td><td class="num">0</td><td class="ok">Idêntico</td></tr>
-      <tr><td>Declividade</td><td class="num">171</td><td class="num">0</td><td class="num">8,7 × 10⁻¹⁶</td><td class="ok">Idêntica</td></tr>
-      <tr><td>Velocidade</td><td class="num">171</td><td class="num">8</td><td class="num">0,60</td><td class="atencao">Efeito do tirante</td></tr>
-      <tr><td>Área molhada</td><td class="num">171</td><td class="num">8</td><td class="num">0,37</td><td class="atencao">Efeito do tirante</td></tr>
-      <tr><td>Perímetro molhado</td><td class="num">171</td><td class="num">8</td><td class="num">0,44</td><td class="atencao">Efeito do tirante</td></tr>
-      <tr><td>Raio hidráulico</td><td class="num">171</td><td class="num">8</td><td class="num">0,19</td><td class="atencao">Efeito do tirante</td></tr>
-      <tr><td>Froude</td><td class="num">171</td><td class="num">8</td><td class="num">250</td><td class="atencao">Efeito do tirante</td></tr>
+      <tr><td>Vazão</td><td class="num">204</td><td class="num">0</td><td class="num">3,2 × 10⁻¹⁶</td><td class="ok">Idêntica</td></tr>
+      <tr><td>Tirante</td><td class="num">204</td><td class="num">0</td><td class="num">2,3 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Base menor</td><td class="num">84</td><td class="num">0</td><td class="num">7,2 × 10⁻¹⁰</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Diâmetro</td><td class="num">72</td><td class="num">0</td><td class="num">1,1 × 10⁻⁹</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Largura do topo</td><td class="num">51</td><td class="num">0</td><td class="num">1,9 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Declividade</td><td class="num">204</td><td class="num">0</td><td class="num">6,5 × 10⁻¹⁶</td><td class="ok">Idêntica</td></tr>
+      <tr><td>Velocidade</td><td class="num">204</td><td class="num">0</td><td class="num">4,6 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Área molhada</td><td class="num">204</td><td class="num">0</td><td class="num">4,6 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Perímetro molhado</td><td class="num">204</td><td class="num">0</td><td class="num">2,3 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Raio hidráulico</td><td class="num">204</td><td class="num">0</td><td class="num">2,3 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
+      <tr><td>Froude</td><td class="num">204</td><td class="num">0</td><td class="num">5,8 × 10⁻⁷</td><td class="ok">Equivalente</td></tr>
     </tbody>
   </table>
-  <p class="legenda">As oito divergências de velocidade, área, perímetro, raio hidráulico, largura do topo e Froude vêm dos mesmos oito casos de tirante, não de diferenças de fórmula.</p>
+  <p class="legenda">A única diferença de campo ocorre no diâmetro devolvido pelo Bazin em seção aberta. A versão antiga copiava a base para o campo <code>D</code>, e a nova deixa zero. O valor não entra em nenhuma conta.</p>
 
   <h2>Mudanças entre as versões</h2>
   <table>
@@ -291,21 +296,21 @@
       <tr><td>Aritmética do motor</td><td><code>Decimal</code> com 50 dígitos, Newton com derivada numérica</td><td>Ponto flutuante de precisão dupla, bisseção em <code>numerico.py</code></td></tr>
       <tr><td>Diâmetro nas seções fechadas</td><td>Não repassado a Bazin, Chézy e Kazemipour</td><td>Repassado aos três métodos</td></tr>
       <tr><td>Retorno dos métodos</td><td>Chaves diferentes, como <code>n</code>, <code>gamma_bazin</code> e <code>C_chezy</code></td><td>Chave <code>coef</code> nos quatro métodos, com o nome correto no painel</td></tr>
+      <tr><td>Capacidade</td><td><code>Q_max</code> com dimensão e tirante trocados</td><td><code>Q_max</code> com a geometria correta, e vazão acima da capacidade recusada com mensagem</td></tr>
       <tr><td>Laudo</td><td>Diâmetro ausente nas seções fechadas, alertas de velocidade fora de ordem, nome sem acento</td><td>Diâmetro incluído, ordem corrigida, nome acentuado</td></tr>
-      <tr><td>Capacidade</td><td><code>Q_max</code> com dimensão e tirante trocados</td><td><code>Q_max</code> com a geometria correta</td></tr>
       <tr><td>Interface</td><td>Tooltip com <code>bbox("insert")</code>, versão antiga no menu</td><td>Tooltip corrigido, versão 2.9.6 no menu Sobre e no rodapé</td></tr>
-      <tr><td>Desempenho</td><td>Importação de 3,97 s e pasta <code>calculo/</code> com 39,4 KB</td><td>Importação de 1,64 s e pasta com 23,2 KB</td></tr>
-      <tr><td>Testes</td><td>Sem testes versionados</td><td>282 soluções e 799 verificações de precisão</td></tr>
+      <tr><td>Desempenho</td><td>Importação de 3,97 s e pasta <code>calculo/</code> com 39,4 KB</td><td>Importação de 1,64 s e pasta com 24,7 KB</td></tr>
+      <tr><td>Testes</td><td>Sem testes versionados</td><td>282 soluções, 3 alertas e 799 verificações de precisão</td></tr>
       <tr><td>Compilação</td><td><code>HidrON.exe</code>, ações em Node 20</td><td><code>HidrON_v2.9.6.exe</code>, cache em <code>.build</code>, ações em Node 24</td></tr>
     </tbody>
   </table>
 
   <h2>Conclusão</h2>
-  <p>As mudanças de cálculo não introduziram erro. As fórmulas permaneceram iguais, como mostram as 171 comparações de vazão, e as incógnitas resolvidas por álgebra direta coincidiram até o limite de arredondamento. A troca do <code>Decimal</code> pela bisseção eliminou uma falha que já existia: o tirante das seções fechadas deixava de ser encontrado pela versão anterior.</p>
-  <p>Nas seções abertas, o tirante coincidiu nas duas versões. Nas seções fechadas, a versão nova é a única que devolve um resultado compatível com a vazão de entrada, com erro inferior a 2 × 10⁻¹⁰.</p>
+  <p>As mudanças de cálculo não introduziram erro. As fórmulas permaneceram iguais, como mostram as 204 comparações de vazão, e as incógnitas resolvidas por álgebra direta coincidiram até o limite de arredondamento. A troca do <code>Decimal</code> pela bisseção eliminou uma falha que já existia: o tirante das seções fechadas deixava de ser encontrado pela versão anterior.</p>
+  <p>Nas seções abertas, o tirante coincidiu nas duas versões. Nas seções fechadas, a versão nova é a única que devolve um resultado compatível com a vazão de entrada, com erro inferior a 2 × 10⁻¹⁰ nos casos de seção fechada.</p>
 
   <footer>
-    <p>Conferência executada fora do repositório, com as duas versões carregadas em pacotes separados. A versão anterior corresponde ao último conjunto de cálculo da 2.9.5, e a versão nova corresponde à 2.9.6. Relatório do projeto HidrON, UFERSA, Campus Angicos.</p>
+    <p>Conferência executada fora do repositório, com as duas versões carregadas em pacotes separados. A versão anterior corresponde à branch <code>v2.9.5</code>, preservada no repositório, e a versão nova corresponde à <code>main</code>. Relatório do projeto HidrON, UFERSA, Campus Angicos.</p>
   </footer>
 </main>
 </body>

@@ -8,7 +8,7 @@ Programa para Windows, escrito em Python, sem servidor e sem banco de dados. A s
 
 ![Diagrama de módulos do HidrON](arquitetura.svg)
 
-A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo de cálculo importa tkinter ou matplotlib.
+A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo de cálculo importa tkinter ou matplotlib. A versão anterior, 2.9.5, está preservada na branch `v2.9.5`, e a `main` mantém a versão ativa.
 
 ## Módulos
 
@@ -36,6 +36,15 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 | Normas | ABNT NBR 9649 para esgoto, ABNT NBR 10844 para águas pluviais e Manual de Hidráulica de Azevedo Netto. |
 | Bisseção | As rotinas de cálculo usam ponto flutuante de precisão dupla e busca de raiz por bisseção, com convergência garantida e sem derivada numérica. |
 
+## Para quem vai mexer no código
+
+- `main.py` inicia a interface.
+- `interface/` orquestra a janela, `calculo/` resolve as equações, `normas/` aplica os limites, `exportacao/` gera o laudo e `dados/` guarda os cinco JSON.
+- A compilação local é feita por `python compilar.py`, com saída em `dist\HidrON_v2.9.6.exe`.
+- O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado.
+- Os requisitos estão em `requirements.txt`, sobre Python 3.12.
+- `python testes/conferencia.py` confere os 282 casos dos quatro métodos, mais três alertas de velocidade, e `python testes/precisao.py` compara com uma referência em Decimal de 50 dígitos, sem abrir a interface.
+
 ## Compilar
 
 - `python compilar.py` gera `dist\HidrON_v2.9.6.exe`, arquivo único de 41,3 MB com a pasta `dados` embutida.
@@ -47,23 +56,23 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 ## Desempenho
 
-A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 282 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 25 ms, com média inferior a 0,1 ms por solução. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
+A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 282 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 25 ms, com média de 0,1 ms por solução. Na comparação com a 2.9.5, o tempo por solução caiu de 0,66 ms para 0,12 ms, ganho de 5,7 vezes. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
 
 ## Inventário
 
-Estado atual do repositório, com 39 arquivos versionados e 586,1 KB no total.
+Estado atual do repositório, com 40 arquivos versionados e 1.367,9 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
-| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 15,0 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
-| `calculo/` | 8 | 23,2 KB | Geometria, rotinas numéricas, quatro métodos de resistência e remanso. |
+| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 16,6 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
+| `calculo/` | 8 | 24,7 KB | Geometria, rotinas numéricas, quatro métodos de resistência e remanso. |
 | `interface/` | 5 | 107,1 KB | Janela, desenho da seção, painel e janela de remanso. |
 | `normas/` | 4 | 8,9 KB | Carregamento das tabelas, limites normativos e geração de alertas. |
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
-| `testes/` | 3 | 17,3 KB | Conferência dos quatro métodos e das precisões, sem abrir a interface. |
-| `docs/` | 4 | 393,8 KB | Relatório, diagrama, certificado do INPI e comparação entre versões. |
-| `.github/workflows/` | 1 | 0,9 KB | Compilação automática. |
+| `testes/` | 3 | 18,8 KB | Conferência dos quatro métodos, dos alertas e das precisões, sem abrir a interface. |
+| `docs/` | 5 | 1.171,1 KB | Relatório, diagrama, certificado do INPI, comparação entre versões e tutorial em PDF. |
+| `.github/workflows/` | 1 | 1,0 KB | Compilação automática. |
 
 Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `dist/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.
 

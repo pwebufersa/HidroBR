@@ -24,48 +24,60 @@ A precisão de 50 dígitos não chegava ao resultado. A geometria era chamada co
 
 O defeito está no laço do tirante. Em `motor_calculo/manning.py`, a derivada era aproximada por diferença finita com passo de 0,00001, nas linhas 84 a 90. Quando a derivada dava zero, a linha 91 interrompia o laço com `break`, e a linha 94 gravava `y = y_atual` sem conferir se a função objetivo havia chegado perto de zero. O mesmo padrão aparece em `motor_calculo/bazin.py`, linhas 100 a 114, em `motor_calculo/chezy.py`, linhas 76 a 85, e em `motor_calculo/kazemipour.py`, linhas 82 a 94.
 
-Nas seções fechadas, a geometria trava o tirante na geratriz superior do tubo, em `motor_calculo/geometrias.py`, linhas 24 a 28. Com o chute inicial em 1,0 m e o diâmetro também em 1,0 m, o ponto de partida já estava no topo. A função avaliada em `y` e em `y + 0,00001` passava a ser a mesma, porque as duas eram limitadas ao mesmo teto. A derivada resultava em zero, o laço era interrompido e o chute de 1,0 m era devolvido como resposta. No Kazemipour, a extrapolação levava o tirante a milhares de metros, como 3.755,96 m no caso circular.
+Nas seções fechadas, a geometria trava o tirante na geratriz superior do tubo, em `motor_calculo/geometrias.py`, linhas 24 a 28. Com o chute inicial em 1,0 m e o diâmetro também em 1,0 m, o ponto de partida já estava no topo. A função avaliada em `y` e em `y + 0,00001` passava a ser a mesma, porque as duas eram limitadas ao mesmo teto. A derivada resultava em zero, o laço era interrompido e o chute de 1,0 m era devolvido como resposta. No Kazemipour, o tirante era empurrado para o limite inferior de 0,0011 m.
 
-A vazão refeita a partir desse tirante errava entre 49% e 80%. O erro não estava na fórmula de Manning, de Bazin, de Chézy ou de Kazemipour. Estava no processo que deveria encontrar o tirante.
+A vazão refeita a partir desses tirantes errava entre 2,3% e 411%, conforme o tirante verdadeiro. O erro não estava na fórmula de Manning, de Bazin, de Chézy ou de Kazemipour. Estava no processo que deveria encontrar o tirante.
 
 ### Por que a bisseção é melhor aqui
 
-A rotina `resolver_raiz`, em `calculo/numerico.py`, linhas 41 a 72, amplia o intervalo até que a função mude de sinal e depois aplica bisseção. Não precisa de derivada, não depende de chute inicial e só termina quando a função fica abaixo de 0,0000000001 ou o intervalo fica menor que 0,0000000001 em termos relativos. Cada iteração faz uma única avaliação da geometria.
+A rotina `resolver_raiz`, em `calculo/numerico.py`, linhas 41 a 98, amplia o intervalo até que a função mude de sinal e depois aplica bisseção. Não precisa de derivada, não depende de chute inicial e só termina quando a função fica abaixo de 0,0000000001 ou o intervalo fica menor que 0,0000000001 em termos relativos. Cada iteração faz uma única avaliação da geometria.
 
-A bisseção perde a convergência quadrática de Newton em problemas bem comportados, e por isso precisa de mais iterações. Neste caso, cada iteração é muito mais barata que a anterior, que fazia três avaliações de geometria em `Decimal` e uma divisão de números de 50 dígitos. O tempo por solução de tirante caiu conforme a tabela.
+Em seção fechada, a vazão cresce até um pico e diminui perto do topo, e o tirante não passa do diâmetro. Nesse caso, o pico é localizado por busca ternária, a raiz é procurada no trecho crescente, e a vazão acima da capacidade é recusada com mensagem. Antes, o intervalo era ampliado sem limite, e um caso sem solução devolvia tirante de 1,2 × 10²⁴ m, valor que a geometria travava no diâmetro.
 
-| Seção | Versão anterior | Versão 2.9.6 | Ganho |
-|---|---|---|---|
-| Retangular | 5,767 ms | 0,117 ms | 49,5 vezes |
-| Trapezoidal | 7,484 ms | 0,181 ms | 41,3 vezes |
-| Triangular | 4,454 ms | 0,203 ms | 22,0 vezes |
+A bisseção perde a convergência quadrática de Newton em problemas bem comportados, e por isso precisa de mais iterações. Neste caso, cada iteração é muito mais barata que a anterior, que fazia três avaliações de geometria em `Decimal` e uma divisão de números de 50 dígitos. Na comparação entre as duas versões, o tempo por solução caiu de 0,66 ms para 0,12 ms, ganho de 5,7 vezes, considerando as 204 soluções de conferência executadas por inteiro em cada versão.
 
-O ponto flutuante de precisão dupla entrega de 15 a 16 dígitos significativos, muito acima do necessário para medidas de campo. A conferência contra uma bisseção em `Decimal` de 50 dígitos, feita em `testes/precisao.py`, encontrou erro relativo abaixo de 0,00000001 no tirante, e a vazão refeita a partir do tirante novo erra menos de 2 × 10⁻¹⁰ nos oito casos de seção fechada.
+O ponto flutuante de precisão dupla entrega de 15 a 16 dígitos significativos, muito acima do necessário para medidas de campo. A conferência contra uma bisseção em `Decimal` de 50 dígitos, feita em `testes/precisao.py`, encontrou erro relativo abaixo de 0,00000001 no tirante, e a vazão refeita a partir do tirante novo erra menos de 2 × 10⁻¹⁰ nos casos de seção fechada.
 
 ### De onde veio a conclusão
 
 A troca não partiu de preferência por uma biblioteca ou de comparação externa. A conclusão veio de quatro passos registrados nesta versão.
 
-1. O teste de integração da interface mostrou tirante de 1,0 m em seção circular onde a vazão pedia 0,6 m.
+1. A comparação em seção circular de 1,0 m mostrou tirante de 1,0 m devolvido para qualquer vazão pedida.
 2. A leitura do código antigo localizou a interrupção do laço por derivada nula, sem conferência de convergência.
-3. A medição de tempo mostrou que o método antigo era de 22 a 50 vezes mais lento por solução.
+3. A medição de tempo mostrou que o método antigo era 5,7 vezes mais lento por solução.
 4. A conferência contra referência em `Decimal` e os 282 casos dos quatro métodos confirmaram que o resultado novo reproduz a vazão de entrada.
 
 ## Comparação com a versão anterior
 
-As duas versões foram executadas lado a lado, com as mesmas entradas, em 1.554 comparações. As fórmulas diretas produziram a mesma vazão, com diferença máxima de 2,2 × 10⁻¹⁶, isto é, uma diferença na décima sexta casa decimal. As incógnitas de álgebra direta também coincidiram. A única divergência relevante está no tirante das seções circular e ferradura, justamente onde a versão anterior não convergia.
+A versão 2.9.5 foi preservada na branch `v2.9.5`, e as duas versões foram executadas em pastas de trabalho separadas, fora do repositório. Cada uma resolveu as mesmas 204 soluções, com os quatro métodos, as oito seções e cada incógnita, e 1.839 grandezas foram comparadas.
+
+Nenhuma grandeza passou da tolerância de 0,000001. A vazão coincidiu até 3,2 × 10⁻¹⁶, uma diferença na décima sexta casa decimal, e a maior diferença relativa ficou em 5,8 × 10⁻⁷, no número de Froude.
 
 | Grandeza | Comparações | Acima de 0,000001 | Maior diferença |
 |---|---|---|---|
-| Vazão | 171 | 0 | 2,2 × 10⁻¹⁶ |
-| Tirante | 171 | 8 | 1,0 |
-| Base menor | 63 | 0 | 2,6 × 10⁻⁹ |
-| Diâmetro | 72 | 0 | 4,7 × 10⁻¹⁰ |
-| Coeficiente | 171 | 0 | 0 |
-| Declividade | 171 | 0 | 8,7 × 10⁻¹⁶ |
-| Velocidade | 171 | 8 | 0,60 |
+| Vazão | 204 | 0 | 3,2 × 10⁻¹⁶ |
+| Tirante | 204 | 0 | 2,3 × 10⁻⁷ |
+| Base menor | 84 | 0 | 7,2 × 10⁻¹⁰ |
+| Diâmetro | 72 | 0 | 1,1 × 10⁻⁹ |
+| Largura do topo | 51 | 0 | 1,9 × 10⁻⁷ |
+| Declividade | 204 | 0 | 6,5 × 10⁻¹⁶ |
+| Velocidade | 204 | 0 | 4,6 × 10⁻⁷ |
+| Área molhada | 204 | 0 | 4,6 × 10⁻⁷ |
+| Perímetro molhado | 204 | 0 | 2,3 × 10⁻⁷ |
+| Raio hidráulico | 204 | 0 | 2,3 × 10⁻⁷ |
+| Número de Froude | 204 | 0 | 5,8 × 10⁻⁷ |
 
-As oito divergências de velocidade vêm dos mesmos oito casos de tirante. A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](docs/comparacao-versoes.html).
+A única diferença de campo está no diâmetro devolvido pelo Bazin em seção aberta. A versão antiga copiava a base para o campo `D`, e a nova deixa zero. Esse valor não entra em nenhuma conta, e a diferença não altera o resultado.
+
+O defeito do tirante continua reproduzível na versão antiga. Em seção circular com diâmetro de 1,0 m, o chute inicial coincide com o topo, e a versão antiga devolve 1,0 m para qualquer vazão pedida. A vazão refeita a partir desse tirante erra entre 2,3% e 411%. A versão nova devolve o tirante correto, e a vazão refeita coincide com a pedida.
+
+| Tirante pedido | Tirante antigo | Tirante novo | Erro antigo | Erro novo |
+|---|---|---|---|---|
+| 0,30 m | 1,00 m | 0,30 m | 411% | 4,0 × 10⁻⁸ % |
+| 0,50 m | 1,00 m | 0,50 m | 100% | 1,6 × 10⁻⁸ % |
+| 0,60 m | 1,00 m | 0,60 m | 49% | 2,4 × 10⁻⁹ % |
+
+A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](docs/comparacao-versoes.html).
 
 ## Testes
 
