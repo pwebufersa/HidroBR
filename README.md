@@ -28,4 +28,4 @@ O arquivo `HidrON_v2.9.6.exe` da versão 2.9.6 é encontrado na seção de anexo
 - O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado
 - Requisitos em `requirements.txt`, sobre Python 3.12
 
-[Relatório completo](docs/relatorio.md) · [Registro no INPI](docs/registro-inpi-hidro-br.pdf)
+[Relatório completo](docs/relatorio.md) · [Mudanças da 2.9.6](mudancas.md) · [Registro no INPI](docs/registro-inpi-hidro-br.pdf)
