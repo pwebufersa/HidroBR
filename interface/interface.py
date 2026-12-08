@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
 import math
+import sys
 from decimal import Decimal, InvalidOperation
 
 from motor_calculo.manning import SolucionadorManning
@@ -11,7 +12,9 @@ from motor_calculo.chezy import SolucionadorChezy
 from motor_calculo.kazemipour import SolucionadorKazemipour
 from inteligencia.laudos_dinamicos import LaudoTecnico
 from exportacao.gerador_pdf import GeradorRelatorio
+from exportacao.gerador_graficos import GeradorGraficos
 from interface.desenhos_canvas import DesenhistaCanvas
+from interface.janela_remanso import JanelaRemanso
 from interface.painel_direito import PainelDireito
 from inteligencia.gerenciador_tabelas import GerenciadorTabelas
 
@@ -53,7 +56,6 @@ class HidronInterface:
 
         self.cross_check_visible = False
         self.historico = []
-        self._tarefa_desenho = None
         self.indice_historico = -1
         self.dados_atuais = None
         self.laudo_atual = None
@@ -62,9 +64,9 @@ class HidronInterface:
 
         self._configurar_estilos()
         self._configurar_variaveis()
-        self._construir_menus()
+        self._construir_menus() 
         self._construir_interface()
-
+        
         self.root.after(200, self._atualizar_desenho_realtime)
 
     def _configurar_estilos(self):
@@ -85,13 +87,13 @@ class HidronInterface:
     def _configurar_variaveis(self):
         dados_manning_json = GerenciadorTabelas.obter_tabela('manning')
         self.materiais_canal = {}
-
+        
         if dados_manning_json:
             for item in dados_manning_json:
                 nome_mat = item.get("material", "Desconhecido")
                 self.materiais_canal[nome_mat] = {
-                    "n": item.get("n_med", 0.015),
-                    "vmin": 0.4,
+                    "n": item.get("n_med", 0.015), 
+                    "vmin": 0.4, 
                     "vmax": 5.0
                 }
         else:
@@ -112,7 +114,7 @@ class HidronInterface:
                 "Revestido em Gabiões de Pedra": {"n": 0.028, "vmin": 0.5, "vmax": 2.5},
                 "Canais Rochosos (Escavado / Rocha Dura)": {"n": 0.035, "vmin": 0.5, "vmax": 4.5}
             }
-
+            
         self.materiais_canal["Personalizado / Outro"] = {"n": None, "vmin": 0.4, "vmax": 5.0}
 
         self.fator_conversao = {
@@ -121,8 +123,8 @@ class HidronInterface:
             'y': {'m': 1.0, 'cm': 0.01, 'mm': 0.001},
             'Z': {'m': 1.0, 'cm': 0.01, 'mm': 0.001},
             'b': {'m': 1.0, 'cm': 0.01, 'mm': 0.001},
-            'B': {'m': 1.0, 'cm': 0.01, 'mm': 0.001},
-            'D': {'m': 1.0, 'cm': 0.01, 'mm': 0.001},
+            'B': {'m': 1.0, 'cm': 0.01, 'mm': 0.001}, 
+            'D': {'m': 1.0, 'cm': 0.01, 'mm': 0.001}, 
             'I': {'m/m': 1.0, '%': 0.01, 'cm/m': 0.01, '‰': 0.001}
         }
 
@@ -132,40 +134,40 @@ class HidronInterface:
             "y": tk.StringVar(value=""),
             "Z": tk.StringVar(value=""),
             "b": tk.StringVar(value=""),
-            "B": tk.StringVar(value=""),
+            "B": tk.StringVar(value=""), 
             "D": tk.StringVar(value=""),
             "coef": tk.StringVar(value=""),
             "I": tk.StringVar(value=""),
             "λ": tk.StringVar(value=""),
             "T": tk.StringVar(value="")
         }
-
+        
         self.unidades_vars = {
             "Q": tk.StringVar(value="m³/s"),
             "v": tk.StringVar(value="m/s"),
             "y": tk.StringVar(value="m"),
             "Z": tk.StringVar(value="m"),
             "b": tk.StringVar(value="m"),
-            "B": tk.StringVar(value="m"),
+            "B": tk.StringVar(value="m"), 
             "D": tk.StringVar(value="m"),
             "I": tk.StringVar(value="m/m")
         }
 
         for nome, var in self.vars.items():
             var.trace_add("write", lambda name, index, mode, v=var, nm=nome: self._on_var_change(v, nm))
-
+            
         for nome, var in self.unidades_vars.items():
-            var.trace_add("write", lambda name, index, mode: self._agendar_desenho())
+            var.trace_add("write", lambda name, index, mode: self._atualizar_desenho_realtime())
 
     def _on_var_change(self, string_var, nome_var=None):
         valor = string_var.get()
         if ',' in valor:
             string_var.set(valor.replace(',', '.'))
-
+            
         # Retorna a cor para branco indicando que o usuário digitou
         if nome_var and hasattr(self, 'entradas') and nome_var in self.entradas:
             self.entradas[nome_var].config(fg="white")
-
+            
         if nome_var == "coef" and hasattr(self, 'combo_material') and self.combo_funcao.get() in ["Manning", "Kazemipour"]:
             mat_atual = self.combo_material.get()
             if mat_atual != "Personalizado / Outro":
@@ -176,7 +178,7 @@ class HidronInterface:
                 except ValueError:
                     pass
 
-        self._agendar_desenho()
+        self._atualizar_desenho_realtime()
 
     def _ao_mudar_material(self, event=None):
         mat = self.combo_material.get()
@@ -186,22 +188,22 @@ class HidronInterface:
 
     def _ao_mudar_funcao(self, event=None):
         func = self.combo_funcao.get()
-
+        
         if func == "Manning":
             self.func_tooltip.text = "Fórmula empírica clássica.\nRequer coeficiente 'n'.\nIdeal para escoamento turbulento rugoso."
             self.lbl_coef_dinamico.config(text="Rugosidade (n) [adim.]")
             self.vars["coef"].set("0.015")
-
+            
         elif func == "Bazin":
             self.func_tooltip.text = "Fórmula de Bazin.\nUtiliza o coeficiente de rugosidade γ (gama).\nSensível à natureza das paredes do canal."
             self.lbl_coef_dinamico.config(text="Coef. Bazin (γ) [SI]")
             self.vars["coef"].set("0.16")
-
+            
         elif func == "Chezy":
             self.func_tooltip.text = "Equação de Chézy para condutos livres.\nRequer o coeficiente de resistência de Chézy (C).\nRelaciona velocidade, raio hidráulico e declividade."
             self.lbl_coef_dinamico.config(text="Coef. de Chézy (C)")
             self.vars["coef"].set("50.0")
-
+            
         elif func == "Kazemipour":
             self.func_tooltip.text = "Método de Kazemipour.\nAplicável APENAS para seções fechadas.\nAjusta a tensão de cisalhamento da parede."
             self.lbl_coef_dinamico.config(text="Rugosidade (n) [adim.]")
@@ -215,7 +217,7 @@ class HidronInterface:
             self.combo_secao.config(values=["Retangular", "Trapezoidal", "Triangular", "Circular", "Sarjeta", "Parabólica", "Ferradura", "Ovoide"])
 
         self._atualizar_bloqueios()
-        self._agendar_desenho()
+        self._atualizar_desenho_realtime()
 
     def toggle_cross_check(self):
         if self.cross_check_visible:
@@ -235,34 +237,24 @@ class HidronInterface:
                 unidade = self.unidades_vars[var_str].get()
                 fator = Decimal(str(self.fator_conversao[var_str][unidade]))
                 val *= fator
-            return float(val)
+            return float(val) 
         except (ValueError, InvalidOperation):
             return None
 
-    def _agendar_desenho(self):
-        """
-        Agrupa alterações digitadas em sequência num único redesenho.
-        Evita repintar o canvas a cada tecla e mantém a interface fluida.
-        """
-        if self._tarefa_desenho is not None:
-            self.root.after_cancel(self._tarefa_desenho)
-        self._tarefa_desenho = self.root.after(60, self._atualizar_desenho_realtime)
-
     def _atualizar_desenho_realtime(self, event=None):
-        self._tarefa_desenho = None
         forma = self.combo_secao.get()
         b_si = self._obter_valor_si('b')
         B_si = self._obter_valor_si('B')
-        D_si = self._obter_valor_si('D')
+        D_si = self._obter_valor_si('D') 
         y_si = self._obter_valor_si('y')
         Z_si = self._obter_valor_si('Z')
         lamb_val = self._obter_valor_si('λ')
-
+        
         DesenhistaCanvas.desenhar(
-            self.canvas, forma,
-            str(b_si) if b_si is not None else "",
-            str(y_si) if y_si is not None else "",
-            str(lamb_val) if lamb_val is not None else "",
+            self.canvas, forma, 
+            str(b_si) if b_si is not None else "", 
+            str(y_si) if y_si is not None else "", 
+            str(lamb_val) if lamb_val is not None else "", 
             str(Z_si) if Z_si is not None else "",
             str(B_si) if B_si is not None else "",
             str(D_si) if D_si is not None else ""
@@ -271,14 +263,14 @@ class HidronInterface:
 
     def _construir_menus(self):
         menubar = tk.Menu(self.root)
-
+        
         menu_arquivo = tk.Menu(menubar, tearoff=0)
         menu_arquivo.add_command(label="Novo Cálculo", command=self.limpar_dados)
         menu_arquivo.add_command(label="Gerar Relatório PDF", command=self.abrir_dialogo_pdf)
         menu_arquivo.add_separator()
         menu_arquivo.add_command(label="Sair", command=self.root.quit)
         menubar.add_cascade(label="Arquivo", menu=menu_arquivo)
-
+        
         menu_editar = tk.Menu(menubar, tearoff=0)
         menu_editar.add_command(label="Desfazer/Voltar Cálculo", command=self.retroceder_historico)
         menu_editar.add_command(label="Refazer/Avançar Cálculo", command=self.avancar_historico)
@@ -289,11 +281,11 @@ class HidronInterface:
         menu_tabelas = tk.Menu(menubar, tearoff=0)
         menu_tabelas.add_command(label="Consultar Livro / Azevedo Netto", command=self.abrir_tabelas_referencia)
         menubar.add_cascade(label="Tabelas", menu=menu_tabelas)
-
+        
         menu_ajuda = tk.Menu(menubar, tearoff=0)
         menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.001\nSistema de Dimensionamento Hidráulico."))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
-
+        
         self.root.config(menu=menubar)
 
     def _construir_interface(self):
@@ -302,7 +294,7 @@ class HidronInterface:
 
         btn_voltar = tk.Button(toolbar, text="⏮ Voltar", bg="#3a4454", fg="white", font=("Arial", 9), bd=0, command=self.retroceder_historico)
         btn_voltar.pack(side=tk.LEFT, padx=(10, 2), pady=10)
-
+        
         btn_avancar = tk.Button(toolbar, text="Avançar ⏭", bg="#3a4454", fg="white", font=("Arial", 9), bd=0, command=self.avancar_historico)
         btn_avancar.pack(side=tk.LEFT, padx=(2, 10), pady=10)
 
@@ -314,7 +306,7 @@ class HidronInterface:
         self.combo_funcao.set("Manning")
         self.combo_funcao.pack(side=tk.LEFT, padx=5, pady=10)
         self.combo_funcao.bind("<<ComboboxSelected>>", self._ao_mudar_funcao)
-
+        
         self.func_tooltip = PostItTooltip(self.combo_funcao, "Fórmula empírica clássica.\nRequer coeficiente de rugosidade 'n'.")
 
         tk.Label(toolbar, text="Seção:", bg="#2d3440", fg="white", font=("Arial", 9, "bold")).pack(side=tk.LEFT, padx=(10, 2))
@@ -327,16 +319,16 @@ class HidronInterface:
         self.combo_secao.bind("<<ComboboxSelected>>", self._atualizar_desenho_realtime)
 
         # DROPDOWN INCÓGNITA REMOVIDO PARA DAR LUGAR AO SOLVER INTELIGENTE
-
+        
         ttk.Button(toolbar, text="📊 Tabelas", command=self.abrir_tabelas_referencia).pack(side=tk.LEFT, padx=(15, 5), pady=10)
-
+        
         ttk.Button(toolbar, text="🧹 Limpar", command=self.limpar_dados).pack(side=tk.LEFT, padx=5, pady=10)
 
         ttk.Button(toolbar, text="▶ CALCULAR", command=self.executar_calculo).pack(side=tk.LEFT, padx=5, pady=10)
-
+        
         btn_remanso = tk.Button(toolbar, text="🌊 Traçar Remanso", bg="#2980B9", fg="white", font=("Arial", 9, "bold"), bd=0, command=self.abrir_ferramenta_remanso)
         btn_remanso.pack(side=tk.LEFT, padx=5, pady=10)
-
+        
         ttk.Button(toolbar, text="📄 Gerar Relatório", command=self.abrir_dialogo_pdf).pack(side=tk.RIGHT, padx=(5, 15), pady=10)
 
         corpo = tk.Frame(self.root, bg="#1e242e")
@@ -348,14 +340,14 @@ class HidronInterface:
 
         self.entradas = {}
         self.frames_entradas = {}
-
+        
         ordem_vars_cima = [
-            ("Q", "Vazão (Q)"),
-            ("v", "Velocidade (v)"),
-            ("y", "Tirante (y)"),
-            ("Z", "Altura da Parede (Z)"),
+            ("Q", "Vazão (Q)"), 
+            ("v", "Velocidade (v)"), 
+            ("y", "Tirante (y)"), 
+            ("Z", "Altura da Parede (Z)"), 
             ("b", "Base Menor (b)"),
-            ("D", "Diâmetro (D)"),
+            ("D", "Diâmetro (D)"),      
             ("B", "Base Maior (B)")
         ]
         self._criar_inputs(painel_esq, ordem_vars_cima)
@@ -399,7 +391,7 @@ class HidronInterface:
         self.entradas["λ"] = ent_talude
 
         self.ordem_exibicao_esq = ["Q", "v", "y", "Z", "b", "D", "B", "material", "coef", "T", "I", "λ"]
-
+        
         # ---------------------------------------------------------------------------------------------
 
         painel_centro = tk.Frame(corpo, bg="#1e242e")
@@ -411,7 +403,7 @@ class HidronInterface:
 
         frame_laudo_container = tk.Frame(painel_centro, bg="#2d3440", height=110)
         frame_laudo_container.pack(fill=tk.X, pady=(5, 0))
-        frame_laudo_container.pack_propagate(False)
+        frame_laudo_container.pack_propagate(False) 
 
         sb_laudo = ttk.Scrollbar(frame_laudo_container, orient=tk.VERTICAL, style="Minimal.Vertical.TScrollbar")
         sb_laudo.pack(side=tk.RIGHT, fill=tk.Y, padx=(0, 4), pady=4)
@@ -450,33 +442,33 @@ class HidronInterface:
     def _criar_inputs(self, pai, variaveis):
         if not hasattr(self, 'frames_entradas'):
             self.frames_entradas = {}
-
+            
         for chave, texto in variaveis:
             frame_master = tk.Frame(pai, bg="#1e242e")
             self.frames_entradas[chave] = frame_master
-
+            
             tk.Label(frame_master, text=texto, bg="#1e242e", fg="white", font=("Arial", 10)).pack(anchor="w", pady=(10,0))
             frame_linha = tk.Frame(frame_master, bg="#1e242e")
             frame_linha.pack(fill=tk.X)
-
+            
             ent = tk.Entry(frame_linha, textvariable=self.vars[chave], font=("Arial", 12), bg="#2d3440", fg="white", insertbackground="white")
             self.entradas[chave] = ent
-
+            
             if chave in self.unidades_vars:
                 ent.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))
-                cb_unid = ttk.Combobox(frame_linha, textvariable=self.unidades_vars[chave],
-                                       values=list(self.fator_conversao[chave].keys()),
+                cb_unid = ttk.Combobox(frame_linha, textvariable=self.unidades_vars[chave], 
+                                       values=list(self.fator_conversao[chave].keys()), 
                                        state="readonly", width=7)
                 cb_unid.pack(side=tk.RIGHT)
             else:
                 ent.pack(fill=tk.X)
-
+                
     def abrir_tabela_manning_interativa(self):
         win = tk.Toplevel(self.root)
         win.title("Consulta de Rugosidade - Manning (n)")
         win.geometry("850x570")
         win.configure(bg="#2d3440")
-
+        
         style = ttk.Style(win)
         style.theme_use("clam")
         style.configure("Treeview", background="#1e242e", foreground="white", fieldbackground="#1e242e", rowheight=28, font=("Arial", 9))
@@ -488,23 +480,23 @@ class HidronInterface:
 
         frame = tk.Frame(notebook, bg="#1e242e")
         notebook.add(frame, text="  Manning (n)  ")
-
+        
         col_manning = {
-            "mat": "Material / Revestimento / Tubulação",
-            "cat": "Categoria / Fonte",
-            "min": "n (Mínimo)",
-            "med": "n (Médio)",
+            "mat": "Material / Revestimento / Tubulação", 
+            "cat": "Categoria / Fonte", 
+            "min": "n (Mínimo)", 
+            "med": "n (Médio)", 
             "max": "n (Máximo)"
         }
         tree_manning = ttk.Treeview(frame, columns=list(col_manning.keys()), show="headings")
-
+        
         tree_manning.tag_configure("par", background="#1e242e", foreground="#ffffff")
         tree_manning.tag_configure("impar", background="#262e3a", foreground="#ffffff")
-
+        
         for col_id, col_nome in col_manning.items():
             tree_manning.heading(col_id, text=col_nome)
             tree_manning.column(col_id, anchor="center", width=120)
-
+        
         tree_manning.column("mat", anchor="center", width=300)
 
         selecao_atual = {"n": None, "mat": None}
@@ -533,7 +525,7 @@ class HidronInterface:
 
         dados_brutos = GerenciadorTabelas.obter_tabela('manning')
         dados_manning = []
-
+        
         if dados_brutos:
             for item in dados_brutos:
                 dados_manning.append((
@@ -564,8 +556,8 @@ class HidronInterface:
 
         frame_botoes = tk.Frame(win, bg="#2d3440")
         frame_botoes.pack(side=tk.BOTTOM, fill=tk.X, pady=10, padx=10)
-
-        tk.Label(frame_botoes, text="Fonte: Manual de Hidráulica - Azevedo Netto (8ª ed.)",
+        
+        tk.Label(frame_botoes, text="Fonte: Manual de Hidráulica - Azevedo Netto (8ª ed.)", 
                 bg="#2d3440", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT)
 
         def injetar_valor(event=None):
@@ -575,12 +567,12 @@ class HidronInterface:
             n_escolhido = selecao_atual["n"]
             material_tabela = selecao_atual["mat"]
             novo_mat = "Personalizado / Outro"
-
+            
             for mat_keys in self.materiais_canal.keys():
                 if mat_keys.startswith(material_tabela) or material_tabela.startswith(mat_keys):
                     novo_mat = mat_keys
                     break
-
+                    
             self.combo_material.set(novo_mat)
             self.vars["coef"].set(str(n_escolhido))
             win.destroy()
@@ -632,17 +624,17 @@ class HidronInterface:
         tree_manning.bind("<Motion>", on_motion)
         cell_hover.bind("<ButtonRelease-1>", on_hover_click)
         cell_hover.bind("<Leave>", on_hover_leave)
-
+        
         tree_manning.bind("<MouseWheel>", hide_overlay)
         tree_manning.bind("<Button-4>", hide_overlay)
         tree_manning.bind("<Button-5>", hide_overlay)
-
+        
     def abrir_tabelas_referencia(self):
             win = tk.Toplevel(self.root)
             win.title("Tabelas de Consulta Hidráulica - Azevedo Netto")
             win.geometry("950x620")
             win.configure(bg="#2d3440")
-
+            
             style = ttk.Style(win)
             style.theme_use("clam")
             style.configure("Treeview", background="#1e242e", foreground="white", fieldbackground="#1e242e", rowheight=28, font=("Arial", 9))
@@ -657,11 +649,11 @@ class HidronInterface:
 
             def criar_tabela(parent, colunas, dados):
                 tree = ttk.Treeview(parent, columns=list(range(len(colunas))), show="headings")
-
+                
                 scrollbar_y = ttk.Scrollbar(parent, orient=tk.VERTICAL, command=tree.yview)
                 scrollbar_x = ttk.Scrollbar(parent, orient=tk.HORIZONTAL, command=tree.xview)
                 tree.configure(yscroll=scrollbar_y.set, xscroll=scrollbar_x.set)
-
+                
                 scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
                 scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
                 tree.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
@@ -690,9 +682,9 @@ class HidronInterface:
             for config in config_tabelas:
                 frame = tk.Frame(notebook, bg="#1e242e")
                 notebook.add(frame, text=config["titulo"])
-
+                
                 dados_json = GerenciadorTabelas.obter_tabela(config["id"])
-
+                
                 colunas_finais = []
                 dados_finais = []
 
@@ -700,11 +692,11 @@ class HidronInterface:
                     if isinstance(dados_json, dict) and not any(isinstance(v, (dict, list)) for v in dados_json.values()):
                         colunas_finais = ["Parâmetro / Item", "Valor"]
                         dados_finais = [(str(k).replace("_", " ").title(), str(v)) for k, v in dados_json.items()]
-
+                    
                     elif isinstance(dados_json, dict):
                         primeira_chave = next(iter(dados_json))
                         primeiro_valor = dados_json[primeira_chave]
-
+                        
                         if isinstance(primeiro_valor, dict):
                             sub_chaves = list(primeiro_valor.keys())
                             colunas_finais = ["Descrição / Material"] + [str(k).replace("_", " ").title() for k in sub_chaves]
@@ -737,31 +729,31 @@ class HidronInterface:
         win.title("Assistente de Dimensionamento do Talude")
         win.geometry("540x360")
         win.configure(bg="#151921")
-
+        
         lbl_title = tk.Label(win, text="Calculadora Geométrica do Talude (SI)", font=("Arial", 12, "bold"), bg="#151921", fg="#e6af2e")
         lbl_title.pack(pady=12)
-
+        
         frame_inputs = tk.Frame(win, bg="#151921")
         frame_inputs.pack(fill=tk.BOTH, expand=True, padx=20, pady=5)
-
+        
         tk.Label(frame_inputs, text="Ângulo com a horizontal (θ):", bg="#151921", fg="white", width=22, anchor="e").grid(row=0, column=0, pady=8)
         ent_theta = tk.Entry(frame_inputs, width=12, bg="white", fg="black")
         ent_theta.grid(row=0, column=1, pady=8, padx=5)
-
+        
         tk.Label(frame_inputs, text="Projeção Horizontal (X):", bg="#151921", fg="white", width=22, anchor="e").grid(row=1, column=0, pady=8)
         ent_x = tk.Entry(frame_inputs, width=12, bg="white", fg="black")
         ent_x.grid(row=1, column=1, pady=8, padx=5)
-
+        
         tk.Label(frame_inputs, text="Projeção Vertical (Y):", bg="#151921", fg="white", width=22, anchor="e").grid(row=2, column=0, pady=8)
         ent_y = tk.Entry(frame_inputs, width=12, bg="white", fg="black")
         ent_y.grid(row=2, column=1, pady=8, padx=5)
-
+        
         def calcular():
             try:
                 t_val = ent_theta.get().strip()
                 x_val = ent_x.get().strip()
                 y_val = ent_y.get().strip()
-
+                
                 if t_val:
                     t = float(t_val.replace(',', '.'))
                     lamb = 1 / math.tan(math.radians(t))
@@ -772,7 +764,7 @@ class HidronInterface:
                 self.vars["λ"].set(f"{lamb:.3f}")
                 win.destroy()
             except: messagebox.showerror("Erro", "Valores inválidos.")
-
+            
         tk.Button(win, text="⚙ Resolver Geometria e Aplicar λ", bg="#e6af2e", fg="black", font=("Arial", 10, "bold"), bd=0, command=calcular).pack(fill=tk.X, side=tk.BOTTOM, pady=15, padx=30)
 
     def _atualizar_bloqueios(self, event=None):
@@ -785,14 +777,14 @@ class HidronInterface:
 
         # 2. Dicionário de Visibilidade (Todo mundo visível por padrão)
         visivel = {chave: True for chave in self.ordem_exibicao_esq}
-
+        
         # --- Lógica de Ocultação ---
-
+        
         # 1. Diâmetro (D) SÓ aparece em seções circulares/arredondadas
         if forma not in ["Circular", "Ferradura", "Ovoide"]:
             visivel["D"] = False
             self.vars["D"].set("")
-
+            
         # 2. Base Menor (b) NÃO aparece onde vai Diâmetro, nem no Triangular, nem na Sarjeta
         if forma in ["Circular", "Ferradura", "Ovoide", "Triangular", "Sarjeta", "Parabólica"]:
             visivel["b"] = False
@@ -802,34 +794,32 @@ class HidronInterface:
         if forma in ["Retangular", "Circular", "Ferradura", "Ovoide"]:
             visivel["B"] = False
             self.vars["B"].set("")
-
+                
         # 4. Talude (λ)
         if forma in ["Retangular", "Circular", "Ferradura", "Ovoide", "Parabólica"]:
             visivel["λ"] = False
             self.vars["λ"].set("")
-
+                
         # 5. Altura da Parede (Z) (Não aplicável aos circulares)
         if forma in ["Circular", "Ferradura", "Ovoide"]:
             visivel["Z"] = False
             self.vars["Z"].set("")
-
+            
         visivel["T"] = False
 
         # 3. ALGORITMO DE RE-PACKING DINÂMICO
         for chave in self.ordem_exibicao_esq:
             if chave in self.frames_entradas:
                 self.frames_entradas[chave].pack_forget()
-
+                
         for chave in self.ordem_exibicao_esq:
             if visivel[chave] and chave in self.frames_entradas:
                 self.frames_entradas[chave].pack(fill=tk.X)
 
     def abrir_ferramenta_remanso(self):
         try:
-            # Importação tardia: o matplotlib só é carregado quando esta janela é aberta
-            from interface.janela_remanso import JanelaRemanso
             forma_atual = self.combo_secao.get()
-
+            
             def obter_valor(chave):
                 if chave in self.entradas:
                     valor = self.entradas[chave].get().replace(',', '.')
@@ -846,9 +836,9 @@ class HidronInterface:
                 'n': obter_valor('coef'),
                 'I': obter_valor('I')
             }
-
+            
             JanelaRemanso(self, parametros)
-
+            
         except Exception as e:
             messagebox.showwarning("Atenção", f"Não foi possível iniciar o cálculo espacial.\nCertifique-se de preencher os dados de Vazão, Base, Rugosidade e Declividade primeiro.\nErro interno: {str(e)}")
 
@@ -856,7 +846,7 @@ class HidronInterface:
         try:
             forma = self.combo_secao.get()
             func = self.combo_funcao.get()
-
+            
             # --- NOVO SISTEMA SOLVER: DETECÇÃO DE VARIÁVEIS VAZIAS ---
             visivel = {
                 "Q": True, "v": True, "y": True, "b": True, "B": True, "D": True, "coef": True, "I": True
@@ -887,26 +877,26 @@ class HidronInterface:
             else:
                 faltam = ", ".join(incognitas_principais)
                 messagebox.showwarning(
-                    "Dados Insuficientes",
+                    "Dados Insuficientes", 
                     f"Você não informou o mínimo de variáveis necessárias para formular o cálculo.\n\n"
                     f"Por favor, verifique e preencha os dados deixando apenas UMA variável geométrica/hidráulica em branco para que o programa possa encontrá-la.\n\n"
                     f"Variáveis faltando: {faltam}"
                 )
                 return
-
+            
             # Coleta os valores do UI
             Q = self._obter_valor_si("Q")
             v = self._obter_valor_si("v")
             y = self._obter_valor_si("y")
             b = self._obter_valor_si("b")
-            D = self._obter_valor_si("D")
+            D = self._obter_valor_si("D") 
             B = self._obter_valor_si("B")
-            coef_in = self._obter_valor_si("coef")
+            coef_in = self._obter_valor_si("coef") 
             I = self._obter_valor_si("I")
             lamb = self._obter_valor_si("λ")
             Z = self._obter_valor_si("Z")
             g = 9.81
-
+            
             if B is not None and y is not None and lamb is None and y > 0:
                 if forma == "Triangular":
                     lamb = B / (2.0 * y)
@@ -914,16 +904,16 @@ class HidronInterface:
                 elif forma == "Sarjeta":
                     lamb = B / y
                     self.vars["λ"].set(f"{lamb:.4f}")
-
+            
             if func == "Manning":
                 resultados = SolucionadorManning.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
-
+                
             elif func == "Bazin":
                 resultados = SolucionadorBazin.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
                 Rh_calc = float(resultados.get("Rh", 1))
                 C = 87.0 / (1.0 + (coef_in / math.sqrt(Rh_calc)))
                 resultados["n"] = (Rh_calc**(1/6)) / C if C > 0 else 0.015
-
+                
             elif func == "Chezy":
                 resultados = SolucionadorChezy.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
                 Rh_calc = float(resultados.get("Rh", 1))
@@ -932,18 +922,18 @@ class HidronInterface:
                     resultados["n"] = (Rh_calc**(1/6)) / C_calc
                 else:
                     resultados["n"] = 0.0
-
+                    
             elif func == "Kazemipour":
                 resultados = SolucionadorKazemipour.resolver(forma, alvo, Q, y, D, coef_in, I, lamb)
-
+            
             v_final = float(resultados.get('v', v if v is not None else 0))
             y_final = float(resultados.get('y', y if y is not None else 0))
             E = y_final + (v_final**2) / (2 * g)
-
+            
             b_calc = float(resultados.get('b', 0))
             Z_real = b_calc if forma in ["Circular", "Ferradura"] else (1.5 * b_calc if forma == "Ovoide" else Z)
             resultados['Z'] = Z_real
-
+            
             try:
                 from motor_calculo.geometrias import GeometriaCanal
                 A_m, P_m, _ = GeometriaCanal.calcular(forma, Z_real, b_calc, lamb)
@@ -954,11 +944,11 @@ class HidronInterface:
             except: resultados['Q_max'] = 0
 
             laudo_texto, laudo_cor = LaudoTecnico.gerar_laudo(resultados, forma)
-
+            
             mat_escolhido = self.combo_material.get()
             limites = self.materiais_canal.get(mat_escolhido, self.materiais_canal["Personalizado / Outro"])
             v_calc_clean = float(resultados.get('v', 0))
-
+            
             if v_calc_clean < limites["vmin"]:
                 laudo_texto += f"\n\n⚠️ ALERTA DE ASSOREAMENTO: A velocidade calculada ({v_calc_clean:.2f} m/s) está abaixo do limite de autolimpeza para o material selecionado ({limites['vmin']:.2f} m/s). Risco de acúmulo de sedimentos."
                 laudo_cor = "#f4a261"
@@ -975,7 +965,7 @@ class HidronInterface:
                     val_ui = float(resultados[k])
                     if k in self.unidades_vars:
                         val_ui /= float(self.fator_conversao[k][self.unidades_vars[k].get()])
-
+                    
                     self.entradas[k].config(state="normal", fg="#57cc99") # Destaque em verde!
                     if k == "coef":
                         self.vars[k].set(f"{val_ui:.5f}")
@@ -1000,13 +990,13 @@ class HidronInterface:
             self.frame_resultados.grid_columnconfigure(3, weight=0)
 
             def adicionar_resultado_linha(linha, nome, valor, unidade):
-                tk.Label(self.frame_resultados, text=nome, bg="#2d3440", fg="white",
+                tk.Label(self.frame_resultados, text=nome, bg="#2d3440", fg="white", 
                          font=("Arial", 10)).grid(row=linha, column=0, sticky="w", padx=(8, 2), pady=9)
-                tk.Label(self.frame_resultados, text="....................", bg="#2d3440", fg="#4f5b70",
+                tk.Label(self.frame_resultados, text="....................", bg="#2d3440", fg="#4f5b70", 
                          font=("Arial", 10)).grid(row=linha, column=1, sticky="ew")
-                tk.Label(self.frame_resultados, text=f"{valor:.3f}", bg="#2d3440", fg="#4CAF50",
+                tk.Label(self.frame_resultados, text=f"{valor:.3f}", bg="#2d3440", fg="#4CAF50", 
                          font=("Arial", 12, "bold")).grid(row=linha, column=2, sticky="e", padx=(2, 2))
-                tk.Label(self.frame_resultados, text=unidade, bg="#2d3440", fg="#8892b0",
+                tk.Label(self.frame_resultados, text=unidade, bg="#2d3440", fg="#8892b0", 
                          font=("Arial", 10)).grid(row=linha, column=3, sticky="w", padx=(2, 8))
 
             # --- POPULANDO APENAS O QUE FOI CALCULADO (DIREITA) ---
@@ -1018,23 +1008,23 @@ class HidronInterface:
             res_Rh = float(resultados.get('Rh', 0))
             res_Fr = float(resultados.get('Fr', 0))
             regime_texto = str(resultados.get('regime', '-'))
-
+            
             l_idx = 0
-            if "Q" in vazios:
+            if "Q" in vazios: 
                 adicionar_resultado_linha(l_idx, "Vazão (Q)", res_Q, "m³/s"); l_idx += 1
-            if "y" in vazios:
+            if "y" in vazios: 
                 adicionar_resultado_linha(l_idx, "Tirante (y)", res_y, "m"); l_idx += 1
-            if "v" in vazios:
+            if "v" in vazios: 
                 adicionar_resultado_linha(l_idx, "Velocidade (v)", res_v, "m/s"); l_idx += 1
-            if "b" in vazios:
+            if "b" in vazios: 
                 adicionar_resultado_linha(l_idx, "Base Menor (b)", b_calc, "m"); l_idx += 1
-            if "B" in vazios:
+            if "B" in vazios: 
                 adicionar_resultado_linha(l_idx, "Base Maior (B)", float(resultados.get('B', 0)), "m"); l_idx += 1
-            if "D" in vazios:
+            if "D" in vazios: 
                 adicionar_resultado_linha(l_idx, "Diâmetro (D)", float(resultados.get('D', 0)), "m"); l_idx += 1
-            if "I" in vazios:
+            if "I" in vazios: 
                 adicionar_resultado_linha(l_idx, "Declividade (I)", float(resultados.get('I', 0)), "m/m"); l_idx += 1
-            if "coef" in vazios:
+            if "coef" in vazios: 
                 adicionar_resultado_linha(l_idx, "Rugosidade (n)", float(resultados.get('n', resultados.get('gamma_bazin', resultados.get('C_chezy', 0)))), "adim."); l_idx += 1
 
             # Parâmetros secundários (sempre gerados)
@@ -1043,21 +1033,21 @@ class HidronInterface:
             adicionar_resultado_linha(l_idx, "Raio H. (Rh)", res_Rh, "m"); l_idx += 1
             adicionar_resultado_linha(l_idx, "Froude (Fr)", res_Fr, f"({regime_texto})"); l_idx += 1
             adicionar_resultado_linha(l_idx, "Energia F. (E)", E, "m"); l_idx += 1
-
-            self.dados_atuais = resultados
+            
+            self.dados_atuais = resultados 
             self.laudo_atual = laudo_texto
-
+                
             estado = {k: v.get() for k, v in self.vars.items()}
             estado_unidades = {k: v.get() for k, v in self.unidades_vars.items()}
             estado.update({f"{k}_unit": v for k, v in estado_unidades.items()})
             estado['secao'] = forma
             estado['funcao'] = func
             estado['material'] = mat_escolhido
-
+            
             self.historico = self.historico[:self.indice_historico + 1]
             self.historico.append(estado)
             self.indice_historico = len(self.historico) - 1
-
+            
         except Exception as e:
             messagebox.showerror("Erro de Cálculo", f"Ocorreu um erro durante a simulação:\n{str(e)}")
 
@@ -1104,29 +1094,29 @@ class HidronInterface:
         if not self.dados_atuais:
             messagebox.showwarning("Aviso", "Realize um cálculo primeiro!")
             return
-
+        
         win = tk.Toplevel(self.root)
         win.title("Exportar Relatório PDF")
         win.geometry("500x350")
         win.configure(bg="#2d3440")
 
         tk.Label(win, text="Deseja adicionar alguma observação ao projeto? (Opcional)", bg="#2d3440", fg="white", font=("Arial", 10, "bold")).pack(pady=10)
-
+        
         txt_obs = tk.Text(win, height=8, bg="#1e242e", fg="white", font=("Arial", 10))
         txt_obs.pack(fill=tk.X, padx=15)
         txt_obs.insert(tk.END, "Digite aqui suas anotações, justificativas técnicas ou informações da obra...")
-
+        
         def clear_placeholder(e):
             if "Digite aqui suas anotações" in txt_obs.get(1.0, tk.END):
                 txt_obs.delete(1.0, tk.END)
         txt_obs.bind("<FocusIn>", clear_placeholder)
-
+        
         def confirmar():
             obs = txt_obs.get(1.0, tk.END).strip()
             if "Digite aqui suas anotações" in obs: obs = ""
             win.destroy()
             self.gerar_pdf(obs)
-
+            
         ttk.Button(win, text="✅ Gerar Documento PDF", command=confirmar).pack(pady=10)
 
     def gerar_pdf(self, obs):
@@ -1135,24 +1125,22 @@ class HidronInterface:
 
         forma = self.combo_secao.get()
         g1, g2 = "temp_e.png", "temp_c.png"
-
-        g3 = getattr(self, 'img_remanso', None)
-
+        
+        g3 = getattr(self, 'img_remanso', None) 
+        
         try:
             b = float(self.dados_atuais.get('b', 1.0))
             lamb_val = self._obter_valor_si('λ')
             lamb = float(lamb_val) if lamb_val is not None else 0.0
             Q = float(self.dados_atuais.get('Q', 1.0))
             y = float(self.dados_atuais.get('y', 1.0))
-            n = float(self.dados_atuais.get('n', 0.015))
+            n = float(self.dados_atuais.get('n', 0.015)) 
             I = float(self.dados_atuais.get('I', 0.01))
             Z = float(self.dados_atuais.get('Z', 2.0))
-
-            # Importação tardia: o matplotlib só entra em memória na exportação
-            from exportacao.gerador_graficos import GeradorGraficos
+            
             GeradorGraficos.curva_energia_especifica(forma, b, lamb, Q, y, g1)
             GeradorGraficos.curva_chave(forma, b, lamb, n, I, y, Z, g2)
-
+            
             folga = Z - y
             dados_pdf = {
                 'entradas': {
@@ -1183,20 +1171,20 @@ class HidronInterface:
             }
 
             dados_remanso = getattr(self, 'dados_remanso', None)
-
+            
             if dados_remanso and g3:
-                dados_pdf['remanso'] = dados_remanso
+                dados_pdf['remanso'] = dados_remanso 
                 GeradorRelatorio.gerar_pdf(dados_pdf, self.laudo_atual, obs, g1, g2, arquivo, g3)
             else:
                 GeradorRelatorio.gerar_pdf(dados_pdf, self.laudo_atual, obs, g1, g2, arquivo)
-
+                
             messagebox.showinfo("Sucesso", "Laudo Pericial gerado com sucesso!")
         except Exception as e:
             messagebox.showerror("Erro", str(e))
         finally:
             if os.path.exists(g1): os.remove(g1)
             if os.path.exists(g2): os.remove(g2)
-
+            
 if __name__ == "__main__":
     root = tk.Tk()
     app = HidronInterface(root)

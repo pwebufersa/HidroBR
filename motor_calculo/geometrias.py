@@ -70,7 +70,7 @@ class GeometriaCanal:
             P = y + y * math.sqrt(1.0 + lamb**2)
             B = lamb * y
         elif forma == "Parabólica":
-            B = dim * math.sqrt(y)
+            B = dim * math.sqrt(y) 
             A = (2.0 / 3.0) * B * y
             x = 4.0 * y / B
             P = (B / 2.0) * (math.sqrt(1.0 + x**2) + (1.0 / x) * math.log(x + math.sqrt(1.0 + x**2)))
@@ -95,8 +95,8 @@ class GeometriaCanal:
             h_rel = y / H
             A_cheia = 1.1485 * (dim**2)
             P_cheio = 3.9269 * dim
-            f_A = h_rel**1.6
-            f_P = h_rel**0.9
+            f_A = h_rel**1.6 
+            f_P = h_rel**0.9 
             A = A_cheia * f_A
             P = P_cheio * f_P
             if h_rel < 0.33:
@@ -104,7 +104,7 @@ class GeometriaCanal:
             elif h_rel > 0.66:
                 B = dim * math.sin(math.pi * (1 - h_rel) / 0.34)
             else:
-                B = dim * 0.75
+                B = dim * 0.75 
             if B < cls.EPS: B = cls.EPS
 
         if A <= 0 or P <= 0 or B <= 0:
@@ -116,11 +116,11 @@ class GeometriaCanal:
     def calcular_fator_forma_kazemipour(cls, forma, y, b, A, P, B, D=0.0):
         """
         Calcula o fator de forma (psi) para a equação de Kazemipour.
-        Psi = 1 para seções retangulares e muito largas.
+        Psi = 1 para seções retangulares e muito largas. 
         Para outras, correlaciona o perímetro real com o de uma seção retangular equivalente.
         """
         dim = D if forma in ["Circular", "Ferradura", "Ovoide"] and D > 0 else b
-
+        
         if forma == "Retangular":
             return 1.0
         elif forma in ["Circular", "Ferradura", "Ovoide"]:

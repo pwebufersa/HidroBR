@@ -3,6 +3,7 @@ import numpy as np
 from decimal import Decimal, getcontext
 from motor_calculo.geometrias import GeometriaCanal
 
+# [ARQUITETURA DE ALTA PRECISÃO - FASE 1]
 getcontext().prec = 50
 
 class SolucionadorChezy:
@@ -67,18 +68,18 @@ class SolucionadorChezy:
                 if P == 0 or A == 0:
                     y_atual += Decimal('0.1')
                     continue
-
+                
                 Rh = A / P
                 funcao_obj = (A * coef_C * (Rh * I).sqrt()) - Q
-
+                
                 if abs(funcao_obj) < cls.TOLERANCIA: break
-
+                
                 dy = Decimal('1e-5')
                 A_dy, P_dy, _ = GeometriaCanal.calcular(forma, float(y_atual + dy), float(dim_base), float(lamb))
                 A_dy, P_dy = Decimal(str(A_dy)), Decimal(str(P_dy))
                 Rh_dy = A_dy / P_dy
                 funcao_obj_dy = (A_dy * coef_C * (Rh_dy * I).sqrt()) - Q
-
+                
                 derivada = (funcao_obj_dy - funcao_obj) / dy
                 if derivada == 0: break
                 y_atual = max(y_atual - (funcao_obj / derivada), Decimal('0.0001'))
@@ -92,32 +93,32 @@ class SolucionadorChezy:
                 if P == 0 or A == 0:
                     dim_atual += Decimal('0.1')
                     continue
-
+                    
                 Rh = A / P
                 funcao_obj = (A * coef_C * (Rh * I).sqrt()) - Q
-
+                
                 if abs(funcao_obj) < cls.TOLERANCIA: break
-
+                
                 ddim = Decimal('1e-5')
                 A_ddim, P_ddim, _ = GeometriaCanal.calcular(forma, float(y), float(dim_atual + ddim), float(lamb))
                 A_ddim, P_ddim = Decimal(str(A_ddim)), Decimal(str(P_ddim))
                 Rh_ddim = A_ddim / P_ddim
                 funcao_obj_ddim = (A_ddim * coef_C * (Rh_ddim * I).sqrt()) - Q
-
+                
                 derivada = (funcao_obj_ddim - funcao_obj) / ddim
                 if derivada == 0: break
                 dim_atual = max(dim_atual - (funcao_obj / derivada), Decimal('0.0001'))
-
+            
             # Repassa o valor calculado para a variável correta
             if is_circular:
                 D = dim_atual
             else:
                 b = dim_atual
             dim_base = dim_atual
-
+        
         # 3. CONSOLIDAÇÃO DOS PARÂMETROS
         A_f, P_f, B_topo_f = GeometriaCanal.calcular(forma, float(y), float(dim_base), float(lamb))
-
+        
         # Consolida a largura do topo final
         B_final = B_real if B_real is not None else B_topo_f
 
@@ -136,7 +137,7 @@ class SolucionadorChezy:
             lamb_str = "---"
 
         return {
-            "Q": float(Q), "y": float(y), "b": float(b), "D": float(D), "C_chezy": float(coef_C), "I": float(I),
-            "A": A_f, "P": P_f, "B_topo": B_final, "Rh": Rh_f, "v": velocidade_f,
+            "Q": float(Q), "y": float(y), "b": float(b), "D": float(D), "C_chezy": float(coef_C), "I": float(I), 
+            "A": A_f, "P": P_f, "B_topo": B_final, "Rh": Rh_f, "v": velocidade_f, 
             "Fr": Fr, "regime": regime, "lambda_theta": lamb_str
         }
