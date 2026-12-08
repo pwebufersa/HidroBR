@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
-dist/
+executavel/
 build/
 .build/
 *.spec

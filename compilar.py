@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # =====================================================================
 # HidrON - compilar.py
-# Gera dist\HidrON.exe reaproveitando ambiente e análise do PyInstaller
+# Gera executavel\HidrON.exe reaproveitando ambiente e análise do PyInstaller
 # guardados em .build, na raiz do projeto. Da segunda compilação em
 # diante apenas os módulos alterados são reanalisados, o que reduz o
 # tempo total. A pasta .build fica fora do controle de versão.
@@ -22,6 +22,7 @@ AMBIENTE = os.path.join(CACHE, "venv312")
 TRABALHO = os.path.join(CACHE, "pyinstaller")
 PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")
 REQUISITOS = os.path.join(RAIZ, "requirements.txt")
+SAIDA = os.path.join(RAIZ, "executavel")
 
 VERSAO = "2.9.7"
 NOME = "HidrON_v" + VERSAO
@@ -68,6 +69,7 @@ def compilar():
            "--add-data", os.path.join(RAIZ, "dados") + ";dados",
            "--workpath", TRABALHO,
            "--specpath", CACHE,
+           "--distpath", SAIDA,
            os.path.join(RAIZ, "main.py")], "Compilação")
 
 
@@ -75,5 +77,5 @@ if __name__ == "__main__":
     inicio = time.perf_counter()
     preparar_ambiente()
     compilar()
-    print(f"Executável: {os.path.join(RAIZ, 'dist', NOME + '.exe')}")
+    print(f"Executável: {os.path.join(SAIDA, NOME + '.exe')}")
     print(f"Tempo total: {time.perf_counter() - inicio:.1f} s")
