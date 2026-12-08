@@ -47,7 +47,12 @@ class HidronInterface:
     def __init__(self, root):
         self.root = root
         self.root.title("HidrON - Sistema Especialista em Condutos Livres")
-        self.root.geometry("1280x850")
+        largura = min(1280, self.root.winfo_screenwidth() - 60)
+        altura = min(850, self.root.winfo_screenheight() - 90)
+        x = max(0, (self.root.winfo_screenwidth() - largura) // 2)
+        y = max(0, (self.root.winfo_screenheight() - altura) // 2)
+        self.root.geometry("%dx%d+%d+%d" % (largura, altura, x, y))
+        self.root.minsize(1000, 640)
         self.root.configure(bg="#1e242e")
 
         self.cross_check_visible = False
@@ -453,6 +458,10 @@ class HidronInterface:
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
         tk.Label(rodape, text="HidrON v2.9.7 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
+        # O painel de entradas é montado antes do primeiro desenho. Sem esta
+        # chamada, os campos só apareciam quando o usuário trocava a seção.
+        self._atualizar_bloqueios()
+
     def _criar_inputs(self, pai, variaveis):
         if not hasattr(self, 'frames_entradas'):
             self.frames_entradas = {}
@@ -822,12 +831,17 @@ class HidronInterface:
         visivel["T"] = False
 
         # 3. ALGORITMO DE RE-PACKING DINÂMICO
-        for chave in self.ordem_exibicao_esq:
-            if chave in self.frames_entradas:
-                self.frames_entradas[chave].pack_forget()
-
-        for chave in self.ordem_exibicao_esq:
-            if visivel[chave] and chave in self.frames_entradas:
+        # O reempacotamento só ocorre quando o conjunto visível muda. Repetir o
+        # pack_forget a cada desenho alterava a largura do painel, disparava um
+        # novo <Configure> e alimentava um ciclo de redesenho contínuo.
+        desejados = [chave for chave in self.ordem_exibicao_esq
+                     if visivel[chave] and chave in self.frames_entradas]
+        if desejados != getattr(self, "_campos_visiveis", None):
+            self._campos_visiveis = desejados
+            for chave in self.ordem_exibicao_esq:
+                if chave in self.frames_entradas:
+                    self.frames_entradas[chave].pack_forget()
+            for chave in desejados:
                 self.frames_entradas[chave].pack(fill=tk.X)
 
     def abrir_ferramenta_remanso(self):
