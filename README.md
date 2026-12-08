@@ -10,4 +10,4 @@ Sistema especialista em condutos livres: resolve a incógnita hidráulica, verif
 - Compilação por `python compilar.py`, com saída em `dist\HidrON.exe`
 - Requisitos: Python 3.12, numpy, matplotlib e fpdf2
 
-[Relatório completo](relatorio.html)
+[Relatório completo](relatorio.html), em HTML. Para visualização, o arquivo deve ser baixado e aberto no navegador.
