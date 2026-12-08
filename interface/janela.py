@@ -1271,7 +1271,7 @@ class HidronInterface:
         # cerca de 1,2 s da abertura da janela principal.
         from exportacao.pdf import GeradorRelatorio
 
-        data = datetime.now().strftime("%d-%m-%Y")
+        data = datetime.now().strftime("%d-%m-%Y_%H-%M-%S")
         nome_padrao = f"HidrON_relatorio_{data}.pdf"
         arquivo = filedialog.asksaveasfilename(parent=self.root, defaultextension=".pdf", initialfile=nome_padrao, filetypes=[("PDF", "*.pdf")], title="Salvar Relatório")
         if not arquivo: return

@@ -18,7 +18,7 @@ A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo 
 | `interface/` | Orquestra entradas, cálculo e exportação. Desenha a seção, mostra resultados e trata o remanso. |
 | `calculo/` | `geometria.py` é a única fonte de área, perímetro e largura do topo. A incógnita é resolvida por quatro rotinas em ponto flutuante, com busca de raiz em `numerico.py`, e o perfil é traçado por `remanso.py`. |
 | `normas/` | Lê os JSON uma vez, guarda os limites da ABNT e de Azevedo Netto e converte resultados em alertas. |
-| `exportacao/` | Monta o laudo com fpdf2 e gera as figuras com matplotlib, sob demanda. O diálogo de salvamento propõe `HidrON_relatorio_DD-MM-AAAA.pdf`. |
+| `exportacao/` | Monta o laudo com fpdf2 e gera as figuras com matplotlib, sob demanda. O diálogo de salvamento propõe `HidrON_relatorio_DD-MM-AAAA_HH-MM-SS.pdf`. |
 | `dados/` | Cinco tabelas JSON: Manning, taludes, velocidades, borda livre e coeficientes. |
 
 Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema internacional, a variável vazia define a rotina chamada, o dicionário de resultados alimenta o painel, o desenho e o laudo, e o histórico guarda o estado para desfazer e refazer.

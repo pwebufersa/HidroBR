@@ -18,7 +18,7 @@ class PDFPersonalizado(FPDF):
         self.set_y(-15)
         self.set_font('Arial', 'I', 8)
         self.set_text_color(128, 128, 128)
-        data_geracao = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
+        data_geracao = datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
         self.cell(0, 10, f'Página {self.page_no()} | Gerado em: {data_geracao}', 0, 0, 'C')
 
 class GeradorRelatorio:
