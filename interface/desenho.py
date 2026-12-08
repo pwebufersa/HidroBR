@@ -14,8 +14,7 @@ class DesenhistaCanvas:
     COR_EIXO = "#3a4659"  # Eixo de simetria central
 
     @classmethod
-    def desenhar(cls, canvas, forma, b_str, y_str, lamb_str, Z_str, B_str="", D_str="", espessura = 0.05):
-        canvas.delete("all")
+    def desenhar(cls, canvas, forma, b_str, y_str, lamb_str, Z_str, B_str="", D_str=""):
         width = canvas.winfo_width()
         height = canvas.winfo_height()
         if width <= 1 or height <= 1: return
@@ -37,6 +36,7 @@ class DesenhistaCanvas:
 
             if Z_real <= 0: Z_real = 0.001
         except ValueError:
+            canvas.delete("secao")
             return
 
         # Proporção exata do nível da água (limitado a 100% visualmente)
@@ -84,34 +84,38 @@ class DesenhistaCanvas:
         x_agua_esq = cx
         x_agua_dir = cx
 
-        # --- MALHA DE PONTOS (Background milimetrado) ---
-        # Uma linha pontilhada por coluna e por linha substitui a malha de
-        # retângulos. O desenho fica igual e a contagem de itens do canvas cai
-        # de milhares para algumas dezenas, o que acelera cada redesenho.
-        passo_grid = 20
-        for x in range(0, width, passo_grid):
-            canvas.create_line(x, 0, x, height, fill=cls.COR_GRID,
-                               dash=(1, passo_grid - 1), width=1)
-        for y in range(0, height, passo_grid):
-            canvas.create_line(0, y, width, y, fill=cls.COR_GRID,
-                               dash=(1, passo_grid - 1), width=1)
+        # --- CAMADA ESTÁTICA: MALHA, EIXO E DIVISÓRIAS ---
+        # A malha e as divisórias dependem apenas do tamanho do canvas e do
+        # formulário. Elas são criadas uma vez e reaproveitadas, e cada desenho
+        # substitui somente a camada da seção.
+        chave_grade = (width, height, forma != "Sarjeta")
+        if getattr(canvas, "_chave_grade", None) != chave_grade:
+            canvas.delete("grade")
+            passo_grid = 20
+            for x in range(0, width, passo_grid):
+                canvas.create_line(x, 0, x, height, fill=cls.COR_GRID,
+                                   dash=(1, passo_grid - 1), width=1, tags="grade")
+            for y in range(0, height, passo_grid):
+                canvas.create_line(0, y, width, y, fill=cls.COR_GRID,
+                                   dash=(1, passo_grid - 1), width=1, tags="grade")
 
-        # --- EIXO DE SIMETRIA (Traço-ponto) ---
-        if forma != "Sarjeta":
-            canvas.create_line(cx, 0, cx, height, fill=cls.COR_EIXO, dash=(10, 4, 2, 4), width=1)
+            # Eixo de simetria, ausente na sarjeta
+            if forma != "Sarjeta":
+                canvas.create_line(cx, 0, cx, height, fill=cls.COR_EIXO,
+                                   dash=(10, 4, 2, 4), width=1, tags="grade")
 
-        # --- DELIMITADORES DO PAINEL DIREITO (3ª Coluna) ---
-        # Coordenada X onde começa o painel lateral
-        x_painel = 2 * (width / 3)
-        # Altura exata de cada um dos 3 blocos
-        h_bloco = height / 3
+            # Delimitadores do painel direito
+            x_painel = 2 * (width / 3)
+            h_bloco = height / 3
+            canvas.create_line(x_painel, 0, x_painel, height,
+                               fill=cls.COR_EIXO, width=2, tags="grade")
+            canvas.create_line(x_painel, h_bloco, width, h_bloco,
+                               fill=cls.COR_EIXO, width=2, tags="grade")
+            canvas.create_line(x_painel, 2 * h_bloco, width, 2 * h_bloco,
+                               fill=cls.COR_EIXO, width=2, tags="grade")
+            canvas._chave_grade = chave_grade
 
-        # 1. Linha vertical contínua separando a área de desenho (colunas 1 e 2) do painel (coluna 3)
-        canvas.create_line(x_painel, 0, x_painel, height, fill=cls.COR_EIXO, width=2)
-
-        # 2. Linhas horizontais cortando apenas a 3ª coluna para formar os 3 quadrados
-        canvas.create_line(x_painel, h_bloco, width, h_bloco, fill=cls.COR_EIXO, width=2)
-        canvas.create_line(x_painel, 2 * h_bloco, width, 2 * h_bloco, fill=cls.COR_EIXO, width=2)
+        canvas.delete("secao")
 
         # --- FUNÇÃO DO SÍMBOLO D'ÁGUA ---
         def desenhar_simbolo_agua(x_pos, y_surf):
@@ -839,3 +843,5 @@ class DesenhistaCanvas:
                 p0_9 = projetar(x_9, y_9, 0)
                 pf_9 = projetar(x_9, y_9, L_3d)
                 canvas.create_line(*p0_9, *pf_9, fill=cls.COR_EIXO, dash=(2, 6), width=1)
+        canvas.addtag_withtag("secao", "all")
+        canvas.dtag("grade", "secao")

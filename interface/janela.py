@@ -58,6 +58,8 @@ class HidronInterface:
         self.cross_check_visible = False
         self.historico = []
         self._tarefa_desenho = None
+        # Impede que limpezas programáticas de campos agendem novo desenho.
+        self._silenciando = False
         self.indice_historico = -1
         self.dados_atuais = None
         self.laudo_atual = None
@@ -162,6 +164,8 @@ class HidronInterface:
             var.trace_add("write", lambda name, index, mode: self._agendar_desenho())
 
     def _on_var_change(self, string_var, nome_var=None):
+        if self._silenciando:
+            return
         valor = string_var.get()
         if ',' in valor:
             string_var.set(valor.replace(',', '.'))
@@ -487,7 +491,16 @@ class HidronInterface:
                 ent.pack(fill=tk.X)
 
     def abrir_tabela_manning_interativa(self):
+        # A janela é criada uma vez e apenas trazida à frente depois disso.
+        existente = getattr(self, "_janela_manning", None)
+        if existente is not None and existente.winfo_exists():
+            existente.deiconify()
+            existente.lift()
+            existente.focus_force()
+            return
+
         win = tk.Toplevel(self.root)
+        self._janela_manning = win
         win.title("Consulta de Rugosidade - Manning (n)")
         win.geometry("850x570")
         win.configure(bg="#2d3440")
@@ -653,7 +666,15 @@ class HidronInterface:
         tree_manning.bind("<Button-5>", hide_overlay)
 
     def abrir_tabelas_referencia(self):
+            existente = getattr(self, "_janela_tabelas", None)
+            if existente is not None and existente.winfo_exists():
+                existente.deiconify()
+                existente.lift()
+                existente.focus_force()
+                return
+
             win = tk.Toplevel(self.root)
+            self._janela_tabelas = win
             win.title("Tabelas de Consulta Hidráulica - Azevedo Netto")
             win.geometry("950x620")
             win.configure(bg="#2d3440")
@@ -790,6 +811,20 @@ class HidronInterface:
 
         tk.Button(win, text="⚙ Resolver Geometria e Aplicar λ", bg="#e6af2e", fg="black", font=("Arial", 10, "bold"), bd=0, command=calcular).pack(fill=tk.X, side=tk.BOTTOM, pady=15, padx=30)
 
+    def _limpar_campo(self, chave):
+        """
+        Limpa o campo oculto. O trace é silenciado, porque a limpeza era feita
+        a cada desenho e agendava outro desenho, mantendo um ciclo contínuo.
+        """
+        var = self.vars[chave]
+        if not var.get():
+            return
+        self._silenciando = True
+        try:
+            var.set("")
+        finally:
+            self._silenciando = False
+
     def _atualizar_bloqueios(self, event=None):
         forma = self.combo_secao.get()
 
@@ -806,27 +841,27 @@ class HidronInterface:
         # 1. Diâmetro (D) SÓ aparece em seções circulares/arredondadas
         if forma not in ["Circular", "Ferradura", "Ovoide"]:
             visivel["D"] = False
-            self.vars["D"].set("")
+            self._limpar_campo("D")
 
         # 2. Base Menor (b) NÃO aparece onde vai Diâmetro, nem no Triangular, nem na Sarjeta
         if forma in ["Circular", "Ferradura", "Ovoide", "Triangular", "Sarjeta", "Parabólica"]:
             visivel["b"] = False
-            self.vars["b"].set("")
+            self._limpar_campo("b")
 
         # 3. Base Maior (B) ocultada apenas onde não faz sentido
         if forma in ["Retangular", "Circular", "Ferradura", "Ovoide"]:
             visivel["B"] = False
-            self.vars["B"].set("")
+            self._limpar_campo("B")
 
         # 4. Talude (λ)
         if forma in ["Retangular", "Circular", "Ferradura", "Ovoide", "Parabólica"]:
             visivel["λ"] = False
-            self.vars["λ"].set("")
+            self._limpar_campo("λ")
 
         # 5. Altura da Parede (Z) (Não aplicável aos circulares)
         if forma in ["Circular", "Ferradura", "Ovoide"]:
             visivel["Z"] = False
-            self.vars["Z"].set("")
+            self._limpar_campo("Z")
 
         visivel["T"] = False
 
