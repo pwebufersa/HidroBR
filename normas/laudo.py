@@ -1,19 +1,13 @@
 # -*- coding: utf-8 -*-
-from inteligencia.base_dados import BaseDadosHidraulica
+from normas.base import BaseDadosHidraulica
 
 class LaudoTecnico:
     """
     Gera avaliações técnicas dinâmicas comparando os resultados calculados
     com a base de dados de normas e critérios do Azevedo Netto.
 
-    DEFEITO CONHECIDO, NÃO CORRIGIDO: em canais abertos, a cadeia de
-    comparações de velocidade em gerar_laudo usa "elif v > 3.0" antes de
-    "elif v > 5.0". Como toda velocidade acima de 5 m/s também é maior que
-    3 m/s, o ramo da velocidade torrencial nunca é alcançado, e o laudo
-    fica com a cor laranja onde deveria ficar com a vermelha. O aviso de
-    velocidade torrencial, com a exigência de dissipadores de energia,
-    também nunca aparece. A correção exige reordenar as comparações, do
-    maior limite para o menor.
+    As comparações de velocidade seguem do maior limite para o menor, de
+    modo que o aviso torrencial seja alcançado antes do aviso de erosão.
     """
 
     # [SISTEMA DE CORES - SINALIZAÇÃO VISUAL UI]
@@ -34,7 +28,8 @@ class LaudoTecnico:
         v = float(resultados.get("v", 0.0))
         Fr = float(resultados.get("Fr", 0.0))
         y = float(resultados.get("y", 0.0))
-        b = float(resultados.get("b", 1.0))
+        b = float(resultados.get("b", 0.0) or 0.0)
+        D = float(resultados.get("D", 0.0) or 0.0)
 
         # Extrai 'n' (Manning/Kazemipour). Se não houver, assume 0.015 genérico para análise
         n = float(resultados.get("n", 0.015))
@@ -54,8 +49,9 @@ class LaudoTecnico:
         # 2. LAUDO PARA SEÇÕES FECHADAS (TUBULAÇÕES E TÚNEIS)
         # ---------------------------------------------------------
         if forma in ["Circular", "Ovoide", "Ferradura"]:
-            # Em seções fechadas, 'b' atua como Diâmetro Total ou Altura Base
-            altura_total = b if forma != "Ovoide" else 1.5 * b
+            # Em seções fechadas, D é o diâmetro nominal e define a altura total
+            diametro = D if D > 0 else b
+            altura_total = 1.5 * diametro if forma == "Ovoide" else diametro
             taxa_ocupacao = y / altura_total if altura_total > 0 else 0
 
             texto_base += f"Ocupação da seção: {taxa_ocupacao*100:.1f}%. "
@@ -86,12 +82,12 @@ class LaudoTecnico:
             if v < 0.40:
                 alertas.append("Velocidade muito baixa. Propício para depósito de detritos e proliferação de vetores.")
                 cor_final = cls.COR_LARANJA
-            elif v > 3.0:
-                alertas.append(f"Aviso: Velocidade alta ({v:.2f} m/s). Caso seja um canal de terra sem revestimento (n > 0.020), ocorrerá erosão severa do fundo (Lim. Azevedo Netto). Exige revestimento em concreto.")
-                cor_final = cls.COR_LARANJA
             elif v > 5.0:
                 alertas.append(f"CRÍTICO: Velocidade torrencial ({v:.2f} m/s). Requer estruturas dissipadoras de energia urgentemente.")
                 cor_final = cls.COR_VERMELHA
+            elif v > 3.0:
+                alertas.append(f"Aviso: Velocidade alta ({v:.2f} m/s). Caso seja um canal de terra sem revestimento (n > 0.020), ocorrerá erosão severa do fundo (Lim. Azevedo Netto). Exige revestimento em concreto.")
+                cor_final = cls.COR_LARANJA
 
             # Estabilidade de regime e ressalto hidráulico indesejado
             if 0.95 <= Fr <= 1.05:

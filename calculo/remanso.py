@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import numpy as np
-from motor_calculo.geometrias import GeometriaCanal
+from calculo.geometria import GeometriaCanal
 
 class SolucionadorRemanso:
     """

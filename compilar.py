@@ -18,6 +18,9 @@ AMBIENTE = os.path.join(CACHE, "venv312")
 TRABALHO = os.path.join(CACHE, "pyinstaller")
 PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")
 
+VERSAO = "2.9.6"
+NOME = "HidrON_v" + VERSAO
+
 DEPENDENCIAS = ["numpy", "matplotlib", "fpdf2", "pyinstaller"]
 
 
@@ -48,7 +51,7 @@ def preparar_ambiente():
 def compilar():
     os.makedirs(TRABALHO, exist_ok=True)
     rodar([PYTHON, "-m", "PyInstaller",
-           "--noconfirm", "--onefile", "--windowed", "--name", "HidrON",
+           "--noconfirm", "--onefile", "--windowed", "--name", NOME,
            "--add-data", os.path.join(RAIZ, "dados") + ";dados",
            "--workpath", TRABALHO,
            "--specpath", CACHE,
@@ -59,5 +62,5 @@ if __name__ == "__main__":
     inicio = time.perf_counter()
     preparar_ambiente()
     compilar()
-    print(f"Executável: {os.path.join(RAIZ, 'dist', 'HidrON.exe')}")
+    print(f"Executável: {os.path.join(RAIZ, 'dist', NOME + '.exe')}")
     print(f"Tempo total: {time.perf_counter() - inicio:.1f} s")

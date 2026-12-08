@@ -2,7 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox
 
-from motor_calculo.remanso import SolucionadorRemanso
+from calculo.remanso import SolucionadorRemanso
 
 class JanelaRemanso:
     def __init__(self, master, parametros_secao):

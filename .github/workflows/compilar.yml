@@ -25,18 +25,18 @@ jobs:
 
       - name: Compilar executável
         run: >
-          pyinstaller --noconfirm --onefile --windowed --name HidrON
+          pyinstaller --noconfirm --onefile --windowed --name HidrON_v2.9.6
           --add-data "dados;dados" main.py
 
       - name: Guardar artefato
         uses: actions/upload-artifact@v4
         with:
-          name: HidrON-windows
-          path: dist/HidrON.exe
+          name: HidrON_v2.9.6-windows
+          path: dist/HidrON_v2.9.6.exe
           if-no-files-found: error
 
       - name: Anexar à release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/HidrON.exe
+          files: dist/HidrON_v2.9.6.exe

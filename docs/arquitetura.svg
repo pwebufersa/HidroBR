@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Arquitetura do HidrON: interface, motor de cálculo, inteligência e exportação">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Arquitetura do HidrON: interface, cálculo, normas e exportação">
   <defs>
     <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506e"/>
@@ -26,34 +26,34 @@
   <rect class="cartao" x="24" y="108" width="330" height="246" rx="10" filter="url(#sombra)"/>
   <rect x="24" y="108" width="5" height="246" rx="2.5" fill="#2f7a5b"/>
   <text class="titulo" x="44" y="136">interface/</text>
-  <text class="arquivo" x="44" y="166">interface.py</text>
+  <text class="arquivo" x="44" y="166">janela.py</text>
   <text class="nota" x="44" y="184">orquestra o cálculo</text>
-  <text class="arquivo" x="44" y="214">desenhos_canvas.py</text>
+  <text class="arquivo" x="44" y="214">desenho.py</text>
   <text class="nota" x="44" y="232">seção desenhada</text>
-  <text class="arquivo" x="44" y="262">painel_direito.py</text>
+  <text class="arquivo" x="44" y="262">painel.py</text>
   <text class="nota" x="44" y="280">resultados</text>
   <text class="arquivo" x="44" y="310">janela_remanso.py</text>
   <text class="nota" x="44" y="328">contorno do EGV</text>
 
   <rect class="cartao" x="390" y="108" width="262" height="246" rx="10" filter="url(#sombra)"/>
   <rect x="390" y="108" width="5" height="246" rx="2.5" fill="#2f7a5b"/>
-  <text class="titulo" x="410" y="136">motor_calculo/</text>
-  <text class="arquivo" x="410" y="166">geometrias.py</text>
+  <text class="titulo" x="410" y="136">calculo/</text>
+  <text class="arquivo" x="410" y="166">geometria.py</text>
   <text class="nota" x="410" y="184">A, P e B de oito seções</text>
   <text class="arquivo" x="410" y="214">manning.py  bazin.py</text>
   <text class="arquivo" x="410" y="242">chezy.py  kazemipour.py</text>
   <text class="nota" x="410" y="264">incógnita resolvida em Decimal</text>
-  <text class="arquivo" x="410" y="294">remanso.py</text>
+  <text class="arquivo" x="410" y="294">numerico.py  remanso.py</text>
   <text class="nota" x="410" y="312">passo padrão, 100 seções</text>
 
   <rect class="cartao" x="688" y="108" width="286" height="190" rx="10" filter="url(#sombra)"/>
   <rect x="688" y="108" width="5" height="190" rx="2.5" fill="#2f7a5b"/>
-  <text class="titulo" x="708" y="136">inteligencia/</text>
-  <text class="arquivo" x="708" y="166">gerenciador_tabelas.py</text>
+  <text class="titulo" x="708" y="136">normas/</text>
+  <text class="arquivo" x="708" y="166">tabelas.py</text>
   <text class="nota" x="708" y="184">lê os JSON uma vez</text>
-  <text class="arquivo" x="708" y="214">laudos_dinamicos.py</text>
+  <text class="arquivo" x="708" y="214">laudo.py</text>
   <text class="nota" x="708" y="232">alertas por norma</text>
-  <text class="arquivo" x="708" y="262">base_dados.py</text>
+  <text class="arquivo" x="708" y="262">base.py</text>
   <text class="nota" x="708" y="280">limites ABNT e Azevedo Netto</text>
 
   <rect class="cartao" x="688" y="322" width="286" height="74" rx="10" filter="url(#sombra)"/>
@@ -64,9 +64,9 @@
   <rect class="cartao" x="24" y="402" width="330" height="130" rx="10" filter="url(#sombra)"/>
   <rect x="24" y="402" width="5" height="130" rx="2.5" fill="#2f7a5b"/>
   <text class="titulo" x="44" y="430">exportacao/</text>
-  <text class="arquivo" x="44" y="458">gerador_pdf.py</text>
+  <text class="arquivo" x="44" y="458">pdf.py</text>
   <text class="nota" x="44" y="476">laudo em PDF</text>
-  <text class="arquivo" x="44" y="500">gerador_graficos.py</text>
+  <text class="arquivo" x="44" y="500">graficos.py</text>
   <text class="nota" x="44" y="518">energia e curva chave</text>
 
   <rect class="cartao" x="390" y="424" width="200" height="72" rx="10" filter="url(#sombra)"/>

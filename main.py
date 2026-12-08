@@ -6,7 +6,7 @@
 import sys
 import tkinter as tk
 from tkinter import ttk, messagebox
-from interface.interface import HidronInterface
+from interface.janela import HidronInterface
 
 def main():
     try:

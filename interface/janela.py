@@ -3,17 +3,16 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
 import math
-from decimal import Decimal, InvalidOperation
 
-from motor_calculo.manning import SolucionadorManning
-from motor_calculo.bazin import SolucionadorBazin
-from motor_calculo.chezy import SolucionadorChezy
-from motor_calculo.kazemipour import SolucionadorKazemipour
-from inteligencia.laudos_dinamicos import LaudoTecnico
-from exportacao.gerador_pdf import GeradorRelatorio
-from interface.desenhos_canvas import DesenhistaCanvas
-from interface.painel_direito import PainelDireito
-from inteligencia.gerenciador_tabelas import GerenciadorTabelas
+from calculo.manning import SolucionadorManning
+from calculo.bazin import SolucionadorBazin
+from calculo.chezy import SolucionadorChezy
+from calculo.kazemipour import SolucionadorKazemipour
+from normas.laudo import LaudoTecnico
+from exportacao.pdf import GeradorRelatorio
+from interface.desenho import DesenhistaCanvas
+from interface.painel import PainelDireito
+from normas.tabelas import GerenciadorTabelas
 
 class PostItTooltip:
     """Cria uma janela flutuante estilo Post-it para exibir detalhes da Função."""
@@ -25,9 +24,9 @@ class PostItTooltip:
         self.widget.bind("<Leave>", self.hide_tooltip)
 
     def show_tooltip(self, event=None):
-        x, y, _, _ = self.widget.bbox("insert")
-        x += self.widget.winfo_rootx() + 25
-        y += self.widget.winfo_rooty() + 25
+        # ttk.Combobox não aceita bbox("insert"), então a posição vem do próprio widget
+        x = self.widget.winfo_rootx() + 15
+        y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
 
         self.tooltip_window = tw = tk.Toplevel(self.widget)
         tw.wm_overrideredirect(True)
@@ -197,7 +196,7 @@ class HidronInterface:
             self.lbl_coef_dinamico.config(text="Coef. Bazin (γ) [SI]")
             self.vars["coef"].set("0.16")
 
-        elif func == "Chezy":
+        elif func == "Chézy":
             self.func_tooltip.text = "Equação de Chézy para condutos livres.\nRequer o coeficiente de resistência de Chézy (C).\nRelaciona velocidade, raio hidráulico e declividade."
             self.lbl_coef_dinamico.config(text="Coef. de Chézy (C)")
             self.vars["coef"].set("50.0")
@@ -230,13 +229,12 @@ class HidronInterface:
             val_str = self.vars[var_str].get()
             if not val_str:
                 return None
-            val = Decimal(val_str.replace(',', '.'))
+            val = float(val_str.replace(',', '.'))
             if var_str in self.unidades_vars:
                 unidade = self.unidades_vars[var_str].get()
-                fator = Decimal(str(self.fator_conversao[var_str][unidade]))
-                val *= fator
-            return float(val)
-        except (ValueError, InvalidOperation):
+                val *= float(self.fator_conversao[var_str][unidade])
+            return val
+        except ValueError:
             return None
 
     def _agendar_desenho(self):
@@ -291,7 +289,7 @@ class HidronInterface:
         menubar.add_cascade(label="Tabelas", menu=menu_tabelas)
 
         menu_ajuda = tk.Menu(menubar, tearoff=0)
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.001\nSistema de Dimensionamento Hidráulico."))
+        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.6\nSistema de Dimensionamento Hidráulico."))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -445,7 +443,7 @@ class HidronInterface:
         rodape = tk.Frame(self.root, bg="#1a1f26", height=25)
         rodape.pack(side=tk.BOTTOM, fill=tk.X)
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
-        tk.Label(rodape, text="HidrON v2.001 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
+        tk.Label(rodape, text="HidrON v2.9.6 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
     def _criar_inputs(self, pai, variaveis):
         if not hasattr(self, 'frames_entradas'):
@@ -916,16 +914,23 @@ class HidronInterface:
                     self.vars["λ"].set(f"{lamb:.4f}")
 
             if func == "Manning":
-                resultados = SolucionadorManning.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
+                resultados = SolucionadorManning.resolver(
+                    forma, alvo, Q=Q, y=y, b=b, n=coef_in, I=I, lamb=lamb,
+                    B_str=B, D=D)
 
             elif func == "Bazin":
-                resultados = SolucionadorBazin.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
+                resultados = SolucionadorBazin.resolver(
+                    forma, alvo, Q=Q, y=y, b=b, B=B, gamma=coef_in, I=I,
+                    lamb=lamb, D=D)
                 Rh_calc = float(resultados.get("Rh", 1))
-                C = 87.0 / (1.0 + (coef_in / math.sqrt(Rh_calc)))
+                gamma_calc = float(resultados.get("coef", coef_in if coef_in else 0.16))
+                C = 87.0 / (1.0 + (gamma_calc / math.sqrt(Rh_calc)))
                 resultados["n"] = (Rh_calc**(1/6)) / C if C > 0 else 0.015
 
-            elif func == "Chezy":
-                resultados = SolucionadorChezy.resolver(forma, alvo, Q, y, b, B, coef_in, I, lamb)
+            elif func == "Chézy":
+                resultados = SolucionadorChezy.resolver(
+                    forma, alvo, Q=Q, y=y, b=b, coef_C=coef_in, I=I, lamb=lamb,
+                    B_str=B, D=D)
                 Rh_calc = float(resultados.get("Rh", 1))
                 C_calc = float(resultados.get("C_chezy", 1))
                 if C_calc > 0:
@@ -934,24 +939,36 @@ class HidronInterface:
                     resultados["n"] = 0.0
 
             elif func == "Kazemipour":
-                resultados = SolucionadorKazemipour.resolver(forma, alvo, Q, y, D, coef_in, I, lamb)
+                resultados = SolucionadorKazemipour.resolver(
+                    forma, alvo, Q=Q, y=y, b=b, n=coef_in, I=I, lamb=lamb,
+                    B_str=B, D=D)
 
             v_final = float(resultados.get('v', v if v is not None else 0))
             y_final = float(resultados.get('y', y if y is not None else 0))
             E = y_final + (v_final**2) / (2 * g)
 
-            b_calc = float(resultados.get('b', 0))
-            Z_real = b_calc if forma in ["Circular", "Ferradura"] else (1.5 * b_calc if forma == "Ovoide" else Z)
+            b_calc = float(resultados.get('b', 0) or 0)
+            D_calc = float(resultados.get('D', 0) or 0)
+            fechada = forma in ["Circular", "Ferradura", "Ovoide"]
+            dimensao = D_calc if fechada else b_calc
+
+            if forma in ["Circular", "Ferradura"]:
+                Z_real = D_calc
+            elif forma == "Ovoide":
+                Z_real = 1.5 * D_calc
+            else:
+                Z_real = Z if Z is not None and Z > 0 else max(y_final, 1.0)
             resultados['Z'] = Z_real
 
             try:
-                from motor_calculo.geometrias import GeometriaCanal
-                A_m, P_m, _ = GeometriaCanal.calcular(forma, Z_real, b_calc, lamb)
+                from calculo.geometria import GeometriaCanal
+                A_m, P_m, _ = GeometriaCanal.calcular(forma, Z_real, dimensao, lamb)
                 n_calc = float(resultados.get('n', 0.015))
                 I_calc = float(resultados.get('I', 0.01))
                 Q_max = (1.0 / n_calc) * A_m * ((A_m/P_m)**(2/3)) * math.sqrt(I_calc)
                 resultados['Q_max'] = Q_max
-            except: resultados['Q_max'] = 0
+            except Exception:
+                resultados['Q_max'] = 0
 
             laudo_texto, laudo_cor = LaudoTecnico.gerar_laudo(resultados, forma)
 
@@ -1035,7 +1052,15 @@ class HidronInterface:
             if "I" in vazios:
                 adicionar_resultado_linha(l_idx, "Declividade (I)", float(resultados.get('I', 0)), "m/m"); l_idx += 1
             if "coef" in vazios:
-                adicionar_resultado_linha(l_idx, "Rugosidade (n)", float(resultados.get('n', resultados.get('gamma_bazin', resultados.get('C_chezy', 0)))), "adim."); l_idx += 1
+                nomes_coef = {
+                    "Manning": "Rugosidade (n)",
+                    "Bazin": "Coef. Bazin (γ)",
+                    "Chézy": "Coef. Chézy (C)",
+                    "Kazemipour": "Rugosidade (n)",
+                }
+                adicionar_resultado_linha(
+                    l_idx, nomes_coef.get(func, "Coeficiente"),
+                    float(resultados.get('coef', 0)), "adim."); l_idx += 1
 
             # Parâmetros secundários (sempre gerados)
             adicionar_resultado_linha(l_idx, "A. Molhada (A)", res_A, "m²"); l_idx += 1
@@ -1139,7 +1164,8 @@ class HidronInterface:
         g3 = getattr(self, 'img_remanso', None)
 
         try:
-            b = float(self.dados_atuais.get('b', 1.0))
+            b = float(self.dados_atuais.get('b', 0) or 0)
+            D = float(self.dados_atuais.get('D', 0) or 0)
             lamb_val = self._obter_valor_si('λ')
             lamb = float(lamb_val) if lamb_val is not None else 0.0
             Q = float(self.dados_atuais.get('Q', 1.0))
@@ -1149,9 +1175,9 @@ class HidronInterface:
             Z = float(self.dados_atuais.get('Z', 2.0))
 
             # Importação tardia: o matplotlib só entra em memória na exportação
-            from exportacao.gerador_graficos import GeradorGraficos
-            GeradorGraficos.curva_energia_especifica(forma, b, lamb, Q, y, g1)
-            GeradorGraficos.curva_chave(forma, b, lamb, n, I, y, Z, g2)
+            from exportacao.graficos import GeradorGraficos
+            GeradorGraficos.curva_energia_especifica(forma, b, lamb, Q, y, g1, D)
+            GeradorGraficos.curva_chave(forma, b, lamb, n, I, y, Z, g2, D)
 
             folga = Z - y
             dados_pdf = {
