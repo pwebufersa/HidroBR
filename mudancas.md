@@ -12,22 +12,71 @@ As chamadas da interface passaram a usar argumentos nomeados, e com isso a troca
 
 O motor de cálculo foi reescrito em ponto flutuante. O `Decimal` de 50 dígitos e a derivada numérica foram substituídos por busca de raiz por bisseção, concentrada em `calculo/numerico.py`. A pasta `calculo/` caiu de 39,4 KB para 23,2 KB. A importação dos módulos caiu de 3,97 s para 1,64 s, depois da remoção do sympy, que era importado em três arquivos e nunca usado, e do carregamento do matplotlib apenas na exportação e no remanso. O redesenho da área do desenho é agrupado a cada 60 ms, e os cinco JSON são lidos uma vez por sessão.
 
+## Método de cálculo
+
+### Por que o método antigo existia
+
+O código anterior resolvia a incógnita por Newton-Raphson sobre valores `Decimal` com 50 dígitos. Os comentários do próprio código indicam a intenção: evitar erro de arredondamento nas iterações e reduzir o número de passos. A tolerância era 0,00000001 e o chute inicial do tirante era fixo em 1,0 m, em `motor_calculo/manning.py`, linha 70, `motor_calculo/bazin.py`, linha 82, `motor_calculo/chezy.py`, linha 63 e `motor_calculo/kazemipour.py`, linha 66.
+
+A precisão de 50 dígitos não chegava ao resultado. A geometria era chamada com `float(y_atual)` e devolvia `float`, como se vê em `motor_calculo/manning.py`, linha 72, e em `motor_calculo/geometrias.py`, linhas 41 e 47. Depois, o valor voltava a ser convertido em `Decimal`, nas linhas 73 e 74. O limite real de precisão era o ponto flutuante da geometria, com cerca de 16 dígitos, e não os 50 dígitos do `Decimal`.
+
+### Onde estava o erro
+
+O defeito está no laço do tirante. Em `motor_calculo/manning.py`, a derivada era aproximada por diferença finita com passo de 0,00001, nas linhas 84 a 90. Quando a derivada dava zero, a linha 91 interrompia o laço com `break`, e a linha 94 gravava `y = y_atual` sem conferir se a função objetivo havia chegado perto de zero. O mesmo padrão aparece em `motor_calculo/bazin.py`, linhas 100 a 114, em `motor_calculo/chezy.py`, linhas 76 a 85, e em `motor_calculo/kazemipour.py`, linhas 82 a 94.
+
+Nas seções fechadas, a geometria trava o tirante na geratriz superior do tubo, em `motor_calculo/geometrias.py`, linhas 24 a 28. Com o chute inicial em 1,0 m e o diâmetro também em 1,0 m, o ponto de partida já estava no topo. A função avaliada em `y` e em `y + 0,00001` passava a ser a mesma, porque as duas eram limitadas ao mesmo teto. A derivada resultava em zero, o laço era interrompido e o chute de 1,0 m era devolvido como resposta. No Kazemipour, a extrapolação levava o tirante a milhares de metros, como 3.755,96 m no caso circular.
+
+A vazão refeita a partir desse tirante errava entre 49% e 80%. O erro não estava na fórmula de Manning, de Bazin, de Chézy ou de Kazemipour. Estava no processo que deveria encontrar o tirante.
+
+### Por que a bisseção é melhor aqui
+
+A rotina `resolver_raiz`, em `calculo/numerico.py`, linhas 41 a 72, amplia o intervalo até que a função mude de sinal e depois aplica bisseção. Não precisa de derivada, não depende de chute inicial e só termina quando a função fica abaixo de 0,0000000001 ou o intervalo fica menor que 0,0000000001 em termos relativos. Cada iteração faz uma única avaliação da geometria.
+
+A bisseção perde a convergência quadrática de Newton em problemas bem comportados, e por isso precisa de mais iterações. Neste caso, cada iteração é muito mais barata que a anterior, que fazia três avaliações de geometria em `Decimal` e uma divisão de números de 50 dígitos. O tempo por solução de tirante caiu conforme a tabela.
+
+| Seção | Versão anterior | Versão 2.9.6 | Ganho |
+|---|---|---|---|
+| Retangular | 5,767 ms | 0,117 ms | 49,5 vezes |
+| Trapezoidal | 7,484 ms | 0,181 ms | 41,3 vezes |
+| Triangular | 4,454 ms | 0,203 ms | 22,0 vezes |
+
+O ponto flutuante de precisão dupla entrega de 15 a 16 dígitos significativos, muito acima do necessário para medidas de campo. A conferência contra uma bisseção em `Decimal` de 50 dígitos, feita em `testes/precisao.py`, encontrou erro relativo abaixo de 0,00000001 no tirante, e a vazão refeita a partir do tirante novo erra menos de 2 × 10⁻¹⁰ nos oito casos de seção fechada.
+
+### De onde veio a conclusão
+
+A troca não partiu de preferência por uma biblioteca ou de comparação externa. A conclusão veio de quatro passos registrados nesta versão.
+
+1. O teste de integração da interface mostrou tirante de 1,0 m em seção circular onde a vazão pedia 0,6 m.
+2. A leitura do código antigo localizou a interrupção do laço por derivada nula, sem conferência de convergência.
+3. A medição de tempo mostrou que o método antigo era de 22 a 50 vezes mais lento por solução.
+4. A conferência contra referência em `Decimal` e os 282 casos dos quatro métodos confirmaram que o resultado novo reproduz a vazão de entrada.
+
+## Comparação com a versão anterior
+
+As duas versões foram executadas lado a lado, com as mesmas entradas, em 1.554 comparações. As fórmulas diretas produziram a mesma vazão, com diferença máxima de 2,2 × 10⁻¹⁶, isto é, uma diferença na décima sexta casa decimal. As incógnitas de álgebra direta também coincidiram. A única divergência relevante está no tirante das seções circular e ferradura, justamente onde a versão anterior não convergia.
+
+| Grandeza | Comparações | Acima de 0,000001 | Maior diferença |
+|---|---|---|---|
+| Vazão | 171 | 0 | 2,2 × 10⁻¹⁶ |
+| Tirante | 171 | 8 | 1,0 |
+| Base menor | 63 | 0 | 2,6 × 10⁻⁹ |
+| Diâmetro | 72 | 0 | 4,7 × 10⁻¹⁰ |
+| Coeficiente | 171 | 0 | 0 |
+| Declividade | 171 | 0 | 8,7 × 10⁻¹⁶ |
+| Velocidade | 171 | 8 | 0,60 |
+
+As oito divergências de velocidade vêm dos mesmos oito casos de tirante. A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](docs/comparacao-versoes.html).
+
 ## Testes
 
-As mudanças de cálculo são conferidas por três scripts versionados em `testes/`.
+As mudanças de cálculo são conferidas por dois scripts versionados em `testes/`, sem abrir a interface gráfica.
 
-O `conferencia.py` cobre 171 soluções, com os quatro métodos, as oito seções e cada incógnita, incluindo vazão, tirante, base, diâmetro, largura do topo, coeficiente, declividade e velocidade. Cada solução é comparada com o valor de referência, e a divergência relativa precisa ficar abaixo de 0,000001.
+O `conferencia.py` cobre 282 soluções, com os quatro métodos, as oito seções e cada incógnita, incluindo vazão, tirante, base, diâmetro, largura do topo, coeficiente, declividade e velocidade. Cada solução é comparada com o valor de referência, e a divergência relativa precisa ficar abaixo de 0,000001.
 
-O `precisao.py` reúne 513 verificações. O tirante de Manning é comparado com uma bisseção em `Decimal` de 50 dígitos, os quatro métodos são confrontados entre si quando os coeficientes os tornam equivalentes, a geometria das oito seções é conferida contra fórmulas fechadas, e área, perímetro, raio hidráulico, velocidade e Froude são verificados em cada resultado. O script também confere a vazão refeita a partir do tirante encontrado, os limites de vazão pequena e grande e a monotonia dos canais abertos.
+O `precisao.py` reúne 799 verificações. O tirante de Manning é comparado com uma bisseção em `Decimal` de 50 dígitos, os quatro métodos são confrontados entre si quando os coeficientes os tornam equivalentes, a geometria das oito seções é conferida contra fórmulas fechadas, e área, perímetro, raio hidráulico, velocidade e Froude são verificados em cada resultado. O script também confere a vazão refeita a partir do tirante encontrado, os limites de vazão pequena e grande e a monotonia dos canais abertos.
 
-O `interface.py` abre a janela, repete 11 cenários e compara 165 valores com a chamada direta ao motor, sem divergência. A altura real, a capacidade e o regime também são verificados.
-
-O `pyflakes` não aponta avisos no código. A compilação no GitHub Actions executa o `conferencia.py` e o `precisao.py` antes do PyInstaller, e uma falha interrompe a compilação.
+O `pyflakes` não aponta avisos no código. A compilação no GitHub Actions executa o `conferencia.py` e o `precisao.py` antes do PyInstaller, e uma falha interrompe a compilação. Nenhum dos dois abre a interface, e por isso o resultado não depende de sessão gráfica.
 
 ## Compilação e publicação
 
 O `compilar.py` passou a gerar o nome versionado `HidrON_v2.9.6.exe` e a guardar o ambiente e os arquivos temporários em `.build`, na raiz do projeto. A compilação local exige Python 3.12, porque em 3.15 o executável encerra com violação de acesso. O GitHub Actions passou a usar as ações em Node 24, com `checkout` v7, `setup-python` v7, `upload-artifact` v7 e `action-gh-release` v3. A compilação roda a cada envio, e o executável é anexado à versão publicada quando uma tag `v*` é enviada. A versão 2.9.6 está publicada com o arquivo `HidrON_v2.9.6.exe`, de 41,3 MB. O repositório passou a ser público.
-
-## Documentação
-
-O relatório foi enxugado, com a explicação das pastas `calculo` e `normas` mais detalhada, o diagrama de módulos atualizado com o `numerico.py` e o inventário refeito, com 39 arquivos e 565,9 KB. O README agora abre com a seção "O que esse programa faz", traz o link direto para o executável e reúne os documentos em tópicos. A seção de divulgação saiu do relatório e ficou apenas no README.

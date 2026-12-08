@@ -47,22 +47,22 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 ## Desempenho
 
-A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 171 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 20 ms, com média inferior a 0,15 ms por solução. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
+A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. No motor de cálculo, o `Decimal` de 50 dígitos e a derivada numérica foram substituídos por ponto flutuante e bisseção. As 282 soluções de conferência, cobrindo os quatro métodos, as oito seções e cada incógnita, foram resolvidas em cerca de 25 ms, com média inferior a 0,1 ms por solução. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
 
 ## Inventário
 
-Estado atual do repositório, com 39 arquivos versionados e 565,9 KB no total.
+Estado atual do repositório, com 39 arquivos versionados e 586,1 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
-| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 9,8 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
+| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `mudancas.md`, `.gitignore` | 6 | 15,0 KB | Entrada, compilação, dependências, apresentação e relato das mudanças. |
 | `calculo/` | 8 | 23,2 KB | Geometria, rotinas numéricas, quatro métodos de resistência e remanso. |
 | `interface/` | 5 | 107,1 KB | Janela, desenho da seção, painel e janela de remanso. |
 | `normas/` | 4 | 8,9 KB | Carregamento das tabelas, limites normativos e geração de alertas. |
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
-| `testes/` | 4 | 22,1 KB | Conferência dos quatro métodos, das precisões e da interface. |
-| `docs/` | 3 | 374,2 KB | Relatório, diagrama e certificado do INPI. |
+| `testes/` | 3 | 17,3 KB | Conferência dos quatro métodos e das precisões, sem abrir a interface. |
+| `docs/` | 4 | 393,8 KB | Relatório, diagrama, certificado do INPI e comparação entre versões. |
 | `.github/workflows/` | 1 | 0,9 KB | Compilação automática. |
 
 Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `dist/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.

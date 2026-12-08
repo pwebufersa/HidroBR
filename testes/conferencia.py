@@ -35,6 +35,11 @@ CASOS = [
     ("Parabólica", dict(b=2.0, y=1.0, lamb=0.0), ["Q", "y", "b", "B", "coef", "I", "v"]),
     ("Ferradura", dict(b=0.0, D=1.0, y=0.7, lamb=0.0), ["Q", "y", "D", "coef", "I", "v"]),
     ("Ovoide", dict(b=0.0, D=1.0, y=0.9, lamb=0.0), ["Q", "y", "D", "coef", "I", "v"]),
+    ("Retangular", dict(b=5.0, y=0.5, lamb=0.0), ["Q", "y", "b", "B", "coef", "I", "v"]),
+    ("Trapezoidal", dict(b=3.0, y=1.2, lamb=2.0), ["Q", "y", "b", "B", "coef", "I", "v"]),
+    ("Parabólica", dict(b=4.0, y=1.5, lamb=0.0), ["Q", "y", "b", "B", "coef", "I", "v"]),
+    ("Circular", dict(b=0.0, D=1.5, y=0.9, lamb=0.0), ["Q", "y", "D", "coef", "I", "v"]),
+    ("Ferradura", dict(b=0.0, D=1.2, y=0.8, lamb=0.0), ["Q", "y", "D", "coef", "I", "v"]),
 ]
 
 TOLERANCIA = 1e-6

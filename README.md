@@ -27,7 +27,7 @@ O arquivo `HidrON_v2.9.6.exe` da versão 2.9.6 é encontrado na seção de anexo
 - Compilação local por `python compilar.py`, com saída em `dist\HidrON_v2.9.6.exe`
 - O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado
 - Requisitos em `requirements.txt`, sobre Python 3.12
-- `python testes/conferencia.py` confere os 171 casos dos quatro métodos, `python testes/precisao.py` compara com uma referência em Decimal de 50 dígitos e `python testes/interface.py` repete a resolução pela janela
+- `python testes/conferencia.py` confere os 282 casos dos quatro métodos e `python testes/precisao.py` compara com uma referência em Decimal de 50 dígitos, sem abrir a interface
 
 ## Documentos
 

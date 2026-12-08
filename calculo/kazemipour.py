@@ -58,7 +58,9 @@ class SolucionadorKazemipour:
             n = (Rh_eq ** (2.0 / 3.0)) * (I ** 0.5) / v if v > 0 else 0.015
 
         elif calc_var == "y":
-            y = resolver_raiz(lambda tirante: vazao(tirante, dimensao) - Q)
+            y = resolver_raiz(
+            lambda tirante: vazao(tirante, dimensao) - Q,
+            limite=dimensao if fechada else None)
 
         elif calc_var in ("b", "D"):
             dimensao = resolver_raiz(lambda dim: vazao(y, dim) - Q)

@@ -65,7 +65,9 @@ class SolucionadorBazin:
                 gamma = 0.16
 
         elif calc_var == "y":
-            y = resolver_raiz(lambda tirante: vazao(tirante, dimensao) - Q)
+            y = resolver_raiz(
+            lambda tirante: vazao(tirante, dimensao) - Q,
+            limite=dimensao if fechada else None)
 
         elif calc_var in ("b", "D"):
             dimensao = resolver_raiz(lambda dim: vazao(y, dim) - Q)

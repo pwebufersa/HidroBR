@@ -38,8 +38,15 @@ def dimensao_principal(forma, b, D):
     return max(dimensao, 1e-6)
 
 
-def resolver_raiz(funcao, minimo=1e-6, maximo=1.0, tolerancia=1e-10, max_iter=200):
-    """Encontra a raiz de uma função crescente, ampliando o intervalo até o sinal trocar."""
+def resolver_raiz(funcao, minimo=1e-6, maximo=1.0, tolerancia=1e-10, max_iter=200,
+                  limite=None):
+    """Encontra a raiz de uma função crescente, ampliando o intervalo até o sinal trocar.
+
+    Em seção fechada, o tirante não passa do diâmetro, e a vazão máxima ocorre antes
+    do topo. Quando o limite é informado, o pico da vazão é localizado por busca
+    ternária, a raiz é procurada no trecho crescente, e a ausência de raiz vira erro
+    em vez de um valor sem sentido.
+    """
     f_minimo = funcao(minimo)
     if f_minimo == 0:
         return minimo
@@ -52,13 +59,33 @@ def resolver_raiz(funcao, minimo=1e-6, maximo=1.0, tolerancia=1e-10, max_iter=20
         else:
             return minimo
 
-    maximo = max(maximo, minimo * 10)
-    for _ in range(80):
-        if funcao(maximo) >= 0:
-            break
-        maximo *= 2
+    if limite is not None:
+        # A vazão cresce até um pico e decresce perto do topo. O pico é localizado
+        # por busca ternária, e a raiz é procurada no trecho crescente, que é único.
+        esquerda, direita = minimo, limite
+        for _ in range(60):
+            terco = (direita - esquerda) / 3.0
+            primeiro, segundo = esquerda + terco, direita - terco
+            if funcao(primeiro) < funcao(segundo):
+                esquerda = primeiro
+            else:
+                direita = segundo
+        pico = 0.5 * (esquerda + direita)
+        if funcao(pico) < 0:
+            raise ValueError(
+                "A vazão pedida excede a capacidade da seção. "
+                "Aumente o diâmetro ou reduza a vazão.")
+        maximo = pico
     else:
-        return maximo
+        maximo = max(maximo, minimo * 10)
+        for _ in range(80):
+            if funcao(maximo) >= 0:
+                break
+            maximo *= 2
+        else:
+            raise ValueError(
+                "Não existe solução para os dados informados. "
+                "Revise a vazão, a declividade e o coeficiente.")
 
     for _ in range(max_iter):
         meio = 0.5 * (minimo + maximo)
