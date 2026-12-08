@@ -30,6 +30,6 @@ No ensino de Hidrologia e de Hidráulica, em projetos de drenagem, saneamento e 
 - [Comparação entre versões](documentacao/comparacao-versoes.md): o erro do tirante e a correção.
 - [Conceitos de hidráulica](documentacao/conceitos.pdf): apostila ilustrada.
 - [Laudo de exemplo](documentacao/laudo-exemplo.pdf): resultado de um canal trapezoidal de concreto.
-- [Mudanças](documentacao/mudancas.md): histórico das versões 2.9.6 a 2.9.8.
+- [Mudanças](documentacao/mudancas.md): histórico das versões 2.9.6 a 2.9.9.
 - [Versão 2.9.5](https://github.com/pwebufersa/hidron/tree/v2.9.5): código anterior, para comparação.
 - [Registro no INPI](documentacao/registro-inpi-hidro-br.pdf): certificado sob o título Hidro-BR.

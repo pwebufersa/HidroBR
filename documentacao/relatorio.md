@@ -8,7 +8,7 @@ Programa para Windows, escrito em Python, sem servidor e sem banco de dados. A s
 
 ![Diagrama de módulos do HidrON](arquitetura.svg)
 
-A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo de cálculo importa tkinter ou matplotlib. A `main` mantém a versão ativa, hoje a 2.9.8, e a 2.9.5 permanece na branch `v2.9.5`.
+A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo de cálculo importa tkinter ou matplotlib. A `main` mantém a versão ativa, hoje a 2.9.9, e a 2.9.5 permanece na branch `v2.9.5`.
 
 ## Módulos
 
@@ -52,7 +52,7 @@ O Pillow e o fontTools chegam com o fpdf2, para as imagens e as fontes do PDF. N
 
 ## Compilar
 
-- `python compilar.py` gera `executavel\HidrON_v2.9.8.exe`, arquivo único de cerca de 42,7 MB com a pasta `dados` embutida.
+- `python compilar.py` gera `executavel\HidrON_v2.9.9.exe`, arquivo único de cerca de 42,7 MB com a pasta `dados` embutida.
 - O ambiente e a pasta de trabalho ficam em `.build`, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos.
 - A compilação usa Python 3.12, `--optimize 1` e exclui os módulos não carregados: `mpl_toolkits`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. O `unittest` fica de fora da lista, porque `fpdf/sign.py` importa `unittest.mock`.
 - O GitHub Actions repete a compilação a cada envio, executa `testes/conferencia.py` e `testes/precisao.py`, guarda o executável entre os artefatos e o anexa à release quando uma tag `v*` é enviada.
@@ -60,25 +60,25 @@ O Pillow e o fontTools chegam com o fpdf2, para as imagens e as fontes do PDF. N
 
 ## Desempenho
 
-- A abertura caiu de 3,97 s na 2.9.5 para 0,19 s na 2.9.8. O sympy foi removido, o matplotlib passou a carregar só na exportação e o fpdf só na geração do relatório.
+- A abertura caiu de 3,97 s na 2.9.5 para 0,19 s na 2.9.9. O sympy foi removido, o matplotlib passou a carregar só na exportação e o fpdf só na geração do relatório.
 - As 282 soluções de conferência levam cerca de 25 ms, média de 0,1 ms. O tempo por solução caiu de 0,66 ms na 2.9.5 para 0,12 ms, ganho de 5,7 vezes.
 - Um redesenho completo de 900 x 700 pontos leva 6,8 ms. A malha passou de 1.575 retângulos para 80 linhas pontilhadas, a camada `grade` é criada uma vez e cada tecla substitui apenas a camada `secao`.
 - O laço de redesenho contínuo foi eliminado, e a interface fica ociosa com a janela parada. As janelas de Manning e de tabelas de referência são criadas na primeira abertura e reaproveitadas.
 
 ## Inventário
 
-Estado atual do repositório, com 52 arquivos versionados e 3.966,1 KB no total.
+Estado atual do repositório, com 52 arquivos versionados e 3.966,7 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
 | `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `.gitignore` | 5 | 6,5 KB | Entrada, compilação, dependências e apresentação. |
 | `calculo/` | 8 | 24,7 KB | Geometria, rotinas numéricas, quatro métodos e remanso. |
-| `interface/` | 5 | 113,4 KB | Janela, desenho, painel e janela de remanso. |
+| `interface/` | 5 | 113,5 KB | Janela, desenho, painel e janela de remanso. |
 | `normas/` | 4 | 8,9 KB | Tabelas, limites normativos e alertas. |
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
 | `testes/` | 3 | 18,8 KB | Conferência e precisão, sem abrir a interface. |
-| `documentacao/` | 7 | 1.991,6 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo e mudanças. |
+| `documentacao/` | 7 | 1.992,1 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo e mudanças. |
 | `documentacao/conceitos/` | 10 | 1.780,0 KB | Gerador do PDF de conceitos, comando e imagens. |
 | `.github/workflows/` | 2 | 2,4 KB | Compilação automática e PDF de conceitos. |
 

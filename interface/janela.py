@@ -311,7 +311,7 @@ class HidronInterface:
         menu_ajuda.add_command(label="Página do Projeto no GitHub",
                                command=lambda: webbrowser.open("https://github.com/pwebufersa/hidron"))
         menu_ajuda.add_separator()
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.8\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
+        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.9\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -515,7 +515,7 @@ class HidronInterface:
         rodape = tk.Frame(self.root, bg="#1a1f26", height=25)
         rodape.pack(side=tk.BOTTOM, fill=tk.X)
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
-        tk.Label(rodape, text="HidrON v2.9.8 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
+        tk.Label(rodape, text="HidrON v2.9.9 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
         # O painel de entradas é montado antes do primeiro desenho. Sem esta
         # chamada, os campos só apareciam quando o usuário trocava a seção.
@@ -1340,6 +1340,9 @@ class HidronInterface:
         finally:
             if os.path.exists(g1): os.remove(g1)
             if os.path.exists(g2): os.remove(g2)
+            if g3 and os.path.exists(g3):
+                os.remove(g3)
+                self.img_remanso = None
 
 if __name__ == "__main__":
     root = tk.Tk()

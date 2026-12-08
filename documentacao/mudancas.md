@@ -1,4 +1,4 @@
-# Mudanças das versões 2.9.6, 2.9.7 e 2.9.8
+# Mudanças das versões 2.9.6, 2.9.7, 2.9.8 e 2.9.9
 
 ## Versão 2.9.6
 
@@ -36,6 +36,10 @@ A versão 2.9.8 também não altera o cálculo.
 - O menu Ajuda ganhou o Resumo do Projeto, com atalhos para o GitHub.
 - O diálogo de salvamento propõe `HidrON_relatorio_DD-MM-AAAA_HH-MM-SS.pdf`, e o rodapé do PDF registra a hora com segundos.
 
+## Versão 2.9.9
+
+A versão 2.9.9 não altera o cálculo. O laudo já apagava `temp_e.png` e `temp_c.png` ao final da geração, e a imagem do remanso permanecia na pasta de trabalho. A exclusão passou a cobrir `temp_remanso.png`, e a referência guardada na janela é limpa junto, para que um segundo laudo não tente ler o arquivo removido.
+
 ## Método de cálculo
 
 A versão anterior resolvia a incógnita por Newton-Raphson sobre valores `Decimal` de 50 dígitos, com chute inicial fixo em 1,0 m e derivada aproximada por diferença finita. Nas seções fechadas, a geometria trava o tirante no topo do tubo, o chute já começava nesse limite, a derivada resultava em zero e o laço devolvia o chute como resposta. A vazão refeita errava entre 2,3% e 411%.
@@ -44,4 +48,4 @@ A `resolver_raiz`, em `calculo/numerico.py`, amplia o intervalo até a mudança 
 
 ## Conferência
 
-Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` estão aprovados nas três versões. Nenhuma fórmula foi alterada desde a 2.9.6. A versão 2.9.8 é publicada com o arquivo `HidrON_v2.9.8.exe`.
+Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` estão aprovados nas três versões. Nenhuma fórmula foi alterada desde a 2.9.6. A versão 2.9.9 é publicada com o arquivo `HidrON_v2.9.9.exe`.

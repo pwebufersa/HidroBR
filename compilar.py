@@ -24,7 +24,7 @@ PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")
 REQUISITOS = os.path.join(RAIZ, "requirements.txt")
 SAIDA = os.path.join(RAIZ, "executavel")
 
-VERSAO = "2.9.8"
+VERSAO = "2.9.9"
 NOME = "HidrON_v" + VERSAO
 
 # Módulos que jamais são carregados pelo HidrON. A exclusão encurta a análise
