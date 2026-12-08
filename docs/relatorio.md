@@ -40,14 +40,14 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 - `main.py` inicia a interface.
 - `interface/` orquestra a janela, `calculo/` resolve as equações, `normas/` aplica os limites, `exportacao/` gera o laudo e `dados/` guarda os cinco JSON.
-- A compilação local é feita por `python compilar.py`, com saída em `dist\HidrON_v2.9.6.exe`.
+- A compilação local é feita por `python compilar.py`, com saída em `dist\HidrON_v2.9.7.exe`.
 - O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado.
 - Os requisitos estão em `requirements.txt`, sobre Python 3.12.
 - `python testes/conferencia.py` confere os 282 casos dos quatro métodos, mais três alertas de velocidade, e `python testes/precisao.py` compara com uma referência em Decimal de 50 dígitos, sem abrir a interface.
 
 ## Compilar
 
-- `python compilar.py` gera `dist\HidrON_v2.9.6.exe`, arquivo único de 41,3 MB com a pasta `dados` embutida.
+- `python compilar.py` gera `dist\HidrON_v2.9.7.exe`, arquivo único de cerca de 41 MB com a pasta `dados` embutida.
 - O ambiente e a pasta de trabalho do PyInstaller ficam em `.build`, na raiz do projeto, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos. As seguintes reaproveitam a análise anterior e ficam bem mais rápidas.
 - A compilação exige Python 3.12. Em Python 3.15 o executável abre e encerra com violação de acesso.
 - O GitHub Actions executa a mesma compilação a cada alteração enviada, guarda o executável entre os artefatos da execução e o anexa à versão publicada quando um marcador `v*` é enviado.

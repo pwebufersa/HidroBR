@@ -20,6 +20,6 @@ A ferramenta tem potencial para apoiar tanto o ensino de Hidrologia quanto o tra
 - [Comparação entre versões](docs/comparacao-versoes.html): confronta as 204 soluções da 2.9.5 com as da 2.9.6 e mostra onde estava o erro do tirante.
 - [Conceitos de hidráulica](docs/conceitos.pdf): apostila ilustrada de condutos livres, em PDF, gerada pelo script em `docs/conceitos/`.
 - [Laudo de exemplo](docs/laudo-exemplo.pdf): laudo produzido pelo programa para um canal trapezoidal de concreto.
-- [Mudanças da 2.9.6](docs/mudancas.md): reúne as correções, as otimizações e os testes desta versão.
+- [Mudanças das versões](docs/mudancas.md): reúne as correções, as otimizações e os testes da 2.9.6 e da 2.9.7.
 - [Versão 2.9.5](https://github.com/pwebufersa/hidron/tree/v2.9.5): a branch histórica guarda o código anterior, para comparação.
 - [Registro no INPI](docs/registro-inpi-hidro-br.pdf): apresenta o certificado do programa, sob o título Hidro-BR.

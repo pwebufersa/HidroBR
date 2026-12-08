@@ -18,7 +18,7 @@ AMBIENTE = os.path.join(CACHE, "venv312")
 TRABALHO = os.path.join(CACHE, "pyinstaller")
 PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")
 
-VERSAO = "2.9.6"
+VERSAO = "2.9.7"
 NOME = "HidrON_v" + VERSAO
 
 DEPENDENCIAS = ["numpy", "matplotlib", "fpdf2", "pyinstaller"]

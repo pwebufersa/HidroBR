@@ -297,7 +297,7 @@ class HidronInterface:
         menubar.add_cascade(label="Tabelas", menu=menu_tabelas)
 
         menu_ajuda = tk.Menu(menubar, tearoff=0)
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.6\nSistema de Dimensionamento Hidráulico."))
+        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.7\nSistema de Dimensionamento Hidráulico."))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
@@ -451,7 +451,7 @@ class HidronInterface:
         rodape = tk.Frame(self.root, bg="#1a1f26", height=25)
         rodape.pack(side=tk.BOTTOM, fill=tk.X)
         tk.Label(rodape, text="Dedicado ao Professor Osvaldo Neto", bg="#1a1f26", fg="#8892b0", font=("Arial", 9, "italic")).pack(side=tk.LEFT, padx=15)
-        tk.Label(rodape, text="HidrON v2.9.6 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
+        tk.Label(rodape, text="HidrON v2.9.7 (Engenharia Profissional)", bg="#1a1f26", fg="#8892b0", font=("Arial", 9)).pack(side=tk.RIGHT, padx=15)
 
     def _criar_inputs(self, pai, variaveis):
         if not hasattr(self, 'frames_entradas'):

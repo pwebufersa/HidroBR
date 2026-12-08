@@ -1,4 +1,4 @@
-# Mudanças da versão 2.9.6
+# Mudanças das versões 2.9.6 e 2.9.7
 
 ## Organização
 
@@ -92,3 +92,19 @@ O `pyflakes` não aponta avisos no código. A compilação no GitHub Actions exe
 ## Compilação e publicação
 
 O `compilar.py` passou a gerar o nome versionado `HidrON_v2.9.6.exe` e a guardar o ambiente e os arquivos temporários em `.build`, na raiz do projeto. A compilação local exige Python 3.12, porque em 3.15 o executável encerra com violação de acesso. O GitHub Actions passou a usar as ações em Node 24, com `checkout` v7, `setup-python` v7, `upload-artifact` v7 e `action-gh-release` v3. A compilação roda a cada envio, e o executável é anexado à versão publicada quando uma tag `v*` é enviada. A versão 2.9.6 está publicada com o arquivo `HidrON_v2.9.6.exe`, de 41,3 MB. O repositório passou a ser público.
+
+## Versão 2.9.7
+
+A versão 2.9.7 não altera o cálculo. O desenho da seção ficou mais leve e o redimensionamento da janela deixou de repintar a área gráfica a cada evento.
+
+### Redesenho da seção
+
+A malha de papel milimetrado era composta por 1.575 retângulos de um pixel, em um canvas de 900 x 700 pontos. Passou a ser desenhada por 80 linhas pontilhadas, uma por coluna e uma por linha. A contagem de itens do canvas caiu de cerca de 1.660 para 139, e o tempo gasto apenas na malha caiu de 19,4 ms para 1,2 ms. Um redesenho completo ficou em 6,8 ms.
+
+### Redimensionamento
+
+O evento `<Configure>` chamava o desenho diretamente, uma vez por evento. Agora o evento é agrupado pelo mesmo atraso de 60 ms usado na digitação, e tamanhos repetidos são ignorados. A janela pode ser arrastada sem dezenas de repinturas por segundo.
+
+### Conferência
+
+Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` continuam aprovados. Nenhuma rotina de cálculo foi alterada. A versão 2.9.7 é publicada com o arquivo `HidrON_v2.9.7.exe`.
