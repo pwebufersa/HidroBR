@@ -36,7 +36,7 @@ jobs:
           --exclude-module PyQt5 --exclude-module PyQt6
           --exclude-module PySide2 --exclude-module PySide6
           --exclude-module gi --exclude-module cairo
-          --exclude-module test --exclude-module unittest
+          --exclude-module test
           --exclude-module pydoc --exclude-module doctest
           --exclude-module xmlrpc --exclude-module pdb
           main.py

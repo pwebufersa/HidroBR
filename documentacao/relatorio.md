@@ -23,6 +23,20 @@ A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo 
 
 Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema internacional, a variável vazia define a rotina chamada, o dicionário de resultados alimenta o painel, o desenho e o laudo, e o histórico guarda o estado para desfazer e refazer.
 
+## Bibliotecas
+
+As dependências estão em `requirements.txt`, sem versão fixa, e são instaladas a partir das versões mínimas indicadas.
+
+| Biblioteca | Versão mínima | Papel |
+|---|---|---|
+| `tkinter` | biblioteca padrão | Janela, menus, campos de entrada e canvas do desenho. |
+| `numpy` | 2.0 | Vetores do perfil de remanso e das curvas dos gráficos. |
+| `matplotlib` | 3.8 | Gráficos de energia específica, curva chave e remanso, salvos em PNG. |
+| `fpdf2` | 2.7 | Montagem do laudo em PDF, com textos, tabelas e imagens. |
+| `pyinstaller` | 6.10 | Empacotamento do executável, usado apenas na compilação. |
+
+O Pillow e o fontTools chegam como dependências do fpdf2, para as imagens e as fontes do PDF. Nenhuma biblioteca de cálculo é externa: geometria, Manning, Bazin, Chézy, Kazemipour e bisseção são implementados em `calculo/`.
+
 ## Conceitos
 
 | Termo | Em uma frase |
@@ -49,7 +63,7 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 - `python compilar.py` gera `executavel\HidrON_v2.9.7.exe`, arquivo único de cerca de 43 MB com a pasta `dados` embutida.
 - O ambiente e a pasta de trabalho do PyInstaller ficam em `.build`, na raiz do projeto, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos. As seguintes reaproveitam a análise anterior e ficam bem mais rápidas.
-- A compilação usa `--optimize 1` e exclui os módulos que o programa não carrega: `mpl_toolkits`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `unittest`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. A análise do PyInstaller fica menor, e as mesmas opções estão no fluxo do GitHub Actions.
+- A compilação usa `--optimize 1` e exclui os módulos que o programa não carrega: `mpl_toolkits`, `PyQt5`, `PyQt6`, `PySide2`, `PySide6`, `gi`, `cairo`, `test`, `pydoc`, `doctest`, `xmlrpc` e `pdb`. O `unittest` não entra na lista, porque `fpdf/sign.py` importa `unittest.mock`. A análise do PyInstaller fica menor, e as mesmas opções estão no fluxo do GitHub Actions.
 - A compilação exige Python 3.12. Em Python 3.15 o executável abre e encerra com violação de acesso.
 - O GitHub Actions executa a mesma compilação a cada alteração enviada, guarda o executável entre os artefatos da execução e o anexa à versão publicada quando um marcador `v*` é enviado.
 - As quatro ações do fluxo estão nas versões que rodam em Node 24: `checkout@v7`, `setup-python@v7`, `upload-artifact@v7` e `action-gh-release@v3`. O aviso de descontinuação do Node 20 deixou de aparecer.
@@ -65,7 +79,7 @@ O laço de redesenho contínuo também foi eliminado. A limpeza dos campos ocult
 
 ## Inventário
 
-Estado atual do repositório, com 52 arquivos versionados e 3.982,9 KB no total.
+Estado atual do repositório, com 52 arquivos versionados e 3.988,4 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
@@ -76,7 +90,7 @@ Estado atual do repositório, com 52 arquivos versionados e 3.982,9 KB no total.
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
 | `testes/` | 3 | 18,8 KB | Conferência dos quatro métodos, dos alertas e das precisões, sem abrir a interface. |
-| `documentacao/` | 7 | 2.010,7 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
+| `documentacao/` | 7 | 2.013,2 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
 | `documentacao/conceitos/` | 10 | 1.780,0 KB | Gerador do PDF de conceitos, comando de geração e imagens. |
 | `.github/workflows/` | 2 | 2,4 KB | Compilação automática e geração do PDF de conceitos. |
 

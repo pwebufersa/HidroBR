@@ -29,10 +29,11 @@ NOME = "HidrON_v" + VERSAO
 
 # Módulos que jamais são carregados pelo HidrON. A exclusão encurta a análise
 # do PyInstaller e reduz o tamanho do executável sem alterar o comportamento.
+# unittest fica de fora da lista porque fpdf/sign.py importa unittest.mock.
 EXCLUIR = [
     "mpl_toolkits",
     "PyQt5", "PyQt6", "PySide2", "PySide6", "gi", "cairo",
-    "test", "unittest", "pydoc", "doctest", "xmlrpc", "pdb",
+    "test", "pydoc", "doctest", "xmlrpc", "pdb",
 ]
 
 
