@@ -18,6 +18,7 @@ from calculo.bazin import SolucionadorBazin
 from calculo.chezy import SolucionadorChezy
 from calculo.kazemipour import SolucionadorKazemipour
 from calculo.manning import SolucionadorManning
+from normas.laudo import LaudoTecnico
 
 METODOS = {
     "Manning": (SolucionadorManning, "n", 0.013),
@@ -118,11 +119,37 @@ def executar():
     return contagem, falhas, duracao
 
 
+def conferir_alertas():
+    """Confere a ordem das comparações de velocidade no laudo de canal aberto.
+
+    O aviso torrencial precisa vir antes do aviso de velocidade alta, porque toda
+    velocidade acima de 5 m/s também é maior que 3 m/s.
+    """
+    falhas = []
+    comum = dict(Fr=0.4, y=1.0, b=2.0, D=0.0, n=0.013,
+                 regime="Subcrítico (Fluvial)")
+    esperados = [
+        (1.0, LaudoTecnico.COR_VERDE, False),
+        (4.0, LaudoTecnico.COR_LARANJA, False),
+        (6.0, LaudoTecnico.COR_VERMELHA, True),
+    ]
+    for velocidade, cor, torrencial in esperados:
+        texto, obtida = LaudoTecnico.gerar_laudo(
+            dict(comum, v=velocidade), "Retangular")
+        if obtida != cor:
+            falhas.append(f"alerta v={velocidade}: cor {obtida}, esperada {cor}")
+        if ("torrencial" in texto.lower()) != torrencial:
+            falhas.append(f"alerta v={velocidade}: aviso torrencial incorreto")
+    return falhas
+
+
 def main():
     contagem, falhas, duracao = executar()
+    falhas.extend(conferir_alertas())
     print(f"casos avaliados: {contagem}")
     print(f"tempo total: {duracao:.3f} s")
     print(f"média por solução: {duracao / max(contagem, 1) * 1000:.2f} ms")
+    print("alertas de velocidade conferidos: 3")
     if falhas:
         print("FALHAS:")
         for linha in falhas:
