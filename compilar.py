@@ -2,9 +2,9 @@
 # =====================================================================
 # HidrON - compilar.py
 # Gera dist\HidrON.exe reaproveitando ambiente e análise do PyInstaller
-# guardados em %TEMP%\opencode\hidron_cache. Da segunda compilação em
+# guardados em .build, na raiz do projeto. Da segunda compilação em
 # diante apenas os módulos alterados são reanalisados, o que reduz o
-# tempo total. A pasta do projeto permanece limpa.
+# tempo total. A pasta .build fica fora do controle de versão.
 # =====================================================================
 
 import os
@@ -13,7 +13,7 @@ import sys
 import time
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(os.environ.get("TEMP", RAIZ), "opencode", "hidron_cache")
+CACHE = os.path.join(RAIZ, ".build")
 AMBIENTE = os.path.join(CACHE, "venv312")
 TRABALHO = os.path.join(CACHE, "pyinstaller")
 PYTHON = os.path.join(AMBIENTE, "Scripts", "python.exe")

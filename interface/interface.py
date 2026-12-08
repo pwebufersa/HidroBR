@@ -5,15 +5,15 @@ import os
 import math
 from decimal import Decimal, InvalidOperation
 
-from calculo.manning import SolucionadorManning
-from calculo.bazin import SolucionadorBazin
-from calculo.chezy import SolucionadorChezy
-from calculo.kazemipour import SolucionadorKazemipour
-from normas.laudo import LaudoTecnico
-from exportacao.pdf import GeradorRelatorio
-from interface.desenho import DesenhistaCanvas
-from interface.painel import PainelDireito
-from normas.tabelas import GerenciadorTabelas
+from motor_calculo.manning import SolucionadorManning
+from motor_calculo.bazin import SolucionadorBazin
+from motor_calculo.chezy import SolucionadorChezy
+from motor_calculo.kazemipour import SolucionadorKazemipour
+from inteligencia.laudos_dinamicos import LaudoTecnico
+from exportacao.gerador_pdf import GeradorRelatorio
+from interface.desenhos_canvas import DesenhistaCanvas
+from interface.painel_direito import PainelDireito
+from inteligencia.gerenciador_tabelas import GerenciadorTabelas
 
 class PostItTooltip:
     """Cria uma janela flutuante estilo Post-it para exibir detalhes da Função."""
@@ -827,7 +827,7 @@ class HidronInterface:
     def abrir_ferramenta_remanso(self):
         try:
             # Importação tardia: o matplotlib só é carregado quando esta janela é aberta
-            from interface.remanso import JanelaRemanso
+            from interface.janela_remanso import JanelaRemanso
             forma_atual = self.combo_secao.get()
 
             def obter_valor(chave):
@@ -945,7 +945,7 @@ class HidronInterface:
             resultados['Z'] = Z_real
 
             try:
-                from calculo.geometria import GeometriaCanal
+                from motor_calculo.geometrias import GeometriaCanal
                 A_m, P_m, _ = GeometriaCanal.calcular(forma, Z_real, b_calc, lamb)
                 n_calc = float(resultados.get('n', 0.015))
                 I_calc = float(resultados.get('I', 0.01))
@@ -1149,7 +1149,7 @@ class HidronInterface:
             Z = float(self.dados_atuais.get('Z', 2.0))
 
             # Importação tardia: o matplotlib só entra em memória na exportação
-            from exportacao.graficos import GeradorGraficos
+            from exportacao.gerador_graficos import GeradorGraficos
             GeradorGraficos.curva_energia_especifica(forma, b, lamb, Q, y, g1)
             GeradorGraficos.curva_chave(forma, b, lamb, n, I, y, Z, g2)
 

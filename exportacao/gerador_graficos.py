@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import numpy as np
-from calculo.geometria import GeometriaCanal
+from motor_calculo.geometrias import GeometriaCanal
 
 class GeradorGraficos:
 

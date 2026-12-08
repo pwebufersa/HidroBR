@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import numpy as np
 from decimal import Decimal, getcontext
-from calculo.geometria import GeometriaCanal
+from motor_calculo.geometrias import GeometriaCanal
 
 # Precisão matemática absoluta para evitar erros de ponto flutuante
 getcontext().prec = 50

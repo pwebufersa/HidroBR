@@ -1,10 +1,19 @@
 # -*- coding: utf-8 -*-
-from normas.base import BaseDadosHidraulica
+from inteligencia.base_dados import BaseDadosHidraulica
 
 class LaudoTecnico:
     """
     Gera avaliações técnicas dinâmicas comparando os resultados calculados
     com a base de dados de normas e critérios do Azevedo Netto.
+
+    DEFEITO CONHECIDO, NÃO CORRIGIDO: em canais abertos, a cadeia de
+    comparações de velocidade em gerar_laudo usa "elif v > 3.0" antes de
+    "elif v > 5.0". Como toda velocidade acima de 5 m/s também é maior que
+    3 m/s, o ramo da velocidade torrencial nunca é alcançado, e o laudo
+    fica com a cor laranja onde deveria ficar com a vermelha. O aviso de
+    velocidade torrencial, com a exigência de dissipadores de energia,
+    também nunca aparece. A correção exige reordenar as comparações, do
+    maior limite para o menor.
     """
 
     # [SISTEMA DE CORES - SINALIZAÇÃO VISUAL UI]

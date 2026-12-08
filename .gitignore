@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 dist/
 build/
+.build/
 *.spec
 temp_*.png
-.agents/

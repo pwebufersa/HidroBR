@@ -13,7 +13,7 @@ O arquivo `HidrON.exe` é encontrado na seção de anexos da versão mais recent
 ## Para quem vai mexer no código
 
 - `main.py` inicia a interface
-- `interface/`, `calculo/`, `normas/`, `exportacao/` e `dados/`
+- `interface/`, `motor_calculo/`, `inteligencia/`, `exportacao/` e `dados/`
 - Compilação local por `python compilar.py`, com saída em `dist\HidrON.exe`
 - O GitHub Actions compila a cada alteração enviada e anexa o executável à versão publicada quando um marcador `v*` é enviado
 - Requisitos em `requirements.txt`, sobre Python 3.12

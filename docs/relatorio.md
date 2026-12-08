@@ -14,10 +14,10 @@ A interface conhece o motor, e o motor não conhece a interface. Nenhum módulo 
 
 | Caminho | Papel |
 |---|---|
-| `main.py` | Cria a janela e entrega o controle a `interface/janela.py`. |
+| `main.py` | Cria a janela e entrega o controle a `interface/interface.py`. |
 | `interface/` | Orquestra entradas, cálculo e exportação. Desenha a seção, mostra resultados e trata o remanso. |
-| `calculo/` | `geometria.py` é a única fonte de área, perímetro e largura do topo. Quatro rotinas de cálculo resolvem a incógnita em `Decimal`, e `remanso.py` traça o perfil. |
-| `normas/` | Lê os JSON uma vez, guarda os limites da ABNT e de Azevedo Netto e converte resultados em alertas. |
+| `motor_calculo/` | `geometrias.py` é a única fonte de área, perímetro e largura do topo. Quatro rotinas de cálculo resolvem a incógnita em `Decimal`, e `remanso.py` traça o perfil. |
+| `inteligencia/` | Lê os JSON uma vez, guarda os limites da ABNT e de Azevedo Netto e converte resultados em alertas. |
 | `exportacao/` | Monta o laudo com fpdf2 e gera as figuras com matplotlib, sob demanda. |
 | `dados/` | Cinco tabelas JSON: Manning, taludes, velocidades, borda livre e coeficientes. |
 
@@ -39,7 +39,7 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 ## Compilar
 
 - `python compilar.py` gera `dist\HidrON.exe`, arquivo único de 41,3 MB com a pasta `dados` embutida.
-- O ambiente e a pasta de trabalho do PyInstaller ficam em `%TEMP%\opencode\hidron_cache`. A primeira compilação leva cerca de 117 s, e as seguintes caem para 7,5 s quando nada mudou.
+- O ambiente e a pasta de trabalho do PyInstaller ficam em `.build`, na raiz do projeto, fora do controle de versão. A primeira compilação cria o ambiente e leva alguns minutos. As seguintes reaproveitam a análise anterior e ficam bem mais rápidas.
 - A compilação exige Python 3.12. Em Python 3.15 o executável abre e encerra com violação de acesso.
 - O GitHub Actions executa a mesma compilação a cada alteração enviada, guarda o executável entre os artefatos da execução e o anexa à versão publicada quando um marcador `v*` é enviado.
 
@@ -47,30 +47,22 @@ Um cálculo percorre quatro etapas: as entradas são convertidas para o sistema 
 
 A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em três arquivos e nunca usado, e o matplotlib passou a ser carregado só na exportação e no remanso. O redesenho da área do desenho é agrupado por 60 ms, e os JSON são lidos uma única vez por sessão.
 
-## Procedência
+## Inventário
 
-O projeto veio de um atalho do Google Drive em `H:\Meu Drive\UFERSA\TCCs\TCC_Bruno`, pasta que herdou o nome de um trabalho anterior e não corresponde ao programa. O atalho apontava para `software_HidrON_v2.9.5`. Os 22 arquivos de código e dados foram copiados, e o restante ficou de fora de propósito.
+Estado atual do repositório, com 33 arquivos versionados e 555 KB no total.
 
-| Item de origem | Arquivos | Tamanho | Situação |
+| Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
-| `.history/` | 1.586 | 50,8 MB | Fora: cópias datadas do editor. |
-| `venv/` | 8.485 | 204,7 MB | Fora: ambiente da máquina de origem, recriado por `compilar.py`. |
-| `.git/` | 1 | 352 B | Fora: só um `desktop.ini`, sem histórico nem remoto. |
-| `__pycache__/` | 4 na raiz, mais uma por pacote | 68,8 KB | Fora: bytecode. |
-| `desktop.ini` | 18 | 352 B cada | Fora: configuração de pasta do Windows e do Drive. |
-| `.agents/` | 1 | 352 B | Fora: metadado do Drive, detalhado a seguir. |
-| `dados/` | 6 | 8,6 KB | 5 JSON mantidos. |
-| `exportacao/` | 6 | 30,2 KB | 2 `.py` mantidos. |
-| `inteligencia/` | 8 | 22 KB | 3 `.py` mantidos, pasta renomeada para `normas/`. |
-| `interface/` | 11 | 288,2 KB | 4 `.py` mantidos. |
-| `motor_calculo/` | 17 | 96,2 KB | 7 `.py` mantidos, pasta renomeada para `calculo/`. |
-| `main.py` | 1 | 1 KB | Mantido. |
+| `main.py`, `compilar.py`, `requirements.txt`, `README.md`, `.gitignore` | 5 | 4,3 KB | Entrada, compilação, dependências e apresentação. |
+| `motor_calculo/` | 7 | 39,4 KB | Geometria, quatro métodos de resistência e remanso. |
+| `interface/` | 5 | 106,2 KB | Janela, desenho da seção, painel e janela de remanso. |
+| `inteligencia/` | 4 | 9,2 KB | Carregamento das tabelas, limites normativos e geração de alertas. |
+| `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
+| `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
+| `docs/` | 3 | 375,6 KB | Relatório, diagrama e certificado do INPI. |
+| `.github/workflows/` | 1 | 0,9 KB | Compilação automática. |
 
-Os nomes dos arquivos também perderam a repetição: `geometrias.py` virou `geometria.py`, `laudos_dinamicos.py` virou `laudo.py`, `gerenciador_tabelas.py` virou `tabelas.py`, `interface.py` virou `janela.py` e `gerador_pdf.py` virou `pdf.py`. A documentação ficou em `docs/`, a automação em `.github/`, e a compilação em `compilar.py` com `requirements.txt`.
-
-### A pasta `.agents`
-
-A pasta foi retirada do repositório e guardada em `%TEMP%\opencode\procedencia\agents`. Continha um único arquivo, `desktop.ini`, de 352 bytes, com duas seções: `[.ShellClassInfo]`, que define o ícone da pasta apontando para o 28º ícone do `GoogleDriveFS.exe`, e `[ViewState]`, com o modo de exibição vazio e o tipo genérico. O arquivo nasceu da sincronização do Drive em 08/12/2026, às 11:02, no mesmo dia da cópia. Não havia instrução, código ou configuração do HidrON ali, e nenhum módulo lê esse arquivo.
+Cada pasta de código tem um `__init__.py`, o que a transforma em pacote Python. Fora do controle de versão ficam `dist/`, `.build/`, `__pycache__/` e os arquivos `*.pyc`.
 
 ### Registro no INPI
 
@@ -90,6 +82,6 @@ O programa está registrado no Instituto Nacional da Propriedade Industrial sob 
 
 ## Divulgação
 
-Um programa de computador criado na disciplina de Hidrologia da UFERSA promete simplificar uma etapa decisiva do projeto de obras que conduzem água, como canais de irrigação, galerias de água da chuva e redes de esgoto. A ferramenta recebe medidas básicas do canal e da água e devolve, em poucos segundos, o resultado dos cálculos que antes exigiam planilhas, fórmulas repetidas à mão e conferências demoradas. O programa também desenha a seção estudada e mostra, em gráficos, como a água se comporta ao longo do percurso. Escrito em Python, ele é distribuído como um arquivo executável único, que dispensa instalação e funciona em qualquer computador com Windows.
+Um programa de computador criado na disciplina de Hidrologia da UFERSA promete simplificar uma etapa decisiva do projeto de obras que conduzem água, como canais de irrigação, galerias de água da chuva e redes de esgoto. A ferramenta recebe a forma da seção do canal, a largura do fundo ou o diâmetro do tubo, a inclinação das paredes, a altura da água, a queda do terreno e o tipo de revestimento, que define o atrito. Com esses dados, devolve em poucos segundos o resultado dos cálculos que antes exigiam planilhas, fórmulas repetidas à mão e conferências demoradas. O programa também desenha a seção estudada e mostra, em gráficos, como a água se comporta ao longo do percurso. Escrito em Python, ele é distribuído como um arquivo executável único, que dispensa instalação e funciona em qualquer computador com Windows.
 
 Além dos números, o sistema aponta riscos comuns em projetos mal ajustados, como velocidade baixa que favorece o acúmulo de sujeira, velocidade alta que desgasta as paredes do canal e risco de transbordamento. Os resultados vêm de quatro métodos consagrados de cálculo de escoamento, cada um mais indicado para um tipo de canal ou de revestimento, e o nível da água é simulado trecho por trecho ao longo do percurso. Cada alerta é acompanhado de uma justificativa baseada em normas brasileiras, o que ajuda estudantes, engenheiros e equipes de prefeituras a entender o motivo de cada recomendação. O resultado final pode ser exportado em um relatório pronto para anexar a um projeto, e a expectativa é de que a ferramenta seja usada tanto em sala de aula quanto em serviços de saneamento e drenagem.
