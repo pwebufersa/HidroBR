@@ -2,13 +2,43 @@
 
 **Cálculo, verificação e laudo de condutos livres.**
 
-Um programa de computador criado na disciplina de Hidrologia da UFERSA, Campus Angicos, promete simplificar uma etapa decisiva do projeto de obras de canais de irrigação, galerias de águas pluviais e redes de esgoto. A ferramenta recebe informações como o diâmetro do tubo, a queda do terreno e o tipo de revestimento, devolvendo desenhos e gráficos que mostram o comportamento da água e um laudo que antes exigia planilhas, aplicação de fórmulas e conferências demoradas.
+## O que é o programa
 
-Desenvolvido em Python, linguagem de programação muito utilizada nas universidades, o programa é distribuído em um único arquivo, sem necessidade de instalação. Além dos cálculos, o sistema identifica possíveis problemas, como velocidades inadequadas, problemas por acúmulo de sujeira, desgaste das estruturas e riscos de transbordamento. Utiliza métodos consagrados de cálculo de escoamento e apresenta alertas baseados em normas brasileiras da ABNT.
+O HidrON é um programa para Windows, distribuído em um único arquivo, sem instalação. Ele calcula o escoamento da água em canais, galerias e tubos que trabalham com superfície livre. A seção é escolhida, as medidas conhecidas são informadas, e o programa devolve a grandeza que faltava, com desenho, gráficos, alertas e laudo em PDF.
 
-Foi registrado no Instituto Nacional da Propriedade Industrial (INPI), sob o título Hidro-BR, em nome da UFERSA. O desenvolvimento é de autoria de Bruno da Silva de Souza Oliveira, aluno do curso de Engenharia Civil, e dos professores Osvaldo Nogueira de Sousa Neto e Francisco de Assis P. V. de Arruda (Xico).
+Quatro métodos de cálculo são usados: Manning, Bazin, Chézy e Kazemipour. Oito formas de seção são atendidas: retangular, trapezoidal, triangular, circular, sarjeta, parabólica, ferradura e ovoide. Os alertas seguem a ABNT NBR 9649, a ABNT NBR 10844 e o Manual de Hidráulica de Azevedo Netto.
 
-A ferramenta tem potencial para apoiar tanto o ensino de Hidrologia quanto o trabalho de engenheiros e equipes de prefeituras em projetos de saneamento, drenagem e irrigação.
+## Registro no INPI
+
+O programa está registrado no Instituto Nacional da Propriedade Industrial, sob o título Hidro-BR, em nome da UFERSA.
+
+| Campo | Valor |
+|---|---|
+| Processo | BR512026011031-9 |
+| Título | Hidro-BR |
+| Titular | Universidade Federal Rural do Semi-Árido, UFERSA |
+| Criação | 20/06/2026 |
+| Publicação | 05/08/2026 |
+| Expedição | 24/11/2026 |
+| Vigência | 50 anos a partir de 1º de janeiro de 2027 |
+| Linguagem | Python |
+
+O pedido foi conduzido em nome da Universidade, e o certificado acompanha o repositório em [docs/registro-inpi-hidro-br.pdf](docs/registro-inpi-hidro-br.pdf). Entre a criação e a expedição do certificado passaram-se cinco meses.
+
+## Autoria
+
+- Bruno da Silva de Souza Oliveira, aluno do curso de Engenharia Civil, autor do programa.
+- Osvaldo Nogueira de Sousa Neto, professor orientador.
+- Francisco de Assis Pereira Vasconcelos de Arruda (Xico), professor orientador.
+
+O desenvolvimento foi feito na UFERSA, Campus Angicos, na área de Hidrologia. A titularidade do registro pertence à Universidade.
+
+## Como o projeto pode ser utilizado
+
+- No ensino de Hidrologia e de Hidráulica, em sala de aula e em trabalhos de dimensionamento.
+- Em prefeituras, no apoio a projetos de drenagem, saneamento e irrigação.
+- Em escritórios de engenharia, na conferência de seções e na emissão de laudos.
+- Como base para outros programas, porque o motor de cálculo não depende da interface.
 
 ## Baixar o programa
 
