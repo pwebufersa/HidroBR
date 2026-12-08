@@ -10,7 +10,7 @@ Um programa para Windows, distribuído em um único arquivo, sem instalação. C
 
 **Como foi o processo de registro?**
 
-O pedido foi conduzido pelo NIT da UFERSA, em nome da Universidade. O resultado é o registro BR512026011031-9, sob o título Hidro-BR, com criação em 20/06/2026, publicação em 05/08/2026 e expedição em 24/11/2026. O processo levou cinco meses. O certificado está em [docs/registro-inpi-hidro-br.pdf](docs/registro-inpi-hidro-br.pdf).
+O pedido foi conduzido pelo NIT da UFERSA, em nome da Universidade. A participação da UFERSA foi decisiva, porque o registro no INPI envolve exigências burocráticas que não seriam atendidas sem o apoio institucional. O resultado é o registro BR512026011031-9, sob o título Hidro-BR, com criação em 20/06/2026, publicação em 05/08/2026 e expedição em 24/11/2026. O processo levou cinco meses. O certificado está em [docs/registro-inpi-hidro-br.pdf](docs/registro-inpi-hidro-br.pdf).
 
 **Quem participou do projeto?**
 
