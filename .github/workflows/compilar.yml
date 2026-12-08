@@ -30,8 +30,16 @@ jobs:
 
       - name: Compilar executável
         run: >
-          pyinstaller --noconfirm --onefile --windowed --name HidrON_v2.9.7
-          --add-data "dados;dados" --distpath executavel main.py
+          pyinstaller --noconfirm --onefile --windowed --optimize 1
+          --name HidrON_v2.9.7 --add-data "dados;dados" --distpath executavel
+          --exclude-module mpl_toolkits
+          --exclude-module PyQt5 --exclude-module PyQt6
+          --exclude-module PySide2 --exclude-module PySide6
+          --exclude-module gi --exclude-module cairo
+          --exclude-module test --exclude-module unittest
+          --exclude-module pydoc --exclude-module doctest
+          --exclude-module xmlrpc --exclude-module pdb
+          main.py
 
       - name: Guardar artefato
         uses: actions/upload-artifact@v7

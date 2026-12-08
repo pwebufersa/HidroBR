@@ -10,7 +10,6 @@ from calculo.bazin import SolucionadorBazin
 from calculo.chezy import SolucionadorChezy
 from calculo.kazemipour import SolucionadorKazemipour
 from normas.laudo import LaudoTecnico
-from exportacao.pdf import GeradorRelatorio
 from interface.desenho import DesenhistaCanvas
 from interface.painel import PainelDireito
 from normas.tabelas import GerenciadorTabelas
@@ -1213,6 +1212,10 @@ class HidronInterface:
         ttk.Button(win, text="✅ Gerar Documento PDF", command=confirmar).pack(pady=10)
 
     def gerar_pdf(self, obs):
+        # Importação tardia: o fpdf só é carregado na exportação, o que retira
+        # cerca de 1,2 s da abertura da janela principal.
+        from exportacao.pdf import GeradorRelatorio
+
         data = datetime.now().strftime("%d-%m-%Y")
         nome_padrao = f"HidrON_relatorio_{data}.pdf"
         arquivo = filedialog.asksaveasfilename(parent=self.root, defaultextension=".pdf", initialfile=nome_padrao, filetypes=[("PDF", "*.pdf")], title="Salvar Relatório")

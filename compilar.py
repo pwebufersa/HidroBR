@@ -27,6 +27,14 @@ SAIDA = os.path.join(RAIZ, "executavel")
 VERSAO = "2.9.7"
 NOME = "HidrON_v" + VERSAO
 
+# Módulos que jamais são carregados pelo HidrON. A exclusão encurta a análise
+# do PyInstaller e reduz o tamanho do executável sem alterar o comportamento.
+EXCLUIR = [
+    "mpl_toolkits",
+    "PyQt5", "PyQt6", "PySide2", "PySide6", "gi", "cairo",
+    "test", "unittest", "pydoc", "doctest", "xmlrpc", "pdb",
+]
+
 
 def rodar(comando, descricao):
     inicio = time.perf_counter()
@@ -64,13 +72,17 @@ def preparar_ambiente():
 
 def compilar():
     os.makedirs(TRABALHO, exist_ok=True)
-    rodar([PYTHON, "-m", "PyInstaller",
-           "--noconfirm", "--onefile", "--windowed", "--name", NOME,
-           "--add-data", os.path.join(RAIZ, "dados") + ";dados",
-           "--workpath", TRABALHO,
-           "--specpath", CACHE,
-           "--distpath", SAIDA,
-           os.path.join(RAIZ, "main.py")], "Compilação")
+    comando = [PYTHON, "-m", "PyInstaller",
+               "--noconfirm", "--onefile", "--windowed", "--optimize", "1",
+               "--name", NOME,
+               "--add-data", os.path.join(RAIZ, "dados") + ";dados",
+               "--workpath", TRABALHO,
+               "--specpath", CACHE,
+               "--distpath", SAIDA]
+    for modulo in EXCLUIR:
+        comando += ["--exclude-module", modulo]
+    comando.append(os.path.join(RAIZ, "main.py"))
+    rodar(comando, "Compilação")
 
 
 if __name__ == "__main__":
