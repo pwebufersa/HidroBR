@@ -66,11 +66,27 @@ O projeto veio de um atalho do Google Drive em `H:\Meu Drive\UFERSA\TCCs\TCC_Bru
 | `motor_calculo/` | 17 | 96,2 KB | 7 `.py` mantidos, pasta renomeada para `calculo/`. |
 | `main.py` | 1 | 1 KB | Mantido. |
 
-Os arquivos também perderam prefixos repetidos: `geometrias.py` virou `geometria.py`, `laudos_dinamicos.py` virou `laudo.py`, `gerenciador_tabelas.py` virou `tabelas.py`, `interface.py` virou `janela.py` e `gerador_pdf.py` virou `pdf.py`. A documentação ficou em `docs/`, a automação em `.github/`, e o build em `compilar.py` com `requirements.txt`.
+Os arquivos também perderam prefixos repetidos: `geometrias.py` virou `geometria.py`, `laudos_dinamicos.py` virou `laudo.py`, `gerenciador_tabelas.py` virou `tabelas.py`, `interface.py` virou `janela.py` e `gerador_pdf.py` virou `pdf.py`. A documentação ficou em `documentacao/`, a automação em `.github/`, e o build em `compilar.py` com `requirements.txt`.
 
 ### A pasta `.agents`
 
 A pasta foi retirada do repositório e guardada em `%TEMP%\opencode\procedencia\agents`. Continha um único arquivo, `desktop.ini`, de 352 bytes, com duas seções: `[.ShellClassInfo]`, que define o ícone da pasta apontando para o 28º ícone do `GoogleDriveFS.exe`, e `[ViewState]`, com o modo de exibição vazio e o tipo genérico. O arquivo nasceu da sincronização do Drive em 08/12/2026, às 11:02, no mesmo dia da cópia. Não havia instrução, código ou configuração do HidrON ali, e nenhum módulo lê esse arquivo.
+
+### Registro no INPI
+
+O programa está registrado no Instituto Nacional da Propriedade Industrial sob o título Hidro-BR, e o certificado acompanha o repositório em `documentacao/registro-inpi-hidro-br.pdf`.
+
+| Campo | Valor |
+|---|---|
+| Processo | BR512026011031-9 |
+| Título | Hidro-BR |
+| Titular | Universidade Federal Rural do Semi-Árido, UFERSA |
+| Autores | Francisco de Assis Pereira Vasconcelos de Arruda, Bruno da Silva de Souza Oliveira e Osvaldo Nogueira de Sousa Neto |
+| Criação | 20/06/2026 |
+| Publicação | 05/08/2026 |
+| Expedição | 24/11/2026 |
+| Vigência | 50 anos a partir de 1º de janeiro de 2027 |
+| Linguagem | Python |
 
 ## Divulgação
 

@@ -10,4 +10,4 @@
 - O GitHub Actions gera o executável a cada push e o anexa a releases com tag `v*`
 - Requisitos em `requirements.txt`, sobre Python 3.12
 
-[Relatório completo](docs/relatorio.md)
+[Relatório completo](documentacao/relatorio.md) · [Registro no INPI](documentacao/registro-inpi-hidro-br.pdf)
