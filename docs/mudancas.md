@@ -77,7 +77,7 @@ O defeito do tirante continua reproduzível na versão antiga. Em seção circul
 | 0,50 m | 1,00 m | 0,50 m | 100% | 1,6 × 10⁻⁸ % |
 | 0,60 m | 1,00 m | 0,60 m | 49% | 2,4 × 10⁻⁹ % |
 
-A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](comparacao-versoes.html).
+A comparação completa, com os valores testados de cada caso, está em [Comparação entre versões](comparacao-versoes.md).
 
 ## Testes
 

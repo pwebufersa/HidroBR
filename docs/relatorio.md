@@ -60,7 +60,7 @@ A importação dos módulos caiu de 3,97 s para 1,64 s. O sympy era importado em
 
 ## Inventário
 
-Estado atual do repositório, com 52 arquivos versionados e 3.568,5 KB no total.
+Estado atual do repositório, com 52 arquivos versionados e 3.561,8 KB no total.
 
 | Pasta ou arquivo | Arquivos | Tamanho | Papel |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Estado atual do repositório, com 52 arquivos versionados e 3.568,5 KB no total.
 | `exportacao/` | 3 | 11,4 KB | Laudo em PDF e gráficos. |
 | `dados/` | 5 | 8,3 KB | Tabelas JSON de Manning, taludes, velocidades, borda livre e coeficientes. |
 | `testes/` | 3 | 18,8 KB | Conferência dos quatro métodos, dos alertas e das precisões, sem abrir a interface. |
-| `docs/` | 7 | 1.807,4 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
+| `docs/` | 7 | 1.800,7 KB | Relatório, diagrama, certificado do INPI, comparação, conceitos, laudo de exemplo e mudanças. |
 | `docs/conceitos/` | 10 | 1.573,5 KB | Gerador do PDF de conceitos, comando de geração e imagens. |
 | `.github/workflows/` | 2 | 2,0 KB | Compilação automática e geração do PDF de conceitos. |
 
