@@ -1,14 +1,16 @@
 # Comparação de versões
 
-HidrON 2.9.5 e 2.9.6, com as mesmas entradas. As duas versões foram executadas lado a lado para verificar se as mudanças de cálculo alteraram algum resultado. A conferência também localiza a linha exata do erro que existia na versão antiga.
+HidrON 2.9.5, 2.9.6 e 2.9.7, com as mesmas entradas. As versões 2.9.5 e 2.9.6 foram executadas lado a lado para verificar se as mudanças de cálculo alteraram algum resultado. A conferência também localiza a linha exata do erro que existia na versão antiga. A 2.9.7 foi comparada com a 2.9.6 por diferença de código entre as tags e pela mesma bateria de testes.
 
 As fórmulas não mudaram. A vazão calculada pelas quatro equações coincidiu até 3,2 × 10⁻¹⁶, uma diferença na décima sexta casa decimal. O que mudou foi o modo de encontrar o tirante: a versão antiga **devolvia o chute inicial de 1,0 m** quando a derivada numérica zerava, e a vazão refeita errava entre 2,3% e 411%.
 
 ## Como a conferência foi feita
 
-As duas versões foram carregadas em pacotes separados, fora do repositório, e receberam o mesmo conjunto de entradas. Foram cobertas as oito seções, os quatro métodos e cada incógnita, com a vazão de referência calculada pela própria seção. Ao todo, foram resolvidas 204 soluções em cada versão, e 1.839 grandezas foram comparadas, sem falha de execução.
+As versões 2.9.5 e 2.9.6 foram carregadas em pacotes separados, fora do repositório, e receberam o mesmo conjunto de entradas. Foram cobertas as oito seções, os quatro métodos e cada incógnita, com a vazão de referência calculada pela própria seção. Ao todo, foram resolvidas 204 soluções em cada versão, e 1.839 grandezas foram comparadas, sem falha de execução.
 
 A conferência foi dividida em dois níveis. No primeiro, a vazão foi calculada pela fórmula de cada método, sem inversão, para verificar se as equações permaneceram iguais. No segundo, cada incógnita foi resolvida numericamente a partir de uma vazão fixa, para verificar se a busca de raiz produzia o mesmo resultado.
+
+A 2.9.7 não precisou de nova rodada numérica. A diferença de código entre as tags `v2.9.6` e `v2.9.7` é vazia em todos os módulos de cálculo, e por isso os 204 casos e as 1.839 grandezas da 2.9.6 valem integralmente para a 2.9.7.
 
 > O tirante é a única grandeza que depende do processo iterativo. As demais incógnitas são obtidas por álgebra direta, e por isso funcionam como controle da fórmula. A vazão, a declividade, o coeficiente, a base e o diâmetro coincidiram nas duas versões.
 
@@ -176,12 +178,43 @@ A única diferença de campo ocorre no diâmetro devolvido pelo Bazin em seção
 | Testes | Sem testes versionados | 282 soluções, 3 alertas e 799 verificações de precisão |
 | Compilação | `HidrON.exe`, ações em Node 20 | `HidrON_v2.9.6.exe`, cache em `.build`, ações em Node 24 |
 
+## Da 2.9.6 para a 2.9.7
+
+A versão 2.9.7 é descendente direta da 2.9.6. A conferência entre as tags mostra que o motor de cálculo não mudou: `calculo/`, `normas/`, `dados/`, `exportacao/`, `main.py`, `testes/` e `requirements.txt` têm diferença vazia. Nenhuma fórmula, tolerância, tabela ou alerta foi tocado.
+
+A alteração ficou restrita à interface. A malha do desenho passou de 1.575 retângulos para 80 linhas pontilhadas, e o evento de redimensionamento passou a ser agrupado por 60 ms. O nome do executável e a versão exibida no menu Sobre e no rodapé foram atualizados para 2.9.7.
+
+**Tabela 6.** Divergência entre as três versões.
+
+| Grandeza ou medida | 2.9.5 ↔ 2.9.6 | 2.9.6 ↔ 2.9.7 | 2.9.5 ↔ 2.9.7 |
+|---|---:|---:|---:|
+| Vazão, 204 casos | 3,2 × 10⁻¹⁶ | 0 | 3,2 × 10⁻¹⁶ |
+| Tirante em seção aberta | 2,3 × 10⁻⁷ | 0 | 2,3 × 10⁻⁷ |
+| Tirante em seção fechada | erro de 49% a 100% na 2.9.5 | 0 | erro de 49% a 100% na 2.9.5 |
+| Demais grandezas | abaixo de 10⁻⁶ | 0 | abaixo de 10⁻⁶ |
+| Tempo por solução | 0,66 ms para 0,12 ms | 0,12 ms | 0,66 ms para 0,12 ms |
+
+**Tabela 7.** Arquivos alterados entre a 2.9.6 e a 2.9.7.
+
+| Grupo | Arquivos | Alteração |
+|---|---:|---|
+| `calculo/`, `normas/`, `dados/`, `exportacao/`, `main.py`, `testes/`, `requirements.txt` | 0 | diferença vazia |
+| `interface/desenho.py` | 1 | malha com linhas pontilhadas |
+| `interface/janela.py` | 1 | redimensionamento agrupado e versão 2.9.7 |
+| `compilar.py` e `.github/workflows/compilar.yml` | 2 | nome `HidrON_v2.9.7.exe` |
+| Documentação e fluxo de conceitos | 17 | comparação, mudanças, relatório, conceitos, laudo e workflow novo |
+| Total | 21 | |
+
+A bateria local, com 282 soluções, 3 alertas de velocidade e 799 verificações, foi aprovada na 2.9.7. O executável local é gerado pelo `compilar.py` com o mesmo código da tag `v2.9.7`.
+
 ## Conclusão
 
 As mudanças de cálculo não introduziram erro. As fórmulas permaneceram iguais, como mostram as 204 comparações de vazão, e as incógnitas resolvidas por álgebra direta coincidiram até o limite de arredondamento. A troca do `Decimal` pela bisseção eliminou uma falha que já existia: o tirante das seções fechadas deixava de ser encontrado pela versão anterior.
 
 Nas seções abertas, o tirante coincidiu nas duas versões. Nas seções fechadas, a versão nova é a única que devolve um resultado compatível com a vazão de entrada, com erro inferior a 2 × 10⁻¹⁰ nos casos de seção fechada.
 
+A 2.9.7 preserva integralmente o motor e os resultados da 2.9.6. A comparação de código entre as tags não encontrou diferença nos módulos de cálculo, e as 204 soluções continuam com os mesmos valores. A mudança de interface não altera nenhum número do laudo.
+
 ---
 
-Conferência executada fora do repositório, com as duas versões carregadas em pacotes separados. A versão anterior corresponde à branch `v2.9.5`, preservada no repositório, e a versão nova corresponde à `main`. Relatório do projeto HidrON, UFERSA, Campus Angicos.
+Conferência executada fora do repositório, com as versões 2.9.5 e 2.9.6 carregadas em pacotes separados. A versão anterior corresponde à branch `v2.9.5`, preservada no repositório, a 2.9.6 corresponde à tag `v2.9.6`, e a 2.9.7 corresponde à tag `v2.9.7` e à `main`. Relatório do projeto HidrON, UFERSA, Campus Angicos.

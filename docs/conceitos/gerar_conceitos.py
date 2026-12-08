@@ -847,7 +847,7 @@ CONTEUDO = [
     ("fig", "canal_concreto.jpg", 0.78,
      "Canal de irrigação revestido em concreto, com a superfície livre "
      "visível.",
-     "Hayan Alhasan, Wikimedia Commons, CC BY-SA 4.0.", "concreto"),
+     "Vraj Acharya, WELL Labs, Wikimedia Commons, CC BY-SA 4.0.", "concreto"),
 
     ("p", "Nem todo canal é revestido. A @fig:grama mostra um canal de grama, "
           "usado para conduzir água de chuva em área agrícola. A forma é a "
@@ -1161,8 +1161,8 @@ CONTEUDO = [
     ("creditos", [
         "Açude na capa: Christian Ferrer, Orb River weir, Roquebrun, Wikimedia "
         "Commons, CC BY 4.0.",
-        "Canal de irrigação: Hayan Alhasan, Concrete irrigation canal section "
-        "in al-Buqai'ah plain, Wikimedia Commons, CC BY-SA 4.0.",
+        "Canal de irrigação: Vraj Acharya, WELL Labs, Narayanpur Right Bank "
+        "Canal, Karnataka, Wikimedia Commons, CC BY-SA 4.0.",
         "Canal de grama: C. Rahm, Grassed waterway, Missouri, USDA Natural "
         "Resources Conservation Service, domínio público.",
         "Ressalto hidráulico: aokomoriuta, Hydraulic jump on Naramatagawa "
@@ -1249,8 +1249,11 @@ class Revista:
                 bloco = linhas[indice:]
             else:
                 corte = por_pagina
+                if corte == 1:
+                    self.pagina()
+                    continue
                 if restantes - corte == 1:
-                    corte = max(1, corte - 1)
+                    corte = max(2, corte - 1)
                 bloco = linhas[indice:indice + corte]
             for posicao, linha in enumerate(bloco):
                 ultima = (indice + posicao) == len(linhas) - 1

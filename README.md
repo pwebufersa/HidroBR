@@ -17,7 +17,7 @@ A ferramenta tem potencial para apoiar tanto o ensino de Hidrologia quanto o tra
 ## Documentos
 
 - [Relatório completo](docs/relatorio.md): descreve os módulos, os conceitos de hidráulica e a compilação.
-- [Comparação entre versões](docs/comparacao-versoes.md): confronta as 204 soluções da 2.9.5 com as da 2.9.6 e mostra onde estava o erro do tirante.
+- [Comparação entre versões](docs/comparacao-versoes.md): confronta as 204 soluções da 2.9.5, as da 2.9.6 e as alterações da 2.9.7, e mostra onde estava o erro do tirante.
 - [Conceitos de hidráulica](docs/conceitos.pdf): apostila ilustrada de condutos livres, em PDF, gerada pelo script em `docs/conceitos/`.
 - [Laudo de exemplo](docs/laudo-exemplo.pdf): laudo produzido pelo programa para um canal trapezoidal de concreto.
 - [Mudanças das versões](docs/mudancas.md): reúne as correções, as otimizações e os testes da 2.9.6 e da 2.9.7.
