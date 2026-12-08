@@ -1,4 +1,4 @@
-# Mudanças das versões 2.9.6 e 2.9.7
+# Mudanças das versões 2.9.6, 2.9.7 e 2.9.8
 
 ## Organização
 
@@ -116,3 +116,31 @@ A montagem passou a empacotar o painel ao final da construção da interface, e 
 ### Conferência
 
 Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` continuam aprovados. Nenhuma rotina de cálculo foi alterada. A versão 2.9.7 é publicada com o arquivo `HidrON_v2.9.7.exe`.
+
+## Versão 2.9.8
+
+A versão 2.9.8 também não altera o cálculo. O ganho está na abertura do programa, no tamanho do executável e no acesso à documentação.
+
+### Abertura
+
+A importação do `fpdf` foi movida da carga da janela para o momento da exportação. A importação de `interface/janela.py` caiu de 1,35 s para 0,19 s, e cerca de 1,2 s deixaram de ser pagos em cada abertura, porque o `fpdf` carrega junto o `fontTools` e o Pillow.
+
+### Desenho sem laço contínuo
+
+A limpeza dos campos ocultos acionava o `trace` das variáveis e agendava um novo desenho a cada 60 ms, mesmo com a janela parada. Uma marca de silêncio durante a limpeza interrompeu o ciclo. A malha e as divisórias do canvas passaram a formar a camada `grade`, criada uma vez por forma e tamanho, e cada tecla substitui apenas a camada `secao`. As janelas de Manning e de tabelas de referência são criadas na primeira abertura e reaproveitadas.
+
+### Compilação
+
+A compilação passou a usar `--optimize 1` e a excluir os módulos que o programa não carrega. O `unittest` foi retirado da lista, porque `fpdf/sign.py` importa `unittest.mock` e a exclusão fazia a geração do relatório falhar. O executável ficou menor e a análise do PyInstaller, mais curta.
+
+### Relatório
+
+O diálogo de salvamento propõe o nome `HidrON_relatorio_DD-MM-AAAA_HH-MM-SS.pdf`, com a data e a hora do dia, e o rodapé do PDF registra a hora com segundos.
+
+### Ajuda
+
+O menu Ajuda passou a ter o item Resumo do Projeto, com um resumo do README e três atalhos para o GitHub: página do projeto, README e download do executável.
+
+### Conferência
+
+Os 282 casos do `conferencia.py` e as 799 verificações do `precisao.py` continuam aprovados. A versão 2.9.8 é publicada com o arquivo `HidrON_v2.9.8.exe`.
