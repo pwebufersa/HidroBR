@@ -21,7 +21,7 @@ jobs:
           cache: pip
 
       - name: Instalar dependências
-        run: pip install numpy matplotlib fpdf2 pyinstaller
+        run: pip install -r requirements.txt
 
       - name: Compilar executável
         run: >
