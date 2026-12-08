@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import os
 import math
+import webbrowser
 from datetime import datetime
 
 from calculo.manning import SolucionadorManning
@@ -306,10 +307,64 @@ class HidronInterface:
         menubar.add_cascade(label="Tabelas", menu=menu_tabelas)
 
         menu_ajuda = tk.Menu(menubar, tearoff=0)
-        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.7\nSistema de Dimensionamento Hidráulico."))
+        menu_ajuda.add_command(label="Resumo do Projeto", command=self.abrir_ajuda)
+        menu_ajuda.add_command(label="Página do Projeto no GitHub",
+                               command=lambda: webbrowser.open("https://github.com/pwebufersa/hidron"))
+        menu_ajuda.add_separator()
+        menu_ajuda.add_command(label="Sobre o HidrON", command=lambda: messagebox.showinfo("Sobre", "HidrON v2.9.7\nSistema de Dimensionamento Hidráulico.\nhttps://github.com/pwebufersa/hidron"))
         menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
         self.root.config(menu=menubar)
+
+    def abrir_ajuda(self):
+        """Resumo do README, com atalhos para o repositório no GitHub."""
+        existente = getattr(self, "_janela_ajuda", None)
+        if existente is not None and existente.winfo_exists():
+            existente.deiconify()
+            existente.lift()
+            existente.focus_force()
+            return
+
+        win = tk.Toplevel(self.root)
+        self._janela_ajuda = win
+        win.title("Ajuda - HidrON")
+        win.geometry("620x520")
+        win.configure(bg="#2d3440")
+
+        tk.Label(win, text="HidrON", bg="#2d3440", fg="white",
+                 font=("Arial", 18, "bold")).pack(pady=(16, 2))
+        tk.Label(win, text="Cálculo, verificação e laudo de condutos livres",
+                 bg="#2d3440", fg="#57cc99",
+                 font=("Arial", 11, "italic")).pack(pady=(0, 12))
+
+        resumo = (
+            "Programa para Windows, distribuído em um único arquivo, sem instalação. "
+            "Calcula o escoamento da água em canais, galerias e tubos que trabalham com "
+            "superfície livre, e devolve desenho, gráficos, alertas e laudo em PDF.\n\n"
+            "Usa Manning, Bazin, Chézy e Kazemipour, atende oito formas de seção e segue a "
+            "ABNT NBR 9649, a ABNT NBR 10844 e o Manual de Hidráulica de Azevedo Netto.\n\n"
+            "Aplicações: ensino de Hidrologia e de Hidráulica, projetos de drenagem, "
+            "saneamento e irrigação em prefeituras, conferência de seções e emissão de "
+            "laudos em escritórios de engenharia.\n\n"
+            "Registro no INPI sob o título Hidro-BR, processo BR512026011031-9, com "
+            "titularidade da UFERSA."
+        )
+        tk.Label(win, text=resumo, bg="#1e242e", fg="white", font=("Arial", 10),
+                 justify="left", anchor="nw", wraplength=540,
+                 padx=14, pady=12).pack(fill=tk.X, padx=18)
+
+        tk.Label(win, text="Documentação e download", bg="#2d3440", fg="#8892b0",
+                 font=("Arial", 10, "bold")).pack(anchor="w", padx=18, pady=(14, 4))
+
+        for rotulo, url in (
+            ("Página do projeto no GitHub", "https://github.com/pwebufersa/hidron"),
+            ("README com perguntas frequentes", "https://github.com/pwebufersa/hidron/blob/main/README.md"),
+            ("Baixar o executável", "https://github.com/pwebufersa/hidron/releases/latest"),
+        ):
+            link = tk.Label(win, text=rotulo, bg="#2d3440", fg="#57cc99",
+                            font=("Arial", 10, "underline"), cursor="hand2")
+            link.pack(anchor="w", padx=18)
+            link.bind("<Button-1>", lambda evento, u=url: webbrowser.open(u))
 
     def _construir_interface(self):
         toolbar = tk.Frame(self.root, bg="#2d3440", height=50)
